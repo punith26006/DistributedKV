@@ -18,6 +18,7 @@ import io.grpc.stub.StreamObserver;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.SocketTimeoutException;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.UUID;
 import java.util.concurrent.ArrayBlockingQueue;
@@ -36,10 +37,19 @@ public final class GrpcGateway implements AutoCloseable {
     private final Server server;
 
     public GrpcGateway(int port, InetSocketAddress backend) throws IOException {
+        this(port, backend, null, null);
+    }
+
+    public GrpcGateway(int port, InetSocketAddress backend, Path certificate, Path privateKey) throws IOException {
         if (backend.isUnresolved()) throw new IOException("Cannot resolve configured TCP backend");
+        if ((certificate == null) != (privateKey == null)) {
+            throw new IllegalArgumentException("Supply both TLS certificate and private key");
+        }
         this.backend = backend;
         try {
-            server = NettyServerBuilder.forAddress(new InetSocketAddress("127.0.0.1", port))
+            var transport = NettyServerBuilder.forAddress(new InetSocketAddress("127.0.0.1", port));
+            if (certificate != null) transport.useTransportSecurity(certificate.toFile(), privateKey.toFile());
+            server = transport
                     .directExecutor()
                     .maxInboundMessageSize(Wire.MAX_FRAME + 1024)
                     .maxInboundMetadataSize(8192)
@@ -146,9 +156,12 @@ public final class GrpcGateway implements AutoCloseable {
     }
 
     public static void main(String[] args) throws Exception {
-        if (args.length != 3) throw new IllegalArgumentException("Usage: GRPC_PORT TCP_HOST TCP_PORT");
+        if (args.length != 3 && args.length != 5) {
+            throw new IllegalArgumentException("Usage: GRPC_PORT TCP_HOST TCP_PORT [CERTIFICATE_PEM PRIVATE_KEY_PEM]");
+        }
         var gateway = new GrpcGateway(Integer.parseInt(args[0]),
-                new InetSocketAddress(args[1], Integer.parseInt(args[2])));
+                new InetSocketAddress(args[1], Integer.parseInt(args[2])),
+                args.length == 5 ? Path.of(args[3]) : null, args.length == 5 ? Path.of(args[4]) : null);
         Runtime.getRuntime().addShutdownHook(new Thread(gateway::close));
         System.out.printf("grpc=127.0.0.1:%d%n", gateway.port());
         gateway.server.awaitTermination();

@@ -18,14 +18,20 @@ import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
+import io.grpc.netty.shaded.io.grpc.netty.GrpcSslContexts;
+import io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder;
 import java.net.InetSocketAddress;
 import java.nio.file.Path;
+import java.nio.file.Files;
+import java.security.KeyStore;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.Map;
+import java.util.Base64;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -100,6 +106,51 @@ class GrpcGatewayTest {
 
     private static InetSocketAddress address(int port) {
         return new InetSocketAddress("127.0.0.1", port);
+    }
+
+    @Test
+    void tlsValidatesTheServerCertificateAndRejectsPlaintext() throws Exception {
+        var keyStorePath = data.resolve("test.p12");
+        var keyTool = Path.of(System.getProperty("java.home"), "bin", "keytool");
+        String password = "test-only";
+        var generated = new ProcessBuilder(keyTool.toString(), "-genkeypair", "-alias", "gateway", "-keyalg", "RSA",
+                "-dname", "CN=localhost", "-ext", "SAN=ip:127.0.0.1", "-validity", "2", "-storetype", "PKCS12",
+                "-keystore", keyStorePath.toString(), "-storepass", password, "-noprompt").inheritIO().start();
+        assertTrue(generated.waitFor(25, TimeUnit.SECONDS));
+        assertEquals(0, generated.exitValue());
+        var store = KeyStore.getInstance(keyStorePath.toFile(), password.toCharArray());
+        var cert = writePem("CERTIFICATE", store.getCertificate("gateway").getEncoded(), "certificate.pem");
+        var key = writePem("PRIVATE KEY", store.getKey("gateway", password.toCharArray()).getEncoded(), "key.pem");
+        var forwarded = new AtomicInteger();
+        try (var backend = new NioServer(address(0), 4, 1, 2, Duration.ofSeconds(5), request -> {
+            forwarded.incrementAndGet();
+            return Wire.Response.of(Wire.Code.OK);
+        }); var gateway = new GrpcGateway(0, address(backend.port()), cert, key)) {
+            var trusted = GrpcSslContexts.forClient().trustManager(cert.toFile()).build();
+            assertPing(NettyChannelBuilder.forAddress("127.0.0.1", gateway.port()).sslContext(trusted).build(), true);
+            assertPing(NettyChannelBuilder.forAddress("127.0.0.1", gateway.port()).sslContext(trusted)
+                    .overrideAuthority("wrong.example").build(), false);
+            assertPing(NettyChannelBuilder.forAddress("127.0.0.1", gateway.port()).useTransportSecurity().build(), false);
+            assertPing(channel(gateway), false);
+            assertEquals(1, forwarded.get());
+        }
+    }
+
+    private Path writePem(String label, byte[] der, String name) throws java.io.IOException {
+        String body = Base64.getMimeEncoder(64, new byte[]{'\n'}).encodeToString(der);
+        return Files.writeString(data.resolve(name), "-----BEGIN " + label + "-----\n" + body
+                + "\n-----END " + label + "-----\n");
+    }
+
+    private static void assertPing(ManagedChannel channel, boolean succeeds) throws InterruptedException {
+        try {
+            var stub = KeyValueGrpc.newBlockingStub(channel).withDeadlineAfter(10, TimeUnit.SECONDS);
+            if (succeeds) assertEquals(Outcome.OK, stub.ping(PingRequest.getDefaultInstance()).getOutcome());
+            else assertEquals(Status.Code.UNAVAILABLE, assertThrows(StatusRuntimeException.class,
+                    () -> stub.ping(PingRequest.getDefaultInstance())).getStatus().getCode());
+        } finally {
+            channel.shutdownNow().awaitTermination(5, TimeUnit.SECONDS);
+        }
     }
 
     private static ManagedChannel channel(GrpcGateway gateway) {
