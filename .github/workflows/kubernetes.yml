@@ -25,8 +25,12 @@ jobs:
           printf '%s\n' "$PWD/.local/bin" >> "$GITHUB_PATH"
       - run: docker build -f infra/docker/Dockerfile -t distributed-kv:local .
       - run: |
-          kind create cluster --name distributed-kv-ci --kubeconfig .local/ci.kubeconfig --wait 120s
-          kind load docker-image distributed-kv:local --name distributed-kv-ci
+          docker pull prom/prometheus:v3.11.1
+          kind create cluster --name distributed-kv-ci --config infra/kubernetes/kind-calico.yaml --kubeconfig .local/ci.kubeconfig
+          kubectl --kubeconfig .local/ci.kubeconfig apply -k infra/kubernetes/policy-controller
+          kubectl --kubeconfig .local/ci.kubeconfig -n kube-system rollout status daemonset/calico-node --timeout=240s
+          kubectl --kubeconfig .local/ci.kubeconfig wait --for=condition=Ready nodes --all --timeout=120s
+          kind load docker-image distributed-kv:local prom/prometheus:v3.11.1 --name distributed-kv-ci
           helm lint infra/helm/distributed-kv
           helm template distributed-kv infra/helm/distributed-kv --namespace distributed-kv > .local/rendered.yaml
           diff -wB infra/kubernetes/database.yaml .local/rendered.yaml
@@ -35,6 +39,7 @@ jobs:
       - shell: pwsh
         run: |
           ./scripts/kubernetes-demo.ps1 -Kubeconfig .local/ci.kubeconfig
-          ./scripts/kubernetes-fault-test.ps1 -Kubeconfig .local/ci.kubeconfig -UpgradeRollback
+          ./scripts/kubernetes-policy-test.ps1 -Kubeconfig .local/ci.kubeconfig -VerifyMonitoring
+          ./scripts/kubernetes-fault-test.ps1 -Kubeconfig .local/ci.kubeconfig -UpgradeRollback -QuorumLoss
       - if: always()
         run: kind delete cluster --name distributed-kv-ci
