@@ -16,6 +16,7 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.LongAdder;
 import java.util.function.Function;
 
 public final class NioServer implements AutoCloseable {
@@ -27,6 +28,7 @@ public final class NioServer implements AutoCloseable {
     private final Function<Wire.Request, Wire.Response> handler;
     private final ConcurrentLinkedQueue<Runnable> completions = new ConcurrentLinkedQueue<>();
     private final AtomicInteger connections = new AtomicInteger();
+    private final LongAdder workerRejections = new LongAdder();
     private final int maxConnections;
     private final long deadlineNanos;
     private volatile boolean draining;
@@ -72,6 +74,7 @@ public final class NioServer implements AutoCloseable {
     public int activeWorkers() { return workers.getActiveCount(); }
     public int workerLimit() { return workers.getMaximumPoolSize(); }
     public int queuedRequests() { return workers.getQueue().size(); }
+    public long workerRejections() { return workerRejections.sum(); }
     public boolean healthy() {
         return healthy && !draining && System.nanoTime() - lastTick < TimeUnit.SECONDS.toNanos(5);
     }
@@ -192,6 +195,7 @@ public final class NioServer implements AutoCloseable {
                 selector.wakeup();
             });
         } catch (RejectedExecutionException full) {
+            workerRejections.increment();
             respond(key, Wire.Response.of(Wire.Code.UNAVAILABLE));
         }
     }

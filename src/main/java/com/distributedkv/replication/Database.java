@@ -18,6 +18,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.LongAdder;
 import java.util.concurrent.locks.ReentrantLock;
 
 public final class Database {
@@ -25,6 +26,7 @@ public final class Database {
     public record PeerAddress(String id, String host, int port) {}
     public record PeerHealth(String id, boolean up, long committed, long catchupNanos) {}
     public record Progress(long committed, long applied, long last) {}
+    public record Snapshot(Progress progress, String hash) {}
 
     private static final System.Logger LOG = System.getLogger(Database.class.getName());
     private static final byte[] EMPTY = new byte[0];
@@ -40,6 +42,11 @@ public final class Database {
     private final Duration peerTimeout;
     private final long heartbeatExpiry;
     private final long recoveryNanos;
+    private final LongAdder mutationLockAttempts = new LongAdder();
+    private final LongAdder mutationLockNanos = new LongAdder();
+    private final LongAdder mutationLockTimeouts = new LongAdder();
+    private final LongAdder peerRpcCount = new LongAdder();
+    private final LongAdder peerRpcNanos = new LongAdder();
     private volatile long applied;
     private volatile boolean failed;
     private volatile long deduplicated;
@@ -91,7 +98,7 @@ public final class Database {
             return Response.of(Code.OK);
         }
         try {
-            if (!mutationLock.tryLock(1500, TimeUnit.MILLISECONDS)) return Response.of(Code.UNAVAILABLE);
+            if (!lockForMutation()) return Response.of(Code.UNAVAILABLE);
             try {
                 return mutate(request);
             } finally {
@@ -103,6 +110,18 @@ public final class Database {
         } catch (IOException e) {
             failStorage();
             return Response.of(Code.UNKNOWN);
+        }
+    }
+
+    private boolean lockForMutation() throws InterruptedException {
+        long started = System.nanoTime();
+        try {
+            if (mutationLock.tryLock(1500, TimeUnit.MILLISECONDS)) return true;
+            mutationLockTimeouts.increment();
+            return false;
+        } finally {
+            mutationLockNanos.add(System.nanoTime() - started);
+            mutationLockAttempts.increment();
         }
     }
 
@@ -298,10 +317,14 @@ public final class Database {
     }
 
     private Response rpc(Client client, Op op, long index, byte[] value) throws PeerUnavailable {
+        long started = System.nanoTime();
         try {
             return client.send(new Request(op, Wire.NO_ID, index, credential, value));
         } catch (IOException e) {
             throw new PeerUnavailable(e);
+        } finally {
+            peerRpcNanos.add(System.nanoTime() - started);
+            peerRpcCount.increment();
         }
     }
 
@@ -344,8 +367,24 @@ public final class Database {
         return wal == null ? new Progress(0, 0, 0) : new Progress(wal.committed(), applied, wal.last());
     }
     public long walBytes() { return wal == null ? 0 : wal.size(); }
+    public long walSyncCount() { return wal == null ? 0 : wal.syncCount(); }
+    public long walSyncNanos() { return wal == null ? 0 : wal.syncNanos(); }
+    public long mutationLockAttempts() { return mutationLockAttempts.sum(); }
+    public long mutationLockNanos() { return mutationLockNanos.sum(); }
+    public long mutationLockTimeouts() { return mutationLockTimeouts.sum(); }
+    public long peerRpcCount() { return peerRpcCount.sum(); }
+    public long peerRpcNanos() { return peerRpcNanos.sum(); }
     public long recoveryNanos() { return recoveryNanos; }
     public long deduplicated() { return deduplicated; }
     public Store.Stats storageStats() { return store.stats(); }
     public String stateHash() { return store.stateHash(); }
+
+    public Snapshot tryCommittedSnapshot() {
+        if (wal == null || !mutationLock.tryLock()) return null;
+        try {
+            return healthy() ? new Snapshot(progress(), stateHash()) : null;
+        } finally {
+            mutationLock.unlock();
+        }
+    }
 }

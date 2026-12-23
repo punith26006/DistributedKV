@@ -57,11 +57,21 @@ public final class Metrics {
         gauge(out, "client_worker_limit", tcp.workerLimit());
         gauge(out, "worker_queued_requests", tcp.queuedRequests());
         gauge(out, "peer_active_requests", peerServer == null ? 0 : peerServer.activeWorkers());
+        out.append("# TYPE kv_worker_rejections_total counter\n");
+        gauge(out, "worker_rejections_total{listener=\"client\"}", tcp.workerRejections());
+        if (peerServer != null) gauge(out, "worker_rejections_total{listener=\"peer\"}", peerServer.workerRejections());
         var progress = db.progress();
         gauge(out, "committed_index", progress.committed());
         gauge(out, "applied_index", progress.applied());
         gauge(out, "last_log_index", progress.last());
         gauge(out, "wal_bytes", db.walBytes());
+        counter(out, "wal_syncs", db.walSyncCount());
+        counter(out, "wal_sync_seconds", db.walSyncNanos() / 1e9);
+        counter(out, "mutation_lock_attempts", db.mutationLockAttempts());
+        counter(out, "mutation_lock_wait_seconds", db.mutationLockNanos() / 1e9);
+        counter(out, "mutation_lock_timeouts", db.mutationLockTimeouts());
+        counter(out, "replication_rpcs", db.peerRpcCount());
+        counter(out, "replication_rpc_seconds", db.peerRpcNanos() / 1e9);
         var stats = db.storageStats();
         gauge(out, "storage_entries", stats.entries());
         gauge(out, "storage_bytes", stats.bytes());
@@ -116,7 +126,7 @@ public final class Metrics {
     }
 
     private static String name(Enum<?> item) { return item.name().toLowerCase(Locale.ROOT); }
-    private static void counter(StringBuilder out, String name, long value) {
+    private static void counter(StringBuilder out, String name, Number value) {
         out.append("# TYPE kv_").append(name).append("_total counter\n");
         gauge(out, name + "_total", value);
     }

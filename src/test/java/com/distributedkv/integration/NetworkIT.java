@@ -16,6 +16,10 @@ import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.ByteBuffer;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -125,12 +129,39 @@ class NetworkIT {
                 ClusterIT.await(() -> server.queuedRequests() == 1);
                 excess.getOutputStream().write(ping);
                 assertEquals(Code.UNAVAILABLE, receive(excess).code());
+                assertEquals(1, server.workerRejections());
                 release.countDown();
                 assertEquals(Code.OK, receive(first).code());
                 assertEquals(Code.OK, receive(second).code());
             } finally {
                 release.countDown();
             }
+        }
+    }
+
+    @Test void loopbackStateAndMetricsReflectOnlyCommittedWork() throws Exception {
+        Config config = Config.from(Map.of("KV_MODE", "durable", "KV_WAL", data.resolve("state.wal").toString(),
+                "KV_CLIENT_PORT", "0", "KV_HTTP_PORT", "0"));
+        try (Node node = new Node(config, Clock.systemUTC());
+             Client cli = client(node.port()); HttpClient http = HttpClient.newHttpClient()) {
+            byte[] key = {42};
+            var write = new Request(Op.SET, UUID.randomUUID(), 0, key, new byte[]{7});
+            assertEquals(1, cli.send(write).index());
+            assertEquals(1, cli.send(write).index());
+
+            String base = "http://127.0.0.1:" + node.httpPort();
+            var state = http.send(HttpRequest.newBuilder(URI.create(base + "/local/state")).build(),
+                    HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, state.statusCode());
+            assertEquals("committed=1 applied=1 last=1 sha256=" + node.database().stateHash() + "\n", state.body());
+
+            var metrics = http.send(HttpRequest.newBuilder(URI.create(base + "/metrics")).build(),
+                    HttpResponse.BodyHandlers.ofString()).body();
+            assertTrue(metrics.contains("kv_wal_syncs_total 2\n"));
+            assertTrue(metrics.contains("kv_mutation_lock_attempts_total 2\n"));
+            assertTrue(metrics.contains("kv_deduplicated_requests_total 1\n"));
+            assertTrue(metrics.contains("kv_worker_rejections_total{listener=\"client\"} 0\n"));
+            assertFalse(metrics.contains(node.database().stateHash()));
         }
     }
 

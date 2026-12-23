@@ -58,6 +58,7 @@ public final class Node implements AutoCloseable {
                     healthy() && database.ready() ? 200 : 503, "readiness\n"));
             http.createContext("/metrics", exchange -> reply(exchange, 200,
                     metrics.scrape(database, client, peer, healthy(), config.maxStorageBytes())));
+            http.createContext("/local/state", this::localState);
             http.start();
             maintenance = Executors.newSingleThreadScheduledExecutor(
                     Thread.ofPlatform().name("kv-maintenance").factory());
@@ -77,6 +78,25 @@ public final class Node implements AutoCloseable {
 
     private boolean healthy() {
         return !closing && client.healthy() && (peer == null || peer.healthy()) && database.healthy();
+    }
+
+    private void localState(HttpExchange exchange) throws IOException {
+        if (!exchange.getRemoteAddress().getAddress().isLoopbackAddress() || database.role() == Role.CACHE) {
+            reply(exchange, 404, "");
+            return;
+        }
+        if (!exchange.getRequestURI().getPath().equals("/local/state") || !exchange.getRequestMethod().equals("GET")) {
+            reply(exchange, 404, "");
+            return;
+        }
+        var snapshot = database.tryCommittedSnapshot();
+        if (snapshot == null) {
+            reply(exchange, 503, "state unavailable\n");
+            return;
+        }
+        var progress = snapshot.progress();
+        reply(exchange, 200, "committed=" + progress.committed() + " applied=" + progress.applied()
+                + " last=" + progress.last() + " sha256=" + snapshot.hash() + "\n");
     }
 
     private static void reply(HttpExchange exchange, int status, String body) throws IOException {

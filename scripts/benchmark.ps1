@@ -22,7 +22,17 @@ $outputFile = [System.IO.Path]::GetFullPath($Output)
 $outputDir = Split-Path $outputFile
 New-Item -ItemType Directory -Force $outputDir | Out-Null
 if (Test-Path $outputFile) { throw 'Choose a new output file to keep previous raw results intact' }
-$header = 'mode,repeat,clients,read_percent,warm_ms,sample_ms,keys,value_bytes,seed,seconds,ok,errors,timeouts,ok_per_second,p50_us,p95_us,p99_us,server_heap_used_bytes,server_cpu_seconds_delta,server_wal_bytes'
+$counters = [ordered]@{
+    worker_rejections_total = 'client_worker_rejections_delta'
+    mutation_lock_attempts_total = 'mutation_lock_attempts_delta'
+    mutation_lock_wait_seconds_total = 'mutation_lock_wait_seconds_delta'
+    mutation_lock_timeouts_total = 'mutation_lock_timeouts_delta'
+    wal_syncs_total = 'wal_syncs_delta'
+    wal_sync_seconds_total = 'wal_sync_seconds_delta'
+    replication_rpcs_total = 'replication_rpcs_delta'
+    replication_rpc_seconds_total = 'replication_rpc_seconds_delta'
+}
+$header = 'mode,repeat,clients,read_percent,warm_ms,sample_ms,keys,value_bytes,seed,seconds,ok,errors,timeouts,ok_per_second,p50_us,p95_us,p99_us,server_heap_used_bytes,server_cpu_seconds_delta,server_wal_bytes,' + ($counters.Values -join ',')
 Set-Content -LiteralPath $outputFile -Encoding utf8NoBOM -Value $header
 $process = $null
 
@@ -30,11 +40,19 @@ function Read-Stats {
     $response = Invoke-WebRequest -Uri "http://127.0.0.1:$MetricsPort/metrics" -TimeoutSec 3
     $result = @{}
     foreach ($line in ($response.Content -split '\r?\n')) {
-        if ($line -match '^kv_(jvm_heap_used_bytes|process_cpu_seconds_total|wal_bytes) ([0-9.Ee+-]+)$') {
+        if ($line -match '^kv_([a-z_]+)(?:\{listener="client"\})? ([0-9.Ee+-]+)$' -and
+            ($Matches[1] -in @('jvm_heap_used_bytes','wal_bytes','process_cpu_seconds_total') -or $counters.Contains($Matches[1]))) {
             $result[$Matches[1]] = [double]::Parse($Matches[2], [Globalization.CultureInfo]::InvariantCulture)
         }
     }
     $result
+}
+
+function Counter-Delta($Before, $After, [string]$Metric) {
+    if ($Before.ContainsKey($Metric) -and $After.ContainsKey($Metric) -and $After[$Metric] -ge $Before[$Metric]) {
+        return ($After[$Metric] - $Before[$Metric]).ToString('F6', [Globalization.CultureInfo]::InvariantCulture)
+    }
+    return ''
 }
 
 try {
@@ -68,10 +86,9 @@ try {
                 $row = java -Xms32m -Xmx192m -cp $jar com.distributedkv.client.Benchmark 127.0.0.1 $Port $count $mix $WarmMs $SampleMs $Keys $ValueBytes $Seed @reuse
                 if ($LASTEXITCODE -ne 0 -or (-not $row)) { throw "$Mode benchmark failed for $count clients and $mix percent reads" }
                 $after = Read-Stats
-                $cpu = if ($before.ContainsKey('process_cpu_seconds_total') -and $after.ContainsKey('process_cpu_seconds_total')) {
-                    ($after['process_cpu_seconds_total'] - $before['process_cpu_seconds_total']).ToString('F6', [Globalization.CultureInfo]::InvariantCulture)
-                } else { '' }
-                $line = "$Mode,$repeat,$row,$($after['jvm_heap_used_bytes']),$cpu,$($after['wal_bytes'])"
+                $cpu = Counter-Delta $before $after 'process_cpu_seconds_total'
+                $deltas = foreach ($metric in $counters.Keys) { Counter-Delta $before $after $metric }
+                $line = "$Mode,$repeat,$row,$($after['jvm_heap_used_bytes']),$cpu,$($after['wal_bytes']),$($deltas -join ',')"
                 Add-Content -LiteralPath $outputFile -Encoding utf8NoBOM -Value $line
                 $reuse = @('reuse')
                 $line

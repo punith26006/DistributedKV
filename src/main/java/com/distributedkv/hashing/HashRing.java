@@ -10,7 +10,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.function.ToLongFunction;
 
-/** A placement utility for simulations; database replication does not route through the ring. */
+/** Stable virtual-node placement used by the static shard client and distribution tests. */
 public final class HashRing {
     private final NavigableMap<Long, TreeSet<VirtualNode>> ring = new TreeMap<>(Long::compareUnsigned);
     private final Set<String> nodes = new HashSet<>();

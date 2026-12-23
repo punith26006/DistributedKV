@@ -15,6 +15,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.atomic.LongAdder;
 import java.util.zip.CRC32C;
 
 /** Access is serialized by the owning database's mutation lock. */
@@ -34,6 +35,8 @@ public final class Wal implements AutoCloseable {
     private final int maxEntries;
     private final ArrayList<Long> offsets = new ArrayList<>();
     private final Map<UUID, Long> requests = new HashMap<>();
+    private final LongAdder syncCount = new LongAdder();
+    private final LongAdder syncNanos = new LongAdder();
     private volatile long size;
     private volatile long committed;
     private volatile long last;
@@ -193,6 +196,8 @@ public final class Wal implements AutoCloseable {
     public long size() { return size; }
     public long repairedBytes() { return repairedBytes; }
     public boolean healthy() { return healthy; }
+    public long syncCount() { return syncCount.sum(); }
+    public long syncNanos() { return syncNanos.sum(); }
 
     private void remember(long offset, long index, UUID id) {
         offsets.add(offset);
@@ -210,7 +215,13 @@ public final class Wal implements AutoCloseable {
         out.putInt((int) crc.getValue()).flip();
         try {
             write(out, size);
-            force.sync(channel);
+            long started = System.nanoTime();
+            try {
+                force.sync(channel);
+            } finally {
+                syncNanos.add(System.nanoTime() - started);
+                syncCount.increment();
+            }
             size += RECORD_HEADER + length;
         } catch (IOException e) {
             healthy = false;

@@ -137,7 +137,7 @@
     },
     {
       "id": 6,
-      "title": "Client error rate",
+      "title": "Application errors and worker rejections",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -153,6 +153,14 @@
         {
           "refId": "A",
           "expr": "sum by (op,code) (rate(kv_requests_total{op=~\"get|set|delete|ping\",code!~\"ok|missing\"}[1m]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "sum(rate(kv_worker_rejections_total{listener=\"client\"}[1m]))",
           "datasource": {
             "type": "prometheus",
             "uid": "kv-prometheus"
