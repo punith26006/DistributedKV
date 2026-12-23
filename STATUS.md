@@ -17,6 +17,8 @@
 | Cloud feasibility and provider-specific Terraform | PARTIAL | [Feasibility](docs/cloud-deployment.md) and [provider selection gate](infra/terraform/README.md) |
 | Consensus, leader election, dynamic shard migration and compaction | DEFERRED | [Fixed-leader rationale](docs/ADRs/0001-fixed-leader.md) |
 
-The final local candidate verified 28 tests, strict standalone backup/restore, optional loopback gRPC TLS, and a repeat of the Calico recovery drill. The 64-slot default client queue eliminated queue rejection in the controlled 64-client standalone WAL runs, with higher p99 latency. The native TCP and peer channels remain plaintext. The published `d30512a` checks are green. Publication and hosted verification of the local candidate require approval.
+The published `6357298` baseline passed all four hosted checks. The local candidate adds opt-in native client TLS and replica mTLS and a reproducible fenced cluster restore. The 64-slot client queue eliminated rejections in the earlier controlled 64-client workload at a higher p99. Publication and hosted verification of the candidate require approval. [Transport configuration](docs/transport-security.md)
+
+The candidate verified **39 of 41 mandatory checks**, with 31 passing tests per runtime, mounted TLS identities through pod recreation, and a 30-minute encrypted soak with eight fault drills and a matching post-restart digest. Independent security assessment and physical hardware fault validation are the two partial mandatory outcomes. [Candidate evidence](docs/evidence/TRANSPORT_AND_RELIABILITY.md)
 
 See the [consolidated acceptance matrix](docs/evidence/CONSOLIDATED_ACCEPTANCE.md), [final release audit](docs/evidence/FINAL_RELEASE_AUDIT.md) and [completion handoff](docs/handoff/PROJECT_COMPLETION.md).

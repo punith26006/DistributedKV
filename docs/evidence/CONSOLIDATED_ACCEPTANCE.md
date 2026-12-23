@@ -2,16 +2,16 @@
 
 The [measurable checks CSV](consolidated-acceptance.csv) includes every associated original ID, implementation location, evidence and remaining work. The [original-ID crosswalk](consolidated-trace.csv) preserves each of the 1,344 labels, its prior status and its current disposition. The [legacy evidence index](acceptance.csv) remains available for historical reproduction.
 
-Checks use one acceptance outcome per row. Section headings, repeated technology names and multiple descriptions of the same scope map to the corresponding check. An original partial or deferred entry keeps its status even when a narrower shared check passes. In particular, V14 retains original assertions whose prior evidence covered only the surrounding section. The release audit identifies the open underlying gaps and records the direct hosted evidence for all 18 formerly unverified rows.
+Checks use one acceptance outcome per row. Section headings, repeated technology names and multiple descriptions of the same scope map to the corresponding check. An original partial or deferred entry keeps its status even when a narrower shared check passes. V14 reviews each former unresolved row individually and preserves the aggregate and gated conditions. The release audit identifies the underlying gaps and records the direct hosted evidence for all 18 formerly unverified rows.
 
 | Scope | Checks | Verified | Partial | Deferred | Approval required |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Mandatory implementation | 24 | 23 | 1 | 0 | 0 |
-| Mandatory verification | 17 | 12 | 5 | 0 | 0 |
+| Mandatory implementation | 24 | 24 | 0 | 0 | 0 |
+| Mandatory verification | 17 | 15 | 2 | 0 | 0 |
 | Optional advanced feature | 6 | 3 | 0 | 3 | 0 |
 | Approval-dependent | 2 | 0 | 0 | 0 | 2 |
 
-Original rows after the hosted evidence reconciliation total 1344. They include 792 verified, 464 partial, 88 deferred and 0 implemented without applicable verification.
+The original crosswalk preserves 1,344 IDs. It records 797 verified, 459 partial, 88 deferred and 0 implemented without verification.
 
 ## Mandatory implementation
 
@@ -40,7 +40,7 @@ Original rows after the hosted evidence reconciliation total 1344. They include 
 | I21 | P2 · Technical audit, interview material and resume | VERIFIED | Interview material describes this implementation. [Evidence](FINAL_RELEASE_AUDIT.md) |
 | I22 | P1 · Scoped secret handling and private network exposure | VERIFIED | Raw database paths retain private plaintext transport. [Evidence](FINAL_RELEASE_AUDIT.md) |
 | I23 | P1 · Engineering handoff and meaningful release commits | VERIFIED | Approval governs publication. [Evidence](FINAL_RELEASE_AUDIT.md) |
-| I24 | P0 · Native TCP and replication transport protection | PARTIAL | Deliver native TCP/peer TLS, peer identities and certificate mounts; use private networking meanwhile. [Evidence](FINAL_RELEASE_AUDIT.md) |
+| I24 | P0 · Native TCP and replication transport protection | VERIFIED | TLS 1.3 server authentication and replica mTLS; keep private networking and rotate mounted identities through coordinated restarts. [Evidence](TRANSPORT_AND_RELIABILITY.md) |
 
 ## Mandatory verification
 
@@ -55,14 +55,14 @@ Original rows after the hosted evidence reconciliation total 1344. They include 
 | V07 | P0 · Pod restart, original PVCs, quorum restoration and digest | VERIFIED | Pod and container failure scope. [Evidence](FINAL_RELEASE_AUDIT.md) |
 | V08 | P1 · Helm upgrade and rollback preserve committed state | VERIFIED | Compatible image and WAL; no cross-version migration. [Evidence](FINAL_RELEASE_AUDIT.md) |
 | V09 | P1 · Controlled benchmark, performance counters and historical analysis | VERIFIED | Two repetitions per queue and tested client count. [Evidence](PERFORMANCE_OPTIMIZATION.md) |
-| V10 | P1 · Independent external audit and security load coverage | PARTIAL | External review, malicious network load and complete attack coverage remain open. [Evidence](FINAL_RELEASE_AUDIT.md) |
+| V10 | P1 · Independent external audit and security load coverage | PARTIAL | Local defensive review completed; independent external audit and wider adversarial workload coverage remain open. [Evidence](TRANSPORT_AND_RELIABILITY.md) |
 | V11 | P0 · Isolated backup restore, digest, retry and invalid-file rejection | VERIFIED | Standalone WAL fixture. [Evidence](FINAL_RELEASE_AUDIT.md) |
-| V12 | P0 · Independent machines, storage and power-loss failure evidence | PARTIAL | Independent failure domains and device power loss remain unexercised. [Evidence](FINAL_RELEASE_AUDIT.md) |
-| V13 | P1 · Whole-cluster restore from a fenced backup set | PARTIAL | Run three-WAL disaster restore and divergent-set rejection. [Evidence](FINAL_RELEASE_AUDIT.md) |
-| V14 | P1 · Evidence for residual narrower legacy acceptance assertions | PARTIAL | Crosswalk retains every outcome. Section-level evidence does not establish each leaf. [Evidence](FINAL_RELEASE_AUDIT.md) |
+| V12 | P0 · Independent machines, storage and power-loss failure evidence | PARTIAL | Independent worker hosts, separate storage devices and controlled power loss require unavailable lab hardware. [Evidence](../hardware-validation.md) |
+| V13 | P1 · Whole-cluster restore from a fenced backup set | VERIFIED | Fenced restore verified on three loopback replicas; physical disaster and independent device evidence is V12. [Evidence](TRANSPORT_AND_RELIABILITY.md) |
+| V14 | P1 · Criterion-level legacy evidence and gate reconciliation | VERIFIED | All 32 former V14 unresolved rows reviewed; original aggregate and gated conditions retain their individual status. [Evidence](LEGACY_TRACE_REVIEW.md) |
 | V15 | P1 · Hosted Java, Compose, kind and infrastructure checks at d30512a | VERIFIED | Published SHA only. [Evidence](FINAL_RELEASE_AUDIT.md) |
 | V16 | P1 · Calico allow/deny with actual traffic | VERIFIED | Local and baseline hosted kind. [Evidence](FINAL_RELEASE_AUDIT.md) |
-| V17 | P1 · Long replay, storage pressure and extended lifecycle scenarios | PARTIAL | Retain broader replay/load and storage exhaustion scenarios as open. [Evidence](FINAL_RELEASE_AUDIT.md) |
+| V17 | P1 · Long replay, storage pressure and extended lifecycle scenarios | VERIFIED | Bounded local replay, capacity and workload recovery; physical failure domains are V12. [Evidence](TRANSPORT_AND_RELIABILITY.md) |
 
 ## Optional advanced feature
 

@@ -398,9 +398,9 @@ M20.02,Minimal compatible Java runtime,I12,VERIFIED,VERIFIED,All containers on o
 M20.03,Non-root execution,I12,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
 M20.04,No embedded credentials,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
 M20.05,Configurable ports,I12,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
-M20.06,Persistent storage mount points,I12,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M20.06,Persistent storage mount points,I12,PARTIAL,VERIFIED,Verified three independent Compose /data volume mounts and recovery. See LEGACY_TRACE_REVIEW.md
 M20.07,Graceful SIGTERM handling,I12,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
-M20.08,Health checks,I12,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M20.08,Health checks,I12,PARTIAL,VERIFIED,Verified the inherited /live image check and Healthy Compose services. See LEGACY_TRACE_REVIEW.md
 M20.09,Leader,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
 M20.10,Follower 1,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
 M20.11,Follower 2,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
@@ -459,7 +459,7 @@ M22.11,Resource configuration,I14,PARTIAL,PARTIAL,Section-level evidence supplie
 M22.12,Monitoring options,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
 M22.13,Image tag,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
 M22.14,Ports,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
-M22.15,Storage class,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.15,Storage class,I14,PARTIAL,VERIFIED,Rendered and checked an explicit Helm storage class on the PVC template. See LEGACY_TRACE_REVIEW.md
 M22.16,WAL capacity,I14,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
 M22.17,CPU,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
 M22.18,Memory,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
@@ -505,32 +505,32 @@ M23.29,Latency,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queri
 M23.30,JVM resources,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
 M23.31,Failure and recovery,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
 M24,TERRAFORM AND CLOUD INFRASTRUCTURE,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.01,Provider configuration,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.02,Pinned provider versions,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.03,Virtual machine,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.04,Virtual network,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.05,Firewall/security group,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.06,Persistent block storage,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.07,Restricted administrative access,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.08,Variables,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.09,Outputs,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.10,Example configuration,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.11,Deployment documentation,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.12,Rollback procedure,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.13,Resource cleanup procedure,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.01,Provider configuration,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.02,Pinned provider versions,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.03,Virtual machine,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.04,Virtual network,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.05,Firewall/security group,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.06,Persistent block storage,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.07,Restricted administrative access,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.08,Variables,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.09,Outputs,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.10,Example configuration,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.11,Deployment documentation,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.12,Rollback procedure,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.13,Resource cleanup procedure,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
 M24.14,terraform fmt -check,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
 M24.15,terraform init -backend=false,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
 M24.16,terraform validate,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.17,Static infrastructure review,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.18,Provider,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.19,Region,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.20,VM specification,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.21,Storage requirement,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.22,Network configuration,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.23,Estimated cost,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.24,Free-tier eligibility,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.25,Possible charges,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-M24.26,Rollback procedure,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.17,Static infrastructure review,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.18,Provider,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.19,Region,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.20,VM specification,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.21,Storage requirement,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.22,Network configuration,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.23,Estimated cost,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.24,Free-tier eligibility,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.25,Possible charges,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+M24.26,Rollback procedure,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
 M25,BACKUP AND DISASTER RECOVERY,I18,VERIFIED,VERIFIED,Whole-cluster disaster restore remains an operator procedure
 M25.01,Consistent WAL backup,I18,VERIFIED,VERIFIED,Whole-cluster disaster restore remains an operator procedure
 M25.02,Backup checksum verification,I18,VERIFIED,VERIFIED,Whole-cluster disaster restore remains an operator procedure
@@ -562,7 +562,7 @@ M26.19,Pod recreation test,V07,VERIFIED,VERIFIED,Single local worker failure dom
 M26.20,Terraform formatting,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
 M26.21,Terraform validation,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
 M26.22,Static security checks,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
-M27,DAY 2 — COMPLETE TESTING REQUIREMENTS,V14,PARTIAL,PARTIAL,Coverage varies by subrequirement
+M27,DAY 2 — COMPLETE TESTING REQUIREMENTS,V14,PARTIAL,PARTIAL,Mixed legacy scope. Direct checks and open gates are listed in LEGACY_TRACE_REVIEW.md
 M27.01,LRU ordering,I05,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
 M27.02,LFU frequency buckets,I06,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
 M27.03,TTL boundaries,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
@@ -625,7 +625,7 @@ M27.59,Leader pod recreation,V07,VERIFIED,VERIFIED,Single local worker failure d
 M27.60,PVC-backed WAL recovery,I21,VERIFIED,VERIFIED,Local source review
 M27.61,Replication catch-up,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
 M27.62,Quorum-loss behavior,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
-M27.63,Startup probe behavior,I21,PARTIAL,PARTIAL,The stated broader scenario has no corresponding end-to-end run | Original scope remains open; see V14
+M27.63,Startup probe behavior,I21,PARTIAL,VERIFIED,"Observed failed startup while gated, then Ready with zero restarts and the verified WAL digest. See LEGACY_TRACE_REVIEW.md"
 M27.64,Liveness probe behavior,I21,VERIFIED,VERIFIED,Local source review
 M27.65,Readiness probe behavior,I21,VERIFIED,VERIFIED,Local source review
 M27.66,Graceful termination,I21,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
@@ -965,7 +965,7 @@ M36.70,Complete resume bullets,I21,VERIFIED,VERIFIED,Local failure and performan
 M36.71,Verify clean-clone reproducibility,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
 M36.72,Scan Git history for secrets,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
 M36.73,Prepare GitHub publication,I23,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
-M37,PRIORITY AND FALLBACK RULES,V14,PARTIAL,PARTIAL,Coverage varies by subrequirement
+M37,PRIORITY AND FALLBACK RULES,V14,PARTIAL,PARTIAL,Mixed legacy scope. Direct checks and open gates are listed in LEGACY_TRACE_REVIEW.md
 M37.01,TCP protocol,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
 M37.02,Concurrent storage,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
 M37.03,TTL,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
@@ -1021,7 +1021,7 @@ M38.17,VERIFIED,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual 
 M38.18,IMPLEMENTED_NOT_VERIFIED,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
 M38.19,PARTIAL,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
 M38.20,DEFERRED,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
-M39,FINAL RELEASE ACCEPTANCE,V14,PARTIAL,PARTIAL,Coverage varies by subrequirement
+M39,FINAL RELEASE ACCEPTANCE,V14,PARTIAL,PARTIAL,Mixed legacy scope. Direct checks and open gates are listed in LEGACY_TRACE_REVIEW.md
 M39.01,Clean Maven build,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
 M39.02,Real TCP operations,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
 M39.03,Thread-safe storage,I21,VERIFIED,VERIFIED,Local source review
@@ -1099,7 +1099,7 @@ M40.09,Zero-cost feasibility,I20,PARTIAL,PARTIAL,Section-level evidence supplied
 41.B.7,Configurable storage classes,I14,VERIFIED,VERIFIED,Only the default class exercised in kind
 41.B.8,CPU and memory resource requests,I14,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
 41.B.9,CPU and memory resource limits,I14,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
-41.B.10,Startup probes,I13,PARTIAL,PARTIAL,No deliberately prolonged WAL replay test in Kubernetes | Original scope remains open; see V14
+41.B.10,Startup probes,I13,PARTIAL,VERIFIED,Exercised startup probe gating with the Kubernetes WAL replay fixture. See LEGACY_TRACE_REVIEW.md
 41.B.11,Liveness probes,I13,VERIFIED,VERIFIED,Single local worker failure domain
 41.B.12,Readiness probes,I13,VERIFIED,VERIFIED,Single local worker failure domain
 41.B.13,Graceful node shutdown,V07,VERIFIED,VERIFIED,Single local worker failure domain
@@ -1181,7 +1181,7 @@ M40.09,Zero-cost feasibility,I20,PARTIAL,PARTIAL,Section-level evidence supplied
 41.D.b09,Process-level failure testing,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
 41.D.b10,Container-level failure testing,I12,VERIFIED,VERIFIED,All containers on one physical host
 41.D.b11,Kubernetes pod-level failure testing,I13,VERIFIED,VERIFIED,Single local worker failure domain
-41.D.b12,Kubernetes worker-node failure testing,V14,DEFERRED,DEFERRED,"Only local process, container and available pod checks"
+41.D.b12,Kubernetes worker-node failure testing,V12,DEFERRED,DEFERRED,Independent worker hardware required. See ../hardware-validation.md
 41.D.b13,Independent physical-machine failure testing,V12,DEFERRED,DEFERRED,"Only local process, container and available pod checks"
 41.D.b14,Availability-zone failure testing,V12,DEFERRED,DEFERRED,"Only local process, container and available pod checks"
 41.E,CLOUD AND DEVOPS,I20,PARTIAL,PARTIAL,Status varies by criterion | Original scope remains open; see V14
@@ -1202,13 +1202,13 @@ M40.09,Zero-cost feasibility,I20,PARTIAL,PARTIAL,Section-level evidence supplied
 41.E.15,Secure networking,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
 41.E.16,Rollback procedures,I13,VERIFIED,VERIFIED,Single local worker failure domain
 41.E.17,Resource cleanup documentation,I20,VERIFIED,VERIFIED,
-41.E.b01,Approved cloud provider,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+41.E.b01,Approved cloud provider,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
 41.E.b02,Configurable VM specification,I20,VERIFIED,VERIFIED,
-41.E.b03,Virtual network,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-41.E.b04,Firewall or security group,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
-41.E.b05,Persistent block storage,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+41.E.b03,Virtual network,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+41.E.b04,Firewall or security group,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
+41.E.b05,Persistent block storage,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
 41.E.b06,Restricted SSH access,I20,VERIFIED,VERIFIED,
-41.E.b07,Configurable region,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+41.E.b07,Configurable region,G01,DEFERRED,DEFERRED,Provider-specific acceptance awaits approval. See LEGACY_TRACE_REVIEW.md
 41.E.b08,Variables and outputs,I20,VERIFIED,VERIFIED,
 41.E.b09,Example configuration,I20,VERIFIED,VERIFIED,
 41.E.b10,Cost documentation,I20,VERIFIED,VERIFIED,

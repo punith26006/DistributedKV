@@ -1,0 +1,59 @@
+DistributedKV transport runtime excerpts, local verification on 2026-12-23 IST
+Windows final candidate
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+Linux Temurin 21 exact candidate, fresh Docker build
+#12 60.91 [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+#12 159.8 [INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+#12 163.4 [INFO] BUILD SUCCESS
+#12 269.0 [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+#12 281.5 [INFO] BUILD SUCCESS
+
+Compose tls and monitoring
+COMPOSE PASS: independent WAL volumes, one-follower majority, quorum loss, recovery, leader recreation and retry.
+MONITORING PASS: three live targets, post-recreation leader write count 1 -> 2, six dashboards.
+
+Compose plain and monitoring
+COMPOSE PASS: independent WAL volumes, one-follower majority, quorum loss, recovery, leader recreation and retry.
+MONITORING PASS: three live targets, post-recreation leader write count 1 -> 2, six dashboards.
+
+Calico, mounted Secrets, Helm and recovery
+NETWORK POLICY PASS: TLS client wrote via the leader, unapproved traffic was blocked, and the follower rejected plaintext.
+KUBERNETES SCRAPE PASS: approved Prometheus saw three targets and a successful database write.
+Before recreation committed/applied=3 sha256=8a9008d2d643aa5e81ea8af12385a499859175b17bfe902f1fd82f8c23eaa2c3 on all replicas.
+distributed-kv-1 recreated with original WAL claim.
+distributed-kv-1 container completed SIGTERM shutdown and restarted within its existing pod.
+distributed-kv-0 recreated with original WAL claim.
+After recreation committed/applied=3 sha256=8a9008d2d643aa5e81ea8af12385a499859175b17bfe902f1fd82f8c23eaa2c3 on all replicas.
+Helm upgrade and rollback preserved the committed key.
+No quorum committed/applied=3 last=4 sha256=8a9008d2d643aa5e81ea8af12385a499859175b17bfe902f1fd82f8c23eaa2c3.
+Restored quorum committed/applied=4 sha256=503730dc35d4a116564db39d78d47c1286a1e60ffffa6a3ff59967b9f222b0e8 on all replicas.
+KUBERNETES PASS: controlled follower and leader pod recreation, retained PVCs, converged hashes and duplicate retry at index 4.
+
+Fenced cluster restore and standalone backup
+Original group fenced: index=2 digest=5efc89e0ac697c4d9ad660735f557bd8b9b5af652314d1474013d591a02a8953
+Backup verified at committed index 2
+Restored WAL for committed index 2
+Backup verified at committed index 2
+Restored WAL for committed index 2
+Backup verified at committed index 2
+Restored WAL for committed index 2
+Fenced restore preflight rejected restore needs three WALs
+Fenced restore preflight rejected unexpected committed index
+Fenced restore preflight rejected divergent log at index 2
+Fenced restore preflight rejected replica owner mismatch
+RESTORE PASS: restored index=2 digest=5efc89e0ac697c4d9ad660735f557bd8b9b5af652314d1474013d591a02a8953, original retry index=2, new quorum write index=3
+BACKUP PASS: committed=1 applied=1 last=1 sha256=e50e5921460039ef5aa12838257c541a9206eb8cae839b7d9f1d71b3b53b258a, recovered key and request index, legacy manifest accepted, overwrite, bad index, bad identity and corruption rejected
+
+Larger replay and configured storage bounds
+LARGE REPLAY PASS entries=12288 bytes=51486796 startup_and_checks_seconds=8.495 digest=c1cd28640887a2a3b073d102a8829a111bb5f01406641d0ca32e3d97450d2932
+WAL CAPACITY PASS index=31 bytes=1018891 digest=932221ee41dbe8f83bc848d6263ac8e25df9e50950a07f5d799c4a015ca25aa4
+LIVE STORE CAPACITY PASS index=31 bytes=1018891 digest=8c8cd4e7210a957e3aa5dff9b0d436e79e8be7674f79374d6d2181252654c17c
+
+Completed 30-minute soaks and post-restart snapshots
+SOAK PASS minutes=30 faults=8 committed=12298 digest=19af89c9b48a66c6be025f6d2e4dd4f260cf84c51478cefa894de61700861d60
+SOAK PASS minutes=30 faults=8 committed=12325 digest=19af89c9b48a66c6be025f6d2e4dd4f260cf84c51478cefa894de61700861d60

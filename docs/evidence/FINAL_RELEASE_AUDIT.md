@@ -1,5 +1,19 @@
 # Final release audit
 
+## Native TLS and reliability candidate
+
+Published `6357298` remains the GitHub baseline and passed all four hosted workflows. The local candidate adds JSSE TLS on the existing selector, mutual replica identity verification, mounted credentials, fenced three-WAL restore, and sustained-workload evidence. The hosted workflows for these commits require publication approval. [Candidate test evidence and review](TRANSPORT_AND_RELIABILITY.md)
+
+The local candidate passed 31 automated tests per runtime on Windows and Linux Java 21, with zero failures or skips. Compose verified both protected and default modes and live monitoring. The Calico TLS drill verified mounted identities, allowed and denied paths, peer plaintext rejection, three Prometheus targets, PVC reuse, Helm rollback and identical committed state after quorum restoration. [Runtime evidence](transport-runtime.txt)
+
+Local acceptance is **39 of 41 mandatory checks verified**. V10 remains partial pending independent security review, and V12 remains partial pending independent hardware, storage-device and power-loss tests. Three of six optional checks are verified, and two outcomes require approval. The 30-minute encrypted run completed eight fault drills and 62,008 successful requests with zero unexpected errors or timeouts. A complete restart preserved committed index 12,325 and its state digest. [Consolidated acceptance](CONSOLIDATED_ACCEPTANCE.md) · [Soak measurements](TRANSPORT_AND_RELIABILITY.md)
+
+The implementation and verification changes are in `bb7c7c5` for native TLS, `2a86115` for reproducible disaster restore and reliability drills, and `3a5ed8b` for the isolated Compose client fixture.
+
+The candidate preserves all 1,344 original requirement IDs. The V14 review examined the former unresolved entries individually and routed physical and provider conditions to their owning checks. The locally verified functional and lifecycle criteria retain their scope. Independent security assessment and hardware failure testing still need external resources. [Legacy review](LEGACY_TRACE_REVIEW.md) · [Hardware validation plan](../hardware-validation.md)
+
+## Earlier release audit from the d30512a baseline
+
 Verification date December 23, 2026 IST. Published baseline `d30512a`. The follow-up is a local release candidate. The working environment used Windows with Temurin 25 compiling for Java 21, pinned Linux Temurin 21 under Docker, and a fresh single-node kind cluster with Calico. This work incurred ₹0.
 
 | Local commit | Scope |
