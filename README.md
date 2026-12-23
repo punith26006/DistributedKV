@@ -113,3 +113,7 @@ Cluster mode relies on a fixed writer and retained per-node storage. Writes requ
 - [Algorithm audit](docs/algorithms.md), [final benchmark report](benchmarks/reports/FINAL_BENCHMARK_REPORT.md) and [monitoring](docs/observability.md)
 - [gRPC gateway](docs/grpc.md), [static shard CLI](docs/sharding.md), and [cloud feasibility](docs/cloud-deployment.md)
 - [Interview preparation](docs/interview.md), [resume bullets](docs/resume.md) and [maintenance guide](docs/FOR_AFTER_DEC30.md)
+
+## License
+
+DistributedKV is licensed under the [MIT License](LICENSE).
