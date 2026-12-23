@@ -46,11 +46,17 @@ function Test-Endpoint([string]$Path, [int]$Status) {
     $response.StatusCode -eq $Status
 }
 
-function Read-WriteMetric {
-    $query = [uri]::EscapeDataString('sum(kv_requests_total{op="set",code="ok"})')
+function Read-Prometheus([string]$Expression) {
+    $query = [uri]::EscapeDataString($Expression)
     $body = Invoke-RestMethod -Uri "http://127.0.0.1:$PrometheusPort/api/v1/query?query=$query" -TimeoutSec 3
-    if ($body.data.result.Count -ne 1) { return -1 }
-    [double]$body.data.result[0].value[1]
+    if ($body.status -ne 'success') { throw "Prometheus query failed: $Expression" }
+    $body.data
+}
+
+function Read-WriteMetric([string]$Expression) {
+    $body = Read-Prometheus $Expression
+    if ($body.result.Count -ne 1) { return -1 }
+    [double]$body.result[0].value[1]
 }
 
 try {
@@ -89,14 +95,19 @@ try {
             $targets = Invoke-RestMethod -Uri "http://127.0.0.1:$PrometheusPort/api/v1/targets" -TimeoutSec 3
             @($targets.data.activeTargets | Where-Object { $_.health -eq 'up' }).Count -eq 3
         }
-        $baseline = Read-WriteMetric
+        # Wait for a leader sample collected after its recreation, using the scraper's clock.
+        $fence = (Read-Prometheus 'time()').result[1]
+        $metric = 'kv_requests_total{instance="distributed-kv-0:7413",op="set",code="ok"}'
+        $freshWriteMetric = "$metric and (timestamp($metric) > $fence)"
+        Wait-Until 'post-recreation leader write counter' { (Read-WriteMetric $freshWriteMetric) -ge 0 }
+        $baseline = Read-WriteMetric $freshWriteMetric
         Invoke-Kv OK @('SET', "$runKey-observed", 'metric')
-        Wait-Until 'write metric advances' { (Read-WriteMetric) -gt $baseline }
+        Wait-Until 'write metric advances' { (Read-WriteMetric $freshWriteMetric) -gt $baseline }
         Wait-Until 'six provisioned Grafana dashboards' {
             $dashboards = Invoke-RestMethod -Uri "http://127.0.0.1:$GrafanaPort/api/search?type=dash-db" -TimeoutSec 3
             @($dashboards | Where-Object { $_.uid -like 'kv-*' }).Count -eq 6
         }
-        "MONITORING PASS: three live targets, write count $baseline -> $(Read-WriteMetric), six dashboards."
+        "MONITORING PASS: three live targets, post-recreation leader write count $baseline -> $(Read-WriteMetric $freshWriteMetric), six dashboards."
     }
 } finally {
     if (-not $Keep) { Invoke-Compose down }

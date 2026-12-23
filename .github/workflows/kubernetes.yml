@@ -2,7 +2,7 @@ name: Kubernetes recovery
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["infra/kubernetes/**", "infra/helm/**", "scripts/kubernetes*.ps1"]
+    paths: ["infra/kubernetes/**", "infra/helm/**", "scripts/kubernetes*.ps1", ".github/workflows/kubernetes.yml"]
 permissions:
   contents: read
 jobs:
@@ -24,13 +24,13 @@ jobs:
           mv .local/linux-amd64/helm .local/bin/
           printf '%s\n' "$PWD/.local/bin" >> "$GITHUB_PATH"
       - run: docker build -f infra/docker/Dockerfile -t distributed-kv:local .
-      - run: |
-          docker pull prom/prometheus:v3.11.1
+      - name: Prepare policy-enabled kind cluster
+        run: |
           kind create cluster --name distributed-kv-ci --config infra/kubernetes/kind-calico.yaml --kubeconfig .local/ci.kubeconfig
           kubectl --kubeconfig .local/ci.kubeconfig apply -k infra/kubernetes/policy-controller
           kubectl --kubeconfig .local/ci.kubeconfig -n kube-system rollout status daemonset/calico-node --timeout=240s
           kubectl --kubeconfig .local/ci.kubeconfig wait --for=condition=Ready nodes --all --timeout=120s
-          kind load docker-image distributed-kv:local prom/prometheus:v3.11.1 --name distributed-kv-ci
+          kind load docker-image distributed-kv:local --name distributed-kv-ci
           helm lint infra/helm/distributed-kv
           helm template distributed-kv infra/helm/distributed-kv --namespace distributed-kv > .local/rendered.yaml
           diff -wB infra/kubernetes/database.yaml .local/rendered.yaml

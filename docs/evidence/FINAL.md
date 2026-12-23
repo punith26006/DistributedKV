@@ -44,6 +44,8 @@ The existing baseline was published to GitHub as `36d6847` and its hosted Java c
 
 Complete verification, partial and deferred totals are in the [acceptance matrix](ACCEPTANCE.md). Project spending remains ₹0. No cloud infrastructure or billing changes were made.
 
+At `9394c29`, hosted infrastructure validation passed and Java passed on retry after a Maven Wrapper download failure. The hosted Compose test timed out when its counter check compared samples across a leader restart. The corrected test waits for a post-restart leader scrape before measuring a write. The hosted kind job reached a Ready node and stopped at image import with a missing content digest. The workflow now imports only the locally built database image and lets Kubernetes pull the pinned-version Prometheus image for the policy test. [Java run](https://github.com/punith26006/DistributedKV/actions/runs/51283264658) · [Compose run](https://github.com/punith26006/DistributedKV/actions/runs/51283301948) · [Kubernetes run](https://github.com/punith26006/DistributedKV/actions/runs/51283309728) · [Infrastructure run](https://github.com/punith26006/DistributedKV/actions/runs/51283316868)
+
 ### Safe branch publication
 
 ```powershell
@@ -53,4 +55,4 @@ git push origin main
 gh run list --repo punith26006/DistributedKV --branch main
 ```
 
-Both publication passes use ordinary fast-forward-compatible pushes to the configured origin. Hosted workflow results correspond to specific commit SHAs. [Hosted checks](https://github.com/punith26006/DistributedKV/actions)
+Publication uses ordinary fast-forward-compatible pushes to the configured origin. Hosted workflow results correspond to specific commit SHAs. [Hosted checks](https://github.com/punith26006/DistributedKV/actions)
