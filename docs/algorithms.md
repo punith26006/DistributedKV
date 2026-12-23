@@ -37,3 +37,11 @@ flowchart LR
     B1 --> BH[Head is oldest among equal-frequency entries]
     B2 --> BH2[Each bucket keeps its own recency list]
 ```
+## Release additions
+
+| Concept and implementation | Complexity and engineering trade-off | Evidence and interview prompt |
+| --- | --- | --- |
+| Client-side shard ownership in `StaticShardMap.read/owner` using the custom `HashRing` | For S shards and V virtual nodes per shard, space is O(SV) and lookup is O(key bytes + log(SV)), with a deterministic first owner at collisions. The static map permits independent WALs. Replacing it while data is live requires a migration contract. | `StaticShardIT`. What happens to a retry if the owner is unavailable or the map changes? |
+| Committed-state inspection in `Database.tryCommittedSnapshot` and `Store.stateHash` | Index sampling and hashing occur within one mutation lock acquisition; SHA-256 serialization sorts K entries, giving O(K log K + key/value bytes) time and O(K) entry references. The HTTP route is read-only and loopback-only. | `NetworkIT` and the Kubernetes recovery probe. Why is an index alone insufficient to prove convergence? |
+| Selector admission in `NioServer.read` and durable lock timing in `Database.lockForMutation` | The fixed-size executor applies immediate rejection at capacity; counters have bounded labels and O(1) updates. The fair lock serializes mutations to preserve deterministic WAL and follower ordering. | Queue regression and focused benchmark. How do you separate queue rejection from lock timeout and disk overhead? |
+| Optional transport in `GrpcGateway.submit/forward` | Protobuf and HTTP/2 are library-provided. The adapter routes a bounded message to the existing TCP client, with O(message bytes) conversion and a fixed worker queue. A second transport shares the original commit and deduplication semantics. | `GrpcGatewayTest`. Why can a timed-out write still be committed? |

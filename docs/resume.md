@@ -1,5 +1,5 @@
 # DistributedKV — Cloud-Native Replicated Key-Value Database
 
-- Built a Java 21 binary key-value engine with bounded selector-based TCP networking, concurrent storage, TTL expiration, custom LRU and LFU caches, and virtual-node consistent hashing.
-- Implemented CRC32C write-ahead logging, majority-durable fixed-leader replication, persistent UUID deduplication and follower catch-up, verified through 22 Java tests spanning process crashes, quorum loss and state convergence.
-- Deployed three local Kubernetes StatefulSet replicas with independent WAL PVCs and verified pod recovery and Helm rollback. Provisioned six Grafana dashboards, added GitHub Actions workflows, and measured p50, p95 and p99 across four deployment modes.
+- Built a concurrent Java 21 binary key-value engine with bounded selector-based TCP networking, TTL, custom LRU/LFU eviction and virtual-node consistent hashing for static shard routing.
+- Implemented CRC32C write-ahead logging, majority-durable fixed-leader replication and persistent UUID deduplication. Passed 25 core tests covering crash recovery, quorum loss, catch-up and committed-state convergence.
+- Deployed three local Kubernetes replicas with independent WAL PVCs, verified Helm rollback and PVC-backed recovery, and provisioned six Grafana dashboards. Measured a median 563 successful ops/s and a 178 ms median run-level p99 with eight clients and a 95% read workload through kind port-forward.

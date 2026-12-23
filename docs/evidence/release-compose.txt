@@ -1,0 +1,10 @@
+status=OK index=5101
+status=UNKNOWN index=0
+status=MISSING index=0
+status=OK index=0
+status=OK index=0
+status=OK index=0
+status=OK index=0
+COMPOSE PASS: independent WAL volumes, one-follower majority, quorum loss, recovery, leader recreation and retry.
+status=OK index=5103
+MONITORING PASS: three live targets, write count 0 -> 2, six dashboards.

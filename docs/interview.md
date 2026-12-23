@@ -313,3 +313,14 @@ The current protected network and bearer credential identify the fixed leader wi
 - Storage and algorithms — `Store.put`, `Store.touch`, `Store.expireLocked` and `HashRing.owner`.
 - Persistence and replication — `Wal.open`, `Wal.persist`, `Database.finishPending`, `Database.replicate`.
 - Evidence — `NetworkIT`, `ClusterIT`, `WalTest`, `scripts/fault-test.ps1` and the acceptance matrix.
+## Release follow-up questions
+
+**Why did a 64-client benchmark show more failures than requests reaching the application handler?** The TCP pool rejects submissions at its admission boundary. Its worker-rejection counter and the handler status counters measure different stages. Counters sampled around a run can also include warm-up.
+
+**How do two replicas with the same index prove that they applied the same mutations?** During a controlled quiet point, compare committed and applied indexes and a digest over a canonical key, value and expiry serialization. The recovery script compares all three snapshots before and after the tested fault.
+
+**What happens when the owner of a static shard is offline?** The client reports the selected owner and its transport failure. A fallback owner could accept the same request ID in a separate WAL, so the static client keeps ownership fixed.
+
+**How do you verify that a Kubernetes NetworkPolicy matters?** Run one allowed client and one unapproved client against the same healthy service and require different outcomes. Check the dataplane and repeat with in-cluster monitoring and peer traffic.
+
+**Does the gRPC gateway change the durability boundary?** The gateway forwards to the established TCP backend. The database still decides WAL, quorum, commit and apply, and caller-provided request IDs survive a retry through either transport.

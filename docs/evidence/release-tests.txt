@@ -1,0 +1,43 @@
+Windows, Maven Wrapper clean install
+[INFO] Running com.distributedkv.hashing.HashRingTest
+hash_ring_keys=20000 distribution={a=6485, b=6631, c=6884} moved_to_added_node=4833
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.585 s -- in com.distributedkv.hashing.HashRingTest
+[INFO] Running com.distributedkv.storage.StoreTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.786 s -- in com.distributedkv.storage.StoreTest
+[INFO] Running com.distributedkv.wal.WalTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.412 s -- in com.distributedkv.wal.WalTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running com.distributedkv.integration.ClusterIT
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.06 s -- in com.distributedkv.integration.ClusterIT
+[INFO] Running com.distributedkv.integration.NetworkIT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.05 s -- in com.distributedkv.integration.NetworkIT
+[INFO] Running com.distributedkv.integration.StaticShardIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.715 s -- in com.distributedkv.integration.StaticShardIT
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+Pinned container JDK 21, clean verification build
+#11 28.95 [INFO] Running com.distributedkv.hashing.HashRingTest
+#11 29.48 hash_ring_keys=20000 distribution={a=6485, b=6631, c=6884} moved_to_added_node=4833
+#11 29.55 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.617 s -- in com.distributedkv.hashing.HashRingTest
+#11 29.55 [INFO] Running com.distributedkv.storage.StoreTest
+#11 29.76 [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.235 s -- in com.distributedkv.storage.StoreTest
+#11 29.76 [INFO] Running com.distributedkv.wal.WalTest
+#11 30.04 [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.285 s -- in com.distributedkv.wal.WalTest
+#11 30.06 [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+#11 33.45 [INFO] Running com.distributedkv.integration.StaticShardIT
+#11 35.54 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.091 s -- in com.distributedkv.integration.StaticShardIT
+#11 35.54 [INFO] Running com.distributedkv.integration.ClusterIT
+#11 40.20 [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.663 s -- in com.distributedkv.integration.ClusterIT
+#11 40.20 [INFO] Running com.distributedkv.integration.NetworkIT
+#11 43.84 [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.638 s -- in com.distributedkv.integration.NetworkIT
+#11 43.86 [INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+#11 44.08 [INFO] BUILD SUCCESS
+
+Optional gRPC gateway, Windows Maven Wrapper clean verify
+[INFO] Running com.distributedkv.grpc.GrpcGatewayTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.23 s -- in com.distributedkv.grpc.GrpcGatewayTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+Shaded gRPC gateway JAR launched and returned OK against the Compose TCP leader.

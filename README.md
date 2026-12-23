@@ -13,7 +13,7 @@ DistributedKV is an original Java 21 key-value database with a binary TCP protoc
 Use JDK 21 and Git. The Maven Wrapper downloads its pinned tools and dependencies on the first build. Runtime code uses the standard library.
 
 ```powershell
-git clone <repository-or-local-checkout-path> DistributedKV
+git clone https://github.com/punith26006/DistributedKV.git
 cd DistributedKV
 .\mvnw.cmd -B clean verify
 ```
@@ -37,6 +37,8 @@ java -jar target/distributed-kv-0.1.0.jar client 127.0.0.1 7411 DELETE profile
 
 `GET` prints base64. The `b64:` prefix accepts binary input. `SET` and `DELETE` take an optional UUID for retrying an ambiguous outcome. A TTL of zero sets no expiration. The default WAL is `data/node.wal`. Health and metrics listen on `http://127.0.0.1:7413`.
 
+The optional gRPC gateway forwards to a configured TCP backend and shares its WAL, quorum and request-ID behavior. The static shard client routes binary keys to explicitly configured independent owners. [gRPC gateway](docs/grpc.md) · [Static shard CLI](docs/sharding.md)
+
 ## Run with Docker Compose
 
 ```powershell
@@ -53,7 +55,8 @@ Compose publishes the leader’s client and metrics ports to loopback. The monit
 - [Kubernetes and Helm runbook](docs/kubernetes.md), [status](STATUS.md) and [acceptance matrix](docs/evidence/ACCEPTANCE.md)
 - [Architecture](docs/architecture.md), [protocol](docs/protocol.md) and [replication](docs/replication.md)
 - [Consistency](docs/consistency.md), [durability](docs/durability.md), [security](docs/security.md) and [backup and recovery](docs/backup-recovery.md)
-- [Algorithm audit](docs/algorithms.md), [benchmark report](benchmarks/reports/LOCAL.md) and [monitoring](docs/observability.md)
+- [Algorithm audit](docs/algorithms.md), [final benchmark report](benchmarks/reports/FINAL_BENCHMARK_REPORT.md) and [monitoring](docs/observability.md)
+- [Release evidence](docs/evidence/FINAL.md) and [cloud feasibility](docs/cloud-deployment.md)
 - [Interview preparation](docs/interview.md), [resume bullets](docs/resume.md) and [maintenance guide](docs/FOR_AFTER_DEC30.md)
 
 The cluster relies on a single fixed writer and retained per-node storage. Keep the plaintext protocol on a controlled, trusted network.

@@ -36,7 +36,21 @@ The StatefulSet creates all three pods in parallel. The headless Service publish
 
 The deployment publishes a ClusterIP client service for ordinal zero. The chart allows inbound TCP from labeled client pods to the client port and only ordinal zero to the peer port. The optional monitoring rule allows same-namespace Prometheus pods to reach the HTTP port. Egress is limited to peers and cluster DNS. Enforcement depends on the CNI. Restrict namespace write permissions because labels grant network access. Port-forwarding is for local operator access.
 
-The local kind CNI admitted both the labeled and unlabeled test clients. Treat the policy YAML as configured and require a NetworkPolicy-capable CNI before using its rules as a trust boundary. [Runtime policy probe](evidence/kubernetes-policy.txt)
+The baseline kindnet run admitted both labeled and unlabeled clients. The release's isolated Calico cluster accepted the labeled leader write and blocked unlabeled client and peer access. Require a NetworkPolicy-capable CNI for any environment that uses these rules as a trust boundary. [Baseline probe](evidence/kubernetes-policy.txt) · [Release Calico probe](evidence/release-policy.txt)
+
+For policy verification on an isolated lab cluster, use the pinned Calico overlay. The existing cgroup-v1 kind workaround remains scoped to local clusters. The Calico profile disables the embedded CNI and uses the same pod CIDR in kind and Calico. [Calico system requirements](https://docs.tigera.io/calico/latest/getting-started/kubernetes/requirements)
+
+```powershell
+kind create cluster --name distributed-kv-calico --config infra/kubernetes/kind-calico.yaml --kubeconfig .local/distributed-kv-calico.kubeconfig
+kubectl --kubeconfig .local/distributed-kv-calico.kubeconfig apply -k infra/kubernetes/policy-controller
+kubectl --kubeconfig .local/distributed-kv-calico.kubeconfig -n kube-system rollout status daemonset/calico-node --timeout=240s
+kind load docker-image distributed-kv:local --name distributed-kv-calico
+./scripts/kubernetes-demo.ps1 -Kubeconfig .local/distributed-kv-calico.kubeconfig
+./scripts/kubernetes-policy-test.ps1 -Kubeconfig .local/distributed-kv-calico.kubeconfig -VerifyMonitoring
+./scripts/kubernetes-fault-test.ps1 -Kubeconfig .local/distributed-kv-calico.kubeconfig -UpgradeRollback -QuorumLoss
+```
+
+The policy test sends a real write through the leader Service, checks ingress from unlabelled peers, checks unauthenticated read-only peer STATUS from follower loopback and verifies a labelled Prometheus scrape. The recovery command deliberately takes both followers offline temporarily in the selected test namespace. It is intended for a disposable cluster without other clients. [Release policy evidence](evidence/release-policy.txt) · [Release recovery evidence](evidence/release-kubernetes.txt)
 
 Each pod has its own WAL PVC and non-root runtime. The PodDisruptionBudget sets `minAvailable: 2` for voluntary evictions. Two Ready pods can include both followers, so the PDB alone does not guarantee leader service. Direct pod deletion can bypass the PDB. Keep storage and memory sizing identical across the three members and preserve each ordinal’s PVC.
 

@@ -1,0 +1,47 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+Before recreation committed/applied=2 sha256=0e3dc96b610b1c815bdc7945a78dd97aaf16537a20d8a6f38a45f193164b8386 on all replicas.
+pod "distributed-kv-1" deleted from distributed-kv namespace
+pod/distributed-kv-1 condition met
+distributed-kv-1 recreated with original WAL claim.
+pod/distributed-kv-1 condition met
+distributed-kv-1 container completed SIGTERM shutdown and restarted within its existing pod.
+pod "distributed-kv-0" deleted from distributed-kv namespace
+pod/distributed-kv-0 condition met
+distributed-kv-0 recreated with original WAL claim.
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+status=OK index=0
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+After recreation committed/applied=2 sha256=0e3dc96b610b1c815bdc7945a78dd97aaf16537a20d8a6f38a45f193164b8386 on all replicas.
+Release "distributed-kv" has been upgraded. Happy Helming!
+NAME: distributed-kv
+LAST DEPLOYED: Wed Dec 23 13:26:03 2026
+NAMESPACE: distributed-kv
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+status=OK index=0
+Rollback was a success! Happy Helming!
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+status=OK index=0
+Helm upgrade and rollback preserved the committed key.
+statefulset.apps/distributed-kv scaled
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+command terminated with exit code 1
+status=UNKNOWN index=0
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+command terminated with exit code 1
+status=MISSING index=0
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+status=OK index=0
+No quorum committed/applied=2 last=3 sha256=0e3dc96b610b1c815bdc7945a78dd97aaf16537a20d8a6f38a45f193164b8386.
+statefulset.apps/distributed-kv scaled
+Waiting for 3 pods to be ready...
+Waiting for 2 pods to be ready...
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 3 new pods have been updated...
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+status=OK index=0
+Restored quorum committed/applied=3 sha256=cdc22b86c3ca207fa0589ae133720b60bc216f2766a9f9500089290973989f3f on all replicas.
+KUBERNETES PASS: controlled follower and leader pod recreation, retained PVCs, converged hashes and duplicate retry at index 3.

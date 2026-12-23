@@ -28,4 +28,29 @@ The process suite killed isolated JVMs and restarted them on the same host. The 
 
 The local history begins with `8f7ebd5` for the engine and `6923dc6` for deployment and expanded verification. Follow-on commits contain documentation, evidence and release indexes. See the [acceptance matrix](ACCEPTANCE.md), [development attempts](initial-attempts.md), [security audit](../security.md), [algorithm audit](../algorithms.md) and [Git history scan](git-audit.txt).
 
-The repository is configured for the supplied GitHub origin. Local work stayed on `main`. Hosted CI, publication and cloud resources are pending their respective approvals or prerequisites.
+## Publication follow-up
+
+The existing baseline was published to GitHub as `36d6847` and its hosted Java check succeeded. The follow-up retains the fixed leader and adds static routing, recovery diagnostics, and the optional gRPC transport. The core diagnostics and static routing started in `cc2b4b0`. The subsequent commits and the hosted runs are visible on the repository. [Baseline hosted run](https://github.com/punith26006/DistributedKV/actions/runs/51261066151) · [Published CI runs](https://github.com/punith26006/DistributedKV/actions)
+
+| Follow-up check | Evidence and result |
+| --- | --- |
+| Core builds | 25 passing tests on Windows and in the pinned Java 21 container, with zero failures and skips. [Release tests](release-tests.txt) |
+| Optional gRPC | Two tests cover shared request identity across TCP and gRPC, validation and a deadline with work in flight. The initial connection-startup timing failure is retained as a development attempt. [Release tests](release-tests.txt) |
+| Pod recovery | The three replicas matched committed/applied index 2 and a state digest before and after pod recreation, a completed SIGTERM drain, and Helm upgrade/rollback. With both followers stopped, the leader retained index 2 and kept entry 3 invisible. After recovery all replicas applied index 3 and matched its digest. [Recovery transcript](release-kubernetes.txt) |
+| Kubernetes NetworkPolicy | Calico blocked unapproved client and peer traffic. The approved write, peer-authentication check and all three approved Prometheus scrapes passed. [Policy transcript](release-policy.txt) |
+| Compose and live monitoring | One-follower writes, two-follower quorum loss, leader recreation and retained volumes passed. Prometheus observed reads, writes, three live targets, latency percentiles, lag, indexes, storage, recovery, JVM memory and rejection metrics. Six Grafana dashboards were queried. [Compose](release-compose.txt) · [Live monitoring](release-observability.txt) |
+| Benchmarks | All 117 historical samples were analyzed, with eight additional diagnostic trials. The 64-client tests observed large worker-rejection counts in some runs. They also recorded lock wait, WAL force duration and peer round-trip timing. [Final benchmark report](../../benchmarks/reports/FINAL_BENCHMARK_REPORT.md) |
+| Scope and remaining work | A single-host demo retains one fixed writer, a bounded WAL and trusted plaintext database networking. TLS, independent host/zone fault tolerance, automatic leader election, migration and compaction require separate work. Provider-specific infrastructure awaits provider and region approval. [Security](../security.md) · [Cloud feasibility](../cloud-deployment.md) |
+
+Complete verification, partial and deferred totals are in the [acceptance matrix](ACCEPTANCE.md). Project spending remains ₹0. No cloud infrastructure or billing changes were made.
+
+### Safe branch publication
+
+```powershell
+git status --short --branch
+git ls-remote --heads origin
+git push origin main
+gh run list --repo punith26006/DistributedKV --branch main
+```
+
+Both publication passes use ordinary fast-forward-compatible pushes to the configured origin. Hosted workflow results correspond to specific commit SHAs. [Hosted checks](https://github.com/punith26006/DistributedKV/actions)

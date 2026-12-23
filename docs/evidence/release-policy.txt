@@ -1,0 +1,19 @@
+Kindnet-only baseline allowed the unlabelled client.
+A separate SIG Network controller 1.1.2 trial also allowed it. The local kernel logged: netlink receive: operation not supported.
+Calico 3.32.4 with kind default CNI disabled:
+pod/kv-policy-allowed-c6a6848b created
+pod/kv-policy-restricted-c6a6848b created
+pod/kv-policy-peer-c6a6848b created
+NETWORK POLICY PASS: approved client wrote via the leader, unapproved client and peer traffic was blocked, unauthenticated STATUS was rejected.
+configmap/distributed-kv-policy-monitor created
+deployment.apps/distributed-kv-policy-monitor created
+service/distributed-kv-policy-monitor created
+Waiting for deployment "distributed-kv-policy-monitor" rollout to finish: 0 of 1 updated replicas are available...
+deployment "distributed-kv-policy-monitor" successfully rolled out
+KUBERNETES SCRAPE PASS: approved Prometheus saw three targets and a successful database write.
+pod "kv-policy-allowed-c6a6848b" deleted from distributed-kv namespace
+pod "kv-policy-restricted-c6a6848b" deleted from distributed-kv namespace
+pod "kv-policy-peer-c6a6848b" deleted from distributed-kv namespace
+configmap "distributed-kv-policy-monitor" deleted from distributed-kv namespace
+deployment.apps "distributed-kv-policy-monitor" deleted from distributed-kv namespace
+service "distributed-kv-policy-monitor" deleted from distributed-kv namespace

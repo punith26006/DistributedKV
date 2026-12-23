@@ -23,3 +23,15 @@ The server emits Prometheus text exposition. Labels use fixed command, status, r
 | JVM | Heap bytes and capacity, JVM thread count and process CPU time |
 
 Compose provisions dashboards for cluster overview, read and write performance, replication, storage, recovery and JVM resources. `./scripts/fault-test.ps1 -Monitoring` tests three active Prometheus targets, runs a real write and checks for a higher counter. The script also queries Grafana’s provisioned dashboard list. The Kubernetes chart adds scrape annotations and an ingress rule for an existing Prometheus instance. The Compose monitoring services bind to loopback.
+## Release diagnostics
+
+The performance dashboard distinguishes handler result errors from worker executor rejections. The latter are emitted by the TCP listener before the database handler runs. The new counters expose source measurements for the 64-client follow-up.
+
+| Counters | Interpretation |
+| --- | --- |
+| `kv_worker_rejections_total{listener="client"}` | Client request submissions rejected by the bounded TCP executor |
+| `kv_mutation_lock_attempts_total`, `kv_mutation_lock_wait_seconds_total`, `kv_mutation_lock_timeouts_total` | Durable client contention and admission wait |
+| `kv_wal_syncs_total`, `kv_wal_sync_seconds_total` | WAL record force attempts and elapsed time, including failed attempts |
+| `kv_replication_rpcs_total`, `kv_replication_rpc_seconds_total` | Follower request/response exchange counts and elapsed time before closing the connection |
+
+The Kubernetes recovery script reads committed, applied and last indexes with a digest from `/local/state`. Durable nodes answer this route only over loopback. The digest is deliberately omitted from Prometheus series. Treat Kubernetes exec and port-forward permissions as operator privileges.

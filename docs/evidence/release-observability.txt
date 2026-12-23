@@ -1,0 +1,22 @@
+scrape_targets = 3 [count(up{job="distributed-kv"} == 1)]
+read_ops_per_second = 7.582009794088414 [sum(rate(kv_requests_total{op="get",code=~"ok|missing"}[5m]))]
+write_ops_per_second = 2.882968871299876 [sum(rate(kv_requests_total{op=~"set|delete",code="ok"}[5m]))]
+p50_seconds = 0.00007278636321397308 [histogram_quantile(0.50,sum by (le)(rate(kv_request_duration_seconds_bucket{op=~"get|set"}[5m])))]
+p95_seconds = 0.43178561663775716 [histogram_quantile(0.95,sum by (le)(rate(kv_request_duration_seconds_bucket{op=~"get|set"}[5m])))]
+p99_seconds = 0.8209558759646834 [histogram_quantile(0.99,sum by (le)(rate(kv_request_duration_seconds_bucket{op=~"get|set"}[5m])))]
+follower_lag_entries = 0, 149 [kv_replication_lag_entries]
+committed = 5806, 5957, 5957 [kv_committed_index]
+applied = 5806, 5957, 5957 [kv_applied_index]
+wal_bytes = 2046648, 2099951, 2099951 [kv_wal_bytes]
+storage_utilization = 0.0030243098735809326, 0.0030243098735809326, 0.0030243098735809326 [kv_storage_bytes / kv_storage_limit_bytes]
+recovery_seconds = 0.825814381, 0.78193521, 0.384550966 [kv_recovery_duration_seconds]
+catchup_seconds = 1.284193481, 9.987288206 [kv_peer_catchup_duration_seconds]
+handler_error_rate = 0.0033363755702801316 [sum(rate(kv_requests_total{code!~"ok|missing"}[5m]))]
+client_worker_rejections = 990 [sum(kv_worker_rejections_total{listener="client"})]
+jvm_heap_bytes = 9384104, 4354920, 11018776 [kv_jvm_heap_used_bytes]
+Dashboard Cluster overview returned 4 valid PromQL targets.
+Dashboard JVM and system resources returned 6 valid PromQL targets.
+Dashboard Read and write performance returned 7 valid PromQL targets.
+Dashboard Recovery and fault detection returned 4 valid PromQL targets.
+Dashboard Replication health returned 4 valid PromQL targets.
+Dashboard WAL and persistent storage returned 4 valid PromQL targets.
