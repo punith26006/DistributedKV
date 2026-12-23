@@ -1,5 +1,7 @@
 # Feature acceptance matrix
 
+This page records the original row totals. The [consolidated matrix and crosswalk](CONSOLIDATED_ACCEPTANCE.md) carry forward all original IDs and record later verification.
+
 The [row-level CSV](acceptance.csv) records source locations, commands, actual results, evidence, code commits and limitations. M01–M40 trace the original master requirements, 41.A–41.J trace the supplemental contract, and R01–R13 track the publication and release follow-up. Some criteria overlap.
 
 | Status | All tracked rows | Release follow-up rows |

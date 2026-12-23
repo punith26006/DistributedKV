@@ -34,3 +34,7 @@ Durable mutations share one fair lock and one pending WAL slot. Both standalone 
 | `KV_PEER_TOKEN_FILE`, `KV_PEER_TOKEN` | Peer credential supplied at runtime |
 
 See [concurrency](concurrency.md), [storage engine](storage-engine.md) and [replication](replication.md).
+
+## Bounded admission and maintenance
+
+The TCP selector limits each connection to one in-flight frame and sends decoded work to a bounded executor. The default queue now holds 64 entries, with a separate 12-worker default and configurable queue capacity. Durable mutations still acquire the same lock and force the same WAL records before exposing state. The optional gRPC TLS endpoint is a loopback adapter over this engine. [Queue experiment](evidence/PERFORMANCE_OPTIMIZATION.md) · [Backup and restore](backup-recovery.md)

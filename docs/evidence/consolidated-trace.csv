@@ -1,0 +1,1345 @@
+original_id,original_criterion,measurable_check,historical_status,current_original_status,remaining_original_scope
+M01,PRIMARY ENGINEERING OBJECTIVE,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M01.01,Data Structures and Algorithms,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M01.02,Object-Oriented Programming,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M01.03,Operating Systems,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M01.04,Computer Networks,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M01.05,Database Management Systems,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M01.06,Distributed Systems,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M01.07,Java Concurrency,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M01.08,System Design,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M01.09,Cloud Computing,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M01.10,Kubernetes,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M01.11,DevOps,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M01.12,Performance Engineering,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M01.13,A basic CRUD application,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M01.14,A Spring Boot API pretending to be a database,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M01.15,A wrapper around Redis or MongoDB,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M01.16,A collection of mocked distributed features,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M01.17,An infrastructure-only project,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M02,AUTONOMOUS EXECUTION CONTRACT,I23,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M02.01,Inspect the current project workspace,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M02.02,Create and edit project files,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M02.03,Implement source code,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M02.04,Install project-local dependencies,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M02.05,Run Maven builds,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+M02.06,Run unit and integration tests,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+M02.07,Run isolated local Docker containers,I12,VERIFIED,VERIFIED,All containers on one physical host
+M02.08,Run isolated local Kubernetes tests where supported,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M02.09,Run local benchmarks,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M02.10,Debug and fix implementation defects,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M02.11,Create meaningful local Git commits,I23,VERIFIED,VERIFIED,GitHub publication remains gated
+M02.12,Generate technical documentation,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+M02.13,Investigate the blocker,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+M02.14,Use a safe alternative if appropriate,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M02.15,Continue independent implementation work,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M02.16,Document the limitation,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03,GIT AND WORKSPACE INITIALIZATION,I23,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M03.01,Current working directory,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.02,Existing repository files,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.03,AGENTS.md,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.04,Git status,I23,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.05,Existing branches,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.06,Recent commits,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+M03.07,Remote configuration,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.08,Configured Git identity,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.09,Java version,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.10,Maven version,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+M03.11,Docker availability,I12,VERIFIED,VERIFIED,All containers on one physical host
+M03.12,Docker Compose availability,I12,VERIFIED,VERIFIED,All containers on one physical host
+M03.13,kubectl availability,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M03.14,Helm availability,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M03.15,Terraform availability,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M03.16,GitHub CLI availability,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.17,Available RAM and disk capacity,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+M03.18,GateFlow,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.19,Tomato Live,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.20,CodeSentinel,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.21,Organic Spice Box,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.22,Other unrelated repositories,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.23,Initialize Git with main as the default branch,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.24,Create .gitignore,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.25,Create .dockerignore,I12,VERIFIED,VERIFIED,All containers on one physical host
+M03.26,Create README.md,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+M03.27,Create STATUS.md,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.28,Create docs/ROADMAP.md,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.29,Create docs/handoff/,I23,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.30,Create docs/evidence/,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.31,Inspect the staged diff,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.32,Run relevant tests,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+M03.33,Scan for secrets and private information,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M03.34,Verify the commit represents genuine progress,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+M03.35,Create empty commits,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+M03.36,Backdate commits,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+M03.37,Fake contribution activity,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.38,Force push,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M03.39,Rewrite history,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+M03.40,Commit credentials,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M03.41,Commit private database files,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+M03.42,Commit Terraform state,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M03.43,Commit Kubernetes credentials,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M04,TECHNOLOGY STACK,I19,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M04.01,Java 21 LTS,I19,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M04.02,Maven and Maven Wrapper,I19,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M04.03,Java Collections Framework,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M04.04,Java concurrency primitives,I19,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M04.05,Java NIO,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M04.06,TCP sockets,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M04.07,Java FileChannel,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M04.08,CRC32C checksums,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M04.09,Custom binary TCP protocol,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M04.10,Selector-based Java NIO where verified,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M04.11,gRPC and Protocol Buffers as an additional adapter,A02,DEFERRED,VERIFIED,"Optional gRPC adapter suite, including deadlines | See release audit, measured scope applies"
+M04.12,JUnit 5,I19,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M04.13,Maven Surefire,I19,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M04.14,Maven Failsafe,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+M04.15,Testcontainers where useful,I19,PARTIAL,PARTIAL,The stated broader scenario has no corresponding end-to-end run | Original scope remains open; see V14
+M04.16,Custom Java benchmark client,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M04.17,Concurrency stress tests,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+M04.18,Fault-injection tests,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+M04.19,Docker,I12,VERIFIED,VERIFIED,All containers on one physical host
+M04.20,Docker Compose,I12,VERIFIED,VERIFIED,All containers on one physical host
+M04.21,Kubernetes,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M04.22,Helm,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M04.23,Terraform,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M04.24,GitHub Actions,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+M04.25,Prometheus,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M04.26,Grafana,I17,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M04.27,Micrometer or lightweight metrics instrumentation,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+M04.28,Structured logging,I19,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M05,REPOSITORY STRUCTURE,I20,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M06,CUSTOM KEY-VALUE STORAGE ENGINE,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M06.01,GET,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.02,SET,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.03,DELETE,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.04,PING,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.05,SET with TTL,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M06.06,Binary-safe keys and values,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M06.07,Immutable storage entries,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.08,Thread-safe concurrent reads,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M06.09,Thread-safe concurrent writes,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M06.10,Atomic mutation boundaries,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.11,Bounded memory consumption,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.12,Explicit capacity handling,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M06.13,Safe resource management,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.14,HashMap,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.15,ConcurrentHashMap,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.16,ReentrantLock,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M06.17,ReadWriteLock,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M06.18,AtomicLong,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.19,AtomicReference,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.20,Semaphore,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.21,Bounded queues,I03,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.22,ExecutorService,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.23,Data structure choices,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M06.24,Time complexity,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.25,Space complexity,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.26,Lock granularity,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M06.27,Critical sections,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.28,Memory visibility,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.29,Happens-before relationships,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.30,Race conditions,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M06.31,Deadlock prevention,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M07,TCP SOCKETS AND JAVA NIO,I02,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M07.01,Protocol version,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.02,Request ID,I08,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M07.03,Command type,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.04,Key length,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.05,Value length,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.06,TTL,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M07.07,Explicit response codes,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.08,TCP server,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M07.09,Java CLI client,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.10,Connection lifecycle,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.11,Bounded input frames,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.12,Partial frame handling,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.13,Fragmented reads,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M07.14,Partial writes,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M07.15,Multiple requests per connection,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.16,Malformed frame rejection,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.17,Read and write deadlines,I03,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M07.18,Graceful disconnect,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.19,Graceful shutdown,V07,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M07.20,ServerSocketChannel,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.21,SocketChannel,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.22,Selector,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.23,ByteBuffer,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.24,Non-blocking I/O,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M07.25,Connection state management,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.26,Bounded outbound queues,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.27,Backpressure,I03,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.28,Fragmented frames,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.29,Partial writes,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M07.30,Concurrent connections,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.31,Abrupt disconnects,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.32,Oversized requests,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.33,Slow clients,I03,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.34,Resource exhaustion,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M07.35,Server shutdown,I02,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M08,TTL EXPIRATION ALGORITHM,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M08.01,Injectable clock,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M08.02,Explicit expiration timestamps,I04,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M08.03,Priority queue or another justified scheduler,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M08.04,Stale-entry cleanup,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M08.05,Bounded expiration processing,I04,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M08.06,Lazy expiration during reads,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M08.07,Active expiration where appropriate,I04,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M08.08,TTL overwrite,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M08.09,TTL removal,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M08.10,Safe concurrent expiration,I04,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M08.11,Exact expiration boundaries,I04,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M08.12,Expired reads,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M08.13,Key overwrite,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M08.14,Key deletion,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M08.15,Concurrent expiration,I04,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M08.16,Scheduler memory bounds,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M09,CUSTOM LRU EVICTION,I05,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M09.01,Hash map,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M09.02,Custom doubly linked list,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M09.03,Lookup,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M09.04,Insert,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M09.05,Update,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M09.06,Move to most recently used,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M09.07,Evict least recently used,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M09.08,Access ordering,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M09.09,Capacity boundaries,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M09.10,Existing key updates,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M09.11,Repeated reads,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M09.12,Eviction correctness,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M09.13,Concurrent access,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M10,CUSTOM LFU EVICTION,I06,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M10.01,Key-to-entry hash map,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M10.02,Frequency-to-bucket hash map,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M10.03,Doubly linked lists,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M10.04,Minimum frequency tracking,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M10.05,Frequency updates,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M10.06,Deterministic tie-breaking,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M10.07,Capacity handling,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M10.08,Eviction of least frequently used entry,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M10.09,Frequency increments,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M10.10,Equal-frequency ties,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M10.11,Repeated access,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M10.12,Capacity boundaries,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M10.13,Concurrent access,I01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M11,WRITE-AHEAD LOGGING,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M11.01,Java FileChannel,I07,PARTIAL,VERIFIED,"Build and read-only WAL v1 replay validation with real records | See release audit, measured scope applies"
+M11.02,Explicit force/fsync policy,I07,PARTIAL,VERIFIED,"WAL tests forced append/commit, torn tail and injected write failure | See release audit, measured scope applies"
+M11.03,Versioned binary record format,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M11.04,CRC32C checksums,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M11.05,Record type,I07,PARTIAL,VERIFIED,"Build and read-only WAL v1 replay validation with real records | See release audit, measured scope applies"
+M11.06,Format version,I07,PARTIAL,VERIFIED,"Build and read-only WAL v1 replay validation with real records | See release audit, measured scope applies"
+M11.07,Record length,I07,PARTIAL,VERIFIED,"Build and read-only WAL v1 replay validation with real records | See release audit, measured scope applies"
+M11.08,Monotonically increasing log index,I07,PARTIAL,VERIFIED,"WAL tests forced append/commit, torn tail and injected write failure | See release audit, measured scope applies"
+M11.09,Request ID,I08,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M11.10,Operation,I07,PARTIAL,VERIFIED,"Build and read-only WAL v1 replay validation with real records | See release audit, measured scope applies"
+M11.11,Payload,I07,PARTIAL,VERIFIED,"Build and read-only WAL v1 replay validation with real records | See release audit, measured scope applies"
+M11.12,Checksum,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M11.13,Appended entry,I07,PARTIAL,VERIFIED,"WAL tests forced append/commit, torn tail and injected write failure | See release audit, measured scope applies"
+M11.14,Durable entry,I07,PARTIAL,VERIFIED,"WAL tests forced append/commit, torn tail and injected write failure | See release audit, measured scope applies"
+M11.15,Committed entry,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M11.16,Applied entry,I07,PARTIAL,VERIFIED,"WAL tests forced append/commit, torn tail and injected write failure | See release audit, measured scope applies"
+M11.17,Durable append,I07,PARTIAL,VERIFIED,"WAL tests forced append/commit, torn tail and injected write failure | See release audit, measured scope applies"
+M11.18,Durable commit records,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M11.19,Safe startup replay,I07,PARTIAL,VERIFIED,"WAL tests forced append/commit, torn tail and injected write failure | See release audit, measured scope applies"
+M11.20,Committed-state reconstruction,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M11.21,Torn-tail detection,I07,PARTIAL,VERIFIED,"WAL tests forced append/commit, torn tail and injected write failure | See release audit, measured scope applies"
+M11.22,Interior corruption detection,V03,PARTIAL,VERIFIED,"WAL tests forced append/commit, torn tail and injected write failure | See release audit, measured scope applies"
+M11.23,Explicit disk-write failure behavior,V03,PARTIAL,VERIFIED,"WAL tests forced append/commit, torn tail and injected write failure | See release audit, measured scope applies"
+M11.24,Persistent request deduplication,I08,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M12,CRASH RECOVERY,V02,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M12.01,Read WAL records in order,I09,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M12.02,Validate checksums,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M12.03,Validate record lengths,I09,PARTIAL,VERIFIED,"Build and read-only WAL v1 replay validation with real records | See release audit, measured scope applies"
+M12.04,Validate indexes,I09,PARTIAL,VERIFIED,"Build and read-only WAL v1 replay validation with real records | See release audit, measured scope applies"
+M12.05,Recover committed entries,I09,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M12.06,Restore deduplication state,I08,VERIFIED,VERIFIED,Whole-cluster disaster restore remains an operator procedure
+M12.07,Detect incomplete final records,I09,PARTIAL,VERIFIED,"WAL tests forced append/commit, torn tail and injected write failure | See release audit, measured scope applies"
+M12.08,Safely handle torn suffixes,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M12.09,Fail loudly on unexpected corruption,V03,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M12.10,Clean shutdown and restart,I09,PARTIAL,VERIFIED,"Child JVM kill/restart and clean runtime recreation | See release audit, measured scope applies"
+M12.11,Abrupt process termination,I09,PARTIAL,VERIFIED,"Child JVM kill/restart and clean runtime recreation | See release audit, measured scope applies"
+M12.12,Crash before commit,I09,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M12.13,Crash after commit,I09,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M12.14,Torn WAL suffix,V03,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M12.15,Interior corruption,V03,PARTIAL,VERIFIED,"WAL tests forced append/commit, torn tail and injected write failure | See release audit, measured scope applies"
+M12.16,Failed disk writes,V03,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M12.17,Recovery of acknowledged writes,I09,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M13,FIXED-LEADER REPLICATION,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M13.01,One fixed leader,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.02,Two followers,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.03,Independent durable storage,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.04,Stable node identities,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.05,Authenticated peer communication,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.06,Peer allowlisting,I09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M13.07,Ordered log replication,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.08,Durable follower acknowledgements,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.09,Majority quorum,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M13.10,Commit-index propagation,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M13.11,Idempotent replication,I08,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.12,Bounded replication deadlines,I03,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.13,Follower catch-up,I10,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.14,Follower restart recovery,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.15,Leader restart recovery,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.16,Durable leader append,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.17,At least one durable follower ACK,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.18,Durable leader commit record,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M13.19,Apply committed mutation,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M13.20,Then acknowledge successful client response,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.21,Reject client writes,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M13.22,Reject conflicting log entries,V04,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.23,Reject invalid indexes,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.24,Detect missing entries,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.25,Accept identical duplicates idempotently,I08,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.26,Apply only committed entries,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M13.27,Never return successful acknowledgement,I09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M13.28,Never expose uncommitted data,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M13.29,Return a bounded failure or unknown outcome,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M13.30,Prevent subsequent writes from overtaking an unresolved mutation,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M13.31,Recover committed prefix,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M13.32,Reconcile pending entries safely,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.33,Do not blindly truncate potentially majority- acknowledged entries,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M13.34,Fail closed if recovery is ambiguous,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M14,REQUEST DEDUPLICATION,I08,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M14.01,Duplicate client requests must not create duplicate logical mutations,I08,PARTIAL,VERIFIED,"TCP and recovered-WAL request identity checks | See release audit, measured scope applies"
+M14.02,Same request ID and same payload must follow the documented idempotent outcome,I08,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M14.03,Same request ID with conflicting payload must be rejected,I08,PARTIAL,VERIFIED,"TCP and recovered-WAL request identity checks | See release audit, measured scope applies"
+M14.04,Deduplication must survive restart,I08,PARTIAL,VERIFIED,"TCP and recovered-WAL request identity checks | See release audit, measured scope applies"
+M14.05,Define retention and memory bounds,I09,PARTIAL,VERIFIED,"TCP and recovered-WAL request identity checks | See release audit, measured scope applies"
+M14.06,Duplicate SET,I09,PARTIAL,VERIFIED,"TCP and recovered-WAL request identity checks | See release audit, measured scope applies"
+M14.07,Duplicate DELETE,I09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M14.08,Lost client response,I09,PARTIAL,VERIFIED,"TCP and recovered-WAL request identity checks | See release audit, measured scope applies"
+M14.09,Retry after timeout,I09,PARTIAL,VERIFIED,"TCP and recovered-WAL request identity checks | See release audit, measured scope applies"
+M14.10,Retry after restart,I09,PARTIAL,VERIFIED,"TCP and recovered-WAL request identity checks | See release audit, measured scope applies"
+M14.11,Conflicting request ID reuse,I08,PARTIAL,VERIFIED,"TCP and recovered-WAL request identity checks | See release audit, measured scope applies"
+M15,HEARTBEATS AND FAILURE DETECTION,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M15.01,Configurable heartbeat interval,I10,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M15.02,Bounded timeout,I09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M15.03,Last successful heartbeat,I10,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M15.04,Peer availability status,I09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M15.05,Replication lag awareness,I09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M15.06,Failure and recovery metrics,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M15.07,Healthy peers,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M15.08,Delayed heartbeats,I10,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M15.09,Unavailable follower,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M15.10,Follower recovery,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M15.11,Network partition,V04,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M15.12,False suspicion under delays,I09,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M16,LEADER ELECTION AND CONSENSUS,A03,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M16.01,Persistent current term,A03,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M16.02,Persistent voted-for state,A03,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M16.03,"Follower, candidate and leader states",I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M16.04,Randomized election timeout,A03,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M16.05,RequestVote handling,A03,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M16.06,Candidate log freshness checks,A05,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M16.07,Majority voting,A03,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M16.08,AppendEntries consistency checks,A05,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M16.09,Log conflict repair,A05,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M16.10,Correct commit rules,A05,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M16.11,Current-term commit safety,A03,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M16.12,Stale leader rejection,A03,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M16.13,Higher-term handling,A05,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M16.14,Safe restart,A05,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M16.15,Network partition tests,V04,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M16.16,Split-brain prevention,A03,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M17,CONSISTENT HASHING,I11,VERIFIED,VERIFIED,Standalone placement module
+M17.01,Hash ring,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.02,Virtual nodes,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.03,Stable hash function,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.04,TreeMap or NavigableMap where justified,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.05,Clockwise node selection,A03,VERIFIED,VERIFIED,Standalone placement module
+M17.06,Ring wraparound,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.07,Node addition,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.08,Node removal,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.09,Key-to-node mapping,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.10,Deterministic placement,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.11,Hash collision handling,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.12,Deterministic routing,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.13,Empty ring,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.14,Wraparound,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.15,Node addition,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.16,Node removal,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.17,Virtual-node distribution,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.18,Remapping percentage,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.19,Lookup complexity,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.20,Insertion complexity,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.21,Removal complexity,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M17.22,Space complexity,I11,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M18,SHARDING,A01,VERIFIED,VERIFIED,"Ownership is client-side; no dynamic migration, rebalancing or cross-shard transactions"
+M18.01,Deterministic key-to-shard routing,A01,VERIFIED,VERIFIED,"Ownership is client-side; no dynamic migration, rebalancing or cross-shard transactions"
+M18.02,Explicit shard ownership,A01,VERIFIED,VERIFIED,"Ownership is client-side; no dynamic migration, rebalancing or cross-shard transactions"
+M18.03,Independent shard storage,A01,VERIFIED,VERIFIED,"Ownership is client-side; no dynamic migration, rebalancing or cross-shard transactions"
+M18.04,Correct client routing,A01,VERIFIED,VERIFIED,"Ownership is client-side; no dynamic migration, rebalancing or cross-shard transactions"
+M18.05,Explicit routing errors,A01,VERIFIED,VERIFIED,"Ownership is client-side; no dynamic migration, rebalancing or cross-shard transactions"
+M18.06,Documented replication relationship,A01,VERIFIED,VERIFIED,"Ownership is client-side; no dynamic migration, rebalancing or cross-shard transactions"
+M18.07,Hash-ring simulation,I11,DEFERRED,VERIFIED,"HashRingTest 20,000-key distribution and remapping experiment | See release audit, measured scope applies"
+M18.08,Static sharding,A01,VERIFIED,VERIFIED,"Ownership is client-side; no dynamic migration, rebalancing or cross-shard transactions"
+M18.09,Replicated sharding,A01,DEFERRED,DEFERRED,Extension deferred after baseline implementation | Original scope remains open; see V14
+M18.10,Dynamic shard migration,A04,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M18.11,Live rebalancing,A04,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M19,gRPC INTERFACE,A02,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.01,Get,A02,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.02,Set,A02,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.03,Delete,A02,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.04,Ping,A02,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.05,Typed request and response messages,A02,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.06,Request IDs,I08,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.07,Deadlines,I03,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.08,Input validation,A02,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.09,Consistent error mapping,A02,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.10,Same underlying storage and replication logic,A02,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.11,Real gRPC client-server communication,A02,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.12,Invalid input,A02,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.13,Request deadlines,I03,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.14,Duplicate requests,I08,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M19.15,Consistency with TCP operations,A02,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+M20,DOCKER INFRASTRUCTURE,I12,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M20.01,Build stage,I12,VERIFIED,VERIFIED,All containers on one physical host
+M20.02,Minimal compatible Java runtime,I12,VERIFIED,VERIFIED,All containers on one physical host
+M20.03,Non-root execution,I12,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M20.04,No embedded credentials,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M20.05,Configurable ports,I12,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M20.06,Persistent storage mount points,I12,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M20.07,Graceful SIGTERM handling,I12,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M20.08,Health checks,I12,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M20.09,Leader,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M20.10,Follower 1,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M20.11,Follower 2,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M20.12,Separate durable volumes,I12,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M20.13,Internal peer networking,I12,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M20.14,Optional monitoring profile,I12,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M20.15,Three-node startup,I12,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M20.16,CRUD operations,I12,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M20.17,Replication,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M20.18,Follower failure,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M20.19,Quorum loss,V04,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M20.20,Container restart,I12,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M20.21,Volume-backed recovery,I12,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M21,KUBERNETES INFRASTRUCTURE,I13,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M21.01,Dedicated namespace,I13,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M21.02,StatefulSet,I13,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M21.03,Stable node identities,I13,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M21.04,Headless Service,I13,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M21.05,Leader-only client Service,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M21.06,PersistentVolumeClaims,I13,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M21.07,ConfigMaps,I13,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M21.08,Secret references,I22,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M21.09,Resource requests and limits,I13,PARTIAL,VERIFIED,"Source review of checked-in workload resource and security settings | See release audit, measured scope applies"
+M21.10,NetworkPolicies,V16,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M21.11,PodDisruptionBudget where appropriate,I13,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M21.12,distributed-kv-0,I13,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M21.13,distributed-kv-1,I13,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M21.14,distributed-kv-2,I13,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M21.15,Separate WAL PVC for each replica,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M21.16,Configurable storage class,I13,PARTIAL,VERIFIED,"Source review of checked-in workload resource and security settings | See release audit, measured scope applies"
+M21.17,Configurable persistent storage capacity,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M21.18,Separate snapshot/data storage if implemented,I13,PARTIAL,PARTIAL,Conditional or broader verification remains | Original scope remains open; see V14
+M21.19,Stop accepting new writes,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M21.20,Drain bounded active requests,I13,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M21.21,Flush durable state,I13,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M21.22,Close network resources,I13,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M21.23,Respect termination grace period,I13,PARTIAL,VERIFIED,"Source review of checked-in workload resource and security settings | See release audit, measured scope applies"
+M21.24,Non-root containers,I12,VERIFIED,VERIFIED,All containers on one physical host
+M21.25,Restricted security contexts,I22,PARTIAL,VERIFIED,"Source review of checked-in workload resource and security settings | See release audit, measured scope applies"
+M21.26,Minimal service account permissions,I13,PARTIAL,VERIFIED,"Source review of checked-in workload resource and security settings | See release audit, measured scope applies"
+M21.27,Secret references,I22,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M21.28,Peer authentication,I13,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M21.29,Restricted network traffic,I13,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M22,HELM CHART,I14,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M22.01,Chart.yaml,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.02,values.yaml,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.03,StatefulSet,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M22.04,Headless Service,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.05,Client Service,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.06,ConfigMap,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.07,Secret references,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M22.08,PVC configuration,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.09,NetworkPolicy,V16,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M22.10,Health probes,I14,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
+M22.11,Resource configuration,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.12,Monitoring options,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.13,Image tag,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.14,Ports,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.15,Storage class,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.16,WAL capacity,I14,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
+M22.17,CPU,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.18,Memory,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.19,JVM settings,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.20,Authentication Secret name,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M22.21,Monitoring,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.22,helm lint,V06,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.23,helm template,V06,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.24,Manifest validation,V06,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.25,Local install,I14,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M22.26,Upgrade smoke test,I14,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
+M22.27,Rollback test where feasible,I14,PARTIAL,PARTIAL,Conditional or broader verification remains | Original scope remains open; see V14
+M23,OBSERVABILITY,I16,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M23.01,Node health,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
+M23.02,Node role,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
+M23.03,Node readiness,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M23.04,Active connections,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M23.05,Active requests,I16,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M23.06,GET throughput,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
+M23.07,SET throughput,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
+M23.08,DELETE throughput,I16,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M23.09,Request latency histogram,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
+M23.10,Error rates,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
+M23.11,Quorum availability,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M23.12,Committed log index,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M23.13,Applied log index,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
+M23.14,Replication lag,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M23.15,WAL size,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M23.16,Storage utilization,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
+M23.17,Recovery duration,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
+M23.18,Catch-up duration,I10,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
+M23.19,Deduplicated requests,I08,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M23.20,TTL expiration count,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M23.21,LRU and LFU eviction counts,I05,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M23.22,Heartbeat status,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M23.23,JVM memory,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
+M23.24,Thread pool utilization,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M23.25,Cluster health,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
+M23.26,Database operations,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M23.27,Replication,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M23.28,Storage and WAL,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M23.29,Latency,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
+M23.30,JVM resources,I16,PARTIAL,VERIFIED,"Live three-node metrics and dashboard queries | See release audit, measured scope applies"
+M23.31,Failure and recovery,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M24,TERRAFORM AND CLOUD INFRASTRUCTURE,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.01,Provider configuration,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.02,Pinned provider versions,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.03,Virtual machine,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.04,Virtual network,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.05,Firewall/security group,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.06,Persistent block storage,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.07,Restricted administrative access,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.08,Variables,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.09,Outputs,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.10,Example configuration,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.11,Deployment documentation,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.12,Rollback procedure,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.13,Resource cleanup procedure,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.14,terraform fmt -check,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.15,terraform init -backend=false,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.16,terraform validate,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.17,Static infrastructure review,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.18,Provider,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.19,Region,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.20,VM specification,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.21,Storage requirement,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.22,Network configuration,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.23,Estimated cost,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.24,Free-tier eligibility,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.25,Possible charges,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M24.26,Rollback procedure,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M25,BACKUP AND DISASTER RECOVERY,I18,VERIFIED,VERIFIED,Whole-cluster disaster restore remains an operator procedure
+M25.01,Consistent WAL backup,I18,VERIFIED,VERIFIED,Whole-cluster disaster restore remains an operator procedure
+M25.02,Backup checksum verification,I18,VERIFIED,VERIFIED,Whole-cluster disaster restore remains an operator procedure
+M25.03,Committed index tracking,I18,VERIFIED,VERIFIED,Whole-cluster disaster restore remains an operator procedure
+M25.04,Restore procedure,I18,PARTIAL,VERIFIED,"Isolated restore checks plus the WAL version and owner gate | See release audit, measured scope applies"
+M25.05,Storage recovery,I18,PARTIAL,VERIFIED,"Isolated restore checks plus the WAL version and owner gate | See release audit, measured scope applies"
+M25.06,Version compatibility,I18,PARTIAL,VERIFIED,"Build and read-only WAL v1 replay validation with real records | See release audit, measured scope applies"
+M25.07,Recovery limitations,I18,PARTIAL,VERIFIED,"Isolated restore checks plus the WAL version and owner gate | See release audit, measured scope applies"
+M26,GITHUB ACTIONS CI/CD,V15,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M26.01,Maven clean verify,V01,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+M26.02,Unit tests,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+M26.03,Protocol tests,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+M26.04,Storage tests,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+M26.05,Algorithm tests,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+M26.06,Concurrency tests,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+M26.07,Static analysis,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+M26.08,Docker build,I12,VERIFIED,VERIFIED,All containers on one physical host
+M26.09,Three-node Compose startup,I12,VERIFIED,VERIFIED,All containers on one physical host
+M26.10,Replication tests,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M26.11,Persistence tests,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+M26.12,Fault tests,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+M26.13,Ephemeral local Kubernetes cluster,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M26.14,Manifest validation,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+M26.15,Helm lint,V06,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
+M26.16,Helm template,V06,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
+M26.17,StatefulSet deployment,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M26.18,PVC persistence smoke test,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+M26.19,Pod recreation test,V07,VERIFIED,VERIFIED,Single local worker failure domain
+M26.20,Terraform formatting,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M26.21,Terraform validation,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M26.22,Static security checks,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M27,DAY 2 — COMPLETE TESTING REQUIREMENTS,V14,PARTIAL,PARTIAL,Coverage varies by subrequirement
+M27.01,LRU ordering,I05,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M27.02,LFU frequency buckets,I06,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M27.03,TTL boundaries,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M27.04,Consistent hashing,I11,VERIFIED,VERIFIED,Standalone placement module
+M27.05,Hash ring wraparound,I11,VERIFIED,VERIFIED,Standalone placement module
+M27.06,Virtual-node distribution,I11,VERIFIED,VERIFIED,Standalone placement module
+M27.07,Shard routing where implemented,A01,DEFERRED,VERIFIED,"Independent static shard owners with tested restart | See release audit, measured scope applies"
+M27.08,Fragmented TCP frames,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M27.09,Partial reads and writes,I21,VERIFIED,VERIFIED,Local source review
+M27.10,Invalid frame lengths,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M27.11,Concurrent connections,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M27.12,Slow clients,I03,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M27.13,Disconnects,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M27.14,Backpressure,I03,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M27.15,gRPC deadlines where implemented,A02,DEFERRED,VERIFIED,"Optional gRPC adapter suite, including deadlines | See release audit, measured scope applies"
+M27.16,Same-key concurrent writes,I21,VERIFIED,VERIFIED,Local source review
+M27.17,Different-key concurrent writes,I21,VERIFIED,VERIFIED,Local source review
+M27.18,Concurrent reads and writes,I21,VERIFIED,VERIFIED,Local source review
+M27.19,Lock contention,I21,VERIFIED,VERIFIED,Local source review
+M27.20,Atomicity invariants,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M27.21,Deadlock detection,I21,VERIFIED,VERIFIED,Local source review
+M27.22,Resource cleanup,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M27.23,Clean restart,I21,PARTIAL,VERIFIED,"Child JVM kill/restart and clean runtime recreation | See release audit, measured scope applies"
+M27.24,Abrupt process termination,I09,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M27.25,Torn WAL suffix,V03,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M27.26,Interior checksum corruption,V03,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M27.27,Disk-write failure,V03,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M27.28,Crash before commit,I21,VERIFIED,VERIFIED,Local source review
+M27.29,Crash after commit,I21,VERIFIED,VERIFIED,Local source review
+M27.30,Deduplication after restart,I08,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M27.31,One follower failure,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M27.32,Both followers unavailable,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M27.33,Quorum loss,V04,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M27.34,Follower catch-up,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M27.35,Leader restart,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M27.36,Network delay,V04,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M27.37,Network partition,V04,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M27.38,Duplicate replication messages,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M27.39,Duplicate client requests,I21,PARTIAL,VERIFIED,"TCP and recovered-WAL request identity checks | See release audit, measured scope applies"
+M27.40,Lost client response,I09,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M27.41,Conflicting replication entries,V04,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M27.42,Invalid log indexes,I21,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M27.43,Unauthorized peer,I21,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M27.44,Heartbeat timeout,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M27.45,Replica state convergence,V04,PARTIAL,VERIFIED,"ClusterIT fixed identities, durable ordered replication and catch-up | See release audit, measured scope applies"
+M27.46,Simultaneous candidates,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M27.47,Majority election,A03,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated
+M27.48,Stale candidate rejection,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M27.49,Higher-term handling,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M27.50,Isolated old leader,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M27.51,Conflicting log repair,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M27.52,Persistent term and vote recovery,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M27.53,Partition healing,V04,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M27.54,Committed-entry preservation,I21,VERIFIED,VERIFIED,Local source review
+M27.55,StatefulSet startup,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M27.56,Stable pod identities,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M27.57,Headless Service discovery,I21,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M27.58,Follower pod recreation,V07,VERIFIED,VERIFIED,Single local worker failure domain
+M27.59,Leader pod recreation,V07,VERIFIED,VERIFIED,Single local worker failure domain
+M27.60,PVC-backed WAL recovery,I21,VERIFIED,VERIFIED,Local source review
+M27.61,Replication catch-up,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M27.62,Quorum-loss behavior,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M27.63,Startup probe behavior,I21,PARTIAL,PARTIAL,The stated broader scenario has no corresponding end-to-end run | Original scope remains open; see V14
+M27.64,Liveness probe behavior,I21,VERIFIED,VERIFIED,Local source review
+M27.65,Readiness probe behavior,I21,VERIFIED,VERIFIED,Local source review
+M27.66,Graceful termination,I21,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M27.67,Helm deployment,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M27.68,NetworkPolicy enforcement if supported,V16,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M27.69,PVC retention,I21,PARTIAL,VERIFIED,"Container and Calico runtime checks | See release audit, measured scope applies"
+M27.70,Test name,I21,VERIFIED,VERIFIED,Local source review
+M27.71,Source file,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M27.72,Exact command,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M27.73,Expected result,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M27.74,Actual result,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M27.75,Pass/fail/skipped,I21,VERIFIED,VERIFIED,Local source review
+M27.76,Evidence path,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M28,FAILURE CORRECTNESS INVARIANTS,V04,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M28.01,No acknowledged-write loss in tested scenarios,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M28.02,No uncommitted mutation exposure,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M28.03,No duplicate logical mutations,I08,PARTIAL,VERIFIED,"TCP and recovered-WAL request identity checks | See release audit, measured scope applies"
+M28.04,No successful writes without required quorum,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M28.05,No invalid follower client writes,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M28.06,No silent WAL corruption,V03,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M28.07,No unsafe automatic leader promotion,A03,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated
+M28.08,No conflicting committed log entries,V04,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M28.09,No silent eviction of durable replicated data,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M28.10,No unbounded request or connection queues,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M28.11,Committed log indexes,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M28.12,Applied log indexes,I09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M28.13,Canonical committed state hashes,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M28.14,Process failure,V02,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M28.15,Container failure,I12,VERIFIED,VERIFIED,All containers on one physical host
+M28.16,Pod failure,V07,VERIFIED,VERIFIED,Single local worker failure domain
+M28.17,Kubernetes worker-node failure,I13,PARTIAL,PARTIAL,The stated broader scenario has no corresponding end-to-end run | Original scope remains open; see V14
+M28.18,Physical-machine failure,V12,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M28.19,Availability-zone failure,V12,PARTIAL,PARTIAL,The stated broader scenario has no corresponding end-to-end run
+M29,PERFORMANCE BENCHMARKING,V09,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M29.01,Standalone in-memory mode,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.02,Standalone durable WAL mode,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M29.03,Three-node majority-durable mode,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.04,Kubernetes deployment mode if verified,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M29.05,1 client,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.06,8 clients,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.07,32 clients,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.08,64 clients if stable,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.09,Higher concurrency only if resources permit,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.10,Read-heavy,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M29.11,80% GET / 20% SET,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.12,Write-heavy,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M29.13,Fixed random seeds,V09,PARTIAL,VERIFIED,"Exact workload seed and warm-up recorded for every A/B row | See release audit, measured scope applies"
+M29.14,Documented value sizes,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.15,Documented dataset sizes,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M29.16,Warm-up periods,V09,PARTIAL,VERIFIED,"Exact workload seed and warm-up recorded for every A/B row | See release audit, measured scope applies"
+M29.17,Steady measurement periods,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.18,Three repetitions where feasible,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.19,Operations per second,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.20,p50 latency,V09,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M29.21,p95 latency,V09,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M29.22,p99 latency,V09,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M29.23,Error rate,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.24,Timeout rate,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.25,CPU usage,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.26,Memory usage,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.27,WAL recovery time,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M29.28,Follower catch-up time,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M29.29,Consistent hashing remapping percentage,I11,VERIFIED,VERIFIED,Standalone placement module
+M29.30,CPU,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.31,RAM,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.32,OS,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.33,Java version,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.34,JVM configuration,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.35,Cluster topology,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.36,Dataset,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M29.37,Workload,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.38,Durability settings,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.39,Exact commands,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.40,Actual results,V09,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M29.41,Failed runs,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M30,SECURITY AND RELIABILITY AUDIT,I22,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M30.01,Bounded protocol parsing,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.02,Input validation,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.03,Connection limits,I03,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M30.04,Bounded queues,I03,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.05,Request deadlines,I03,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M30.06,Peer authentication,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.07,Peer allowlisting,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.08,Constant-time secret comparison where applicable,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.09,Secret-free logs,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.10,Non-root containers,I12,VERIFIED,VERIFIED,All containers on one physical host
+M30.11,Restricted network traffic,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.12,Graceful shutdown,V07,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.13,Disk and memory limits,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.14,Denial-of-service risks,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.15,Memory exhaustion,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.16,Disk exhaustion,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.17,Unauthorized replication,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M30.18,Replay behavior,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.19,WAL corruption,V03,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.20,Credential exposure,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M30.21,Unsafe infrastructure defaults,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M31,DOCUMENTATION DELIVERABLES,I20,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M31.01,Project overview,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.02,Verified feature list,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.03,Architecture,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.04,Storage engine,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.05,Data structures,I20,VERIFIED,VERIFIED,
+M31.06,Algorithms,I20,VERIFIED,VERIFIED,
+M31.07,Java concurrency,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.08,TCP/NIO protocol,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M31.09,gRPC interface if implemented,A02,DEFERRED,DEFERRED,Extension deferred after baseline implementation | Original scope remains open; see V14
+M31.10,TTL,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M31.11,LRU,I05,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M31.12,LFU,I06,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M31.13,WAL,I20,VERIFIED,VERIFIED,
+M31.14,Crash recovery,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.15,Replication,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M31.16,Quorum,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M31.17,Heartbeats,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M31.18,Leader election if implemented,A03,PARTIAL,PARTIAL,Conditional or broader verification remains
+M31.19,Consistent hashing,I11,VERIFIED,VERIFIED,Standalone placement module
+M31.20,Sharding if implemented,A01,DEFERRED,DEFERRED,Extension deferred after baseline implementation | Original scope remains open; see V14
+M31.21,Consistency guarantees,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.22,Durability guarantees,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.23,Docker Compose,I12,VERIFIED,VERIFIED,All containers on one physical host
+M31.24,Kubernetes,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M31.25,Helm,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M31.26,Terraform,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M31.27,Monitoring,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.28,Benchmark methodology,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M31.29,Actual benchmark results,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M31.30,Failure scenarios,I20,VERIFIED,VERIFIED,
+M31.31,Security limitations,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M31.32,Known issues,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.33,Overall architecture,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.34,Client request lifecycle,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.35,Storage engine,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.36,LRU and LFU,I05,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M31.37,WAL append and commit,I20,VERIFIED,VERIFIED,
+M31.38,Replication,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M31.39,Follower catch-up,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M31.40,Crash recovery,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.41,Consistent hashing,I11,VERIFIED,VERIFIED,Standalone placement module
+M31.42,Sharding,A01,DEFERRED,DEFERRED,Extension deferred after baseline implementation | Original scope remains open; see V14
+M31.43,Kubernetes topology,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M31.44,Monitoring,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.45,Cloud infrastructure,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.46,VERIFIED,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.47,IMPLEMENTED_NOT_VERIFIED,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.48,PARTIAL,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M31.49,DEFERRED,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32,COMPLETE SDE TECHNICAL AUDIT,I21,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M32.01,Hash maps,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.02,Concurrent hash maps,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.03,Doubly linked lists,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.04,Priority queues,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.05,Frequency buckets,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M32.06,Ordered maps,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.07,LRU,I05,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M32.08,LFU,I06,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M32.09,Consistent hashing,I11,VERIFIED,VERIFIED,Standalone placement module
+M32.10,CRC32C,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M32.11,Deduplication,I08,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M32.12,Threads,I21,VERIFIED,VERIFIED,Local source review
+M32.13,Thread pools,I21,VERIFIED,VERIFIED,Local source review
+M32.14,Locks,I21,VERIFIED,VERIFIED,Local source review
+M32.15,Semaphores,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.16,Atomic operations,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.17,Scheduling,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.18,Memory visibility,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.19,File descriptors,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.20,Disk I/O,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.21,fsync,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M32.22,Process lifecycle,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.23,TCP,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M32.24,Socket programming,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M32.25,Java NIO,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M32.26,Selectors,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.27,Non-blocking I/O,I21,VERIFIED,VERIFIED,Local source review
+M32.28,Binary framing,I21,VERIFIED,VERIFIED,Local source review
+M32.29,Backpressure,I03,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M32.30,gRPC,A02,DEFERRED,DEFERRED,Extension deferred after baseline implementation | Original scope remains open; see V14
+M32.31,DNS,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.32,Network partitions,V04,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M32.33,Storage engine,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.34,WAL,I21,VERIFIED,VERIFIED,Local source review
+M32.35,Atomicity,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.36,Durability,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.37,Commit ordering,I21,VERIFIED,VERIFIED,Local source review
+M32.38,Crash recovery,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.39,Checksums,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M32.40,Storage management,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.41,Replication,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M32.42,Majority quorum,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M32.43,Commit indexes,I21,VERIFIED,VERIFIED,Local source review
+M32.44,Replica synchronization,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.45,Idempotency,I08,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.46,Heartbeats,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M32.47,Failure detection,I21,VERIFIED,VERIFIED,Local source review
+M32.48,Consistency,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.49,Sharding,A01,DEFERRED,DEFERRED,Extension deferred after baseline implementation | Original scope remains open; see V14
+M32.50,Consensus if verified,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.51,StatefulSets,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M32.52,Stable identities,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.53,Persistent volumes,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.54,Service discovery,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.55,Health probes,I21,VERIFIED,VERIFIED,Local source review
+M32.56,Container isolation,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.57,Infrastructure as Code,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.58,Monitoring,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.59,Deployment rollback,I21,VERIFIED,VERIFIED,Local source review
+M32.60,Concept name,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.61,Source file and method,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.62,Implementation explanation,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.63,Time complexity where applicable,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.64,Space complexity where applicable,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.65,Reason for selection,A03,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated
+M32.66,Engineering trade-offs,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.67,Test evidence,I21,VERIFIED,VERIFIED,Local source review
+M32.68,Interview questions,I21,VERIFIED,VERIFIED,
+M32.69,Custom implementation,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.70,Java standard-library functionality,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M32.71,Framework functionality,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M32.72,Kubernetes-provided functionality,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M32.73,Theoretical concepts not implemented,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33,INTERVIEW PREPARATION,I21,VERIFIED,VERIFIED,
+M33.01,DSA,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.02,Java concurrency,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.03,Operating systems,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.04,Networking,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.05,DBMS,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.06,Distributed systems,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.07,CAP theorem,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.08,Consistency models,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.09,WAL and fsync,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M33.10,Quorum,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M33.11,Split brain,A03,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated
+M33.12,Raft theory,A03,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M33.13,Kubernetes,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M33.14,Docker,I12,VERIFIED,VERIFIED,All containers on one physical host
+M33.15,Helm,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M33.16,Terraform,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M33.17,Prometheus,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M33.18,Grafana,I17,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M33.19,Benchmark methodology,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M33.20,Scaling trade-offs,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.21,90-second project introduction,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.22,Five-minute technical walkthrough,I21,VERIFIED,VERIFIED,
+M33.23,Ten-minute system design explanation,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.24,Important source-code walkthroughs,I21,VERIFIED,VERIFIED,
+M33.25,Failure scenario explanations,I21,VERIFIED,VERIFIED,
+M33.26,Architecture trade-offs,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.27,Known limitations,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.28,Setup instructions,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.29,Source file map,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.30,Important commands,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.31,Glossary,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.32,Self-study tasks,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.33,Debugging guide,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M33.34,Future improvements,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M34,RESUME DELIVERABLES,I21,VERIFIED,VERIFIED,Local failure and performance scope
+M34.01,Raft without consensus verification,A03,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M34.02,Linearizability without proof,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M34.03,Automatic failover without implementation,I21,VERIFIED,VERIFIED,Local failure and performance scope
+M34.04,Production readiness,I21,VERIFIED,VERIFIED,Local failure and performance scope
+M34.05,Multi-zone availability,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M34.06,Unverified cloud deployment,G01,VERIFIED,VERIFIED,Local failure and performance scope
+M34.07,Unverified performance metrics,I21,VERIFIED,VERIFIED,Local failure and performance scope
+M35,MEANINGFUL GIT COMMITS,I23,VERIFIED,VERIFIED,GitHub publication remains gated
+M36,TWO-DAY EXECUTION PLAN,I23,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M36.01,Inspect workspace,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.02,Initialize Git,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M36.03,Verify environment,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.04,Maven foundation,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+M36.05,Architecture decisions,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.06,TCP protocol,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M36.07,Storage engine,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.08,TTL,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M36.09,LRU,I05,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M36.10,LFU,I06,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M36.11,Consistent hashing,I11,VERIFIED,VERIFIED,Standalone placement module
+M36.12,Concurrency controls,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.13,WAL,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M36.14,CRC32C,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+M36.15,Durable commits,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M36.16,Deduplication,I08,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M36.17,Crash recovery,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.18,Three-node fixed-leader replication,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M36.19,Majority quorum,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M36.20,Follower catch-up,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M36.21,Heartbeats,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M36.22,Quorum-loss handling,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M36.23,Java NIO completion,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M36.24,gRPC,A02,DEFERRED,DEFERRED,Extension deferred after baseline implementation | Original scope remains open; see V14
+M36.25,Static sharding,A01,DEFERRED,DEFERRED,Extension deferred after baseline implementation | Original scope remains open; see V14
+M36.26,Safe leader election if feasible,A03,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M36.27,Docker,I12,VERIFIED,VERIFIED,All containers on one physical host
+M36.28,Docker Compose,I12,VERIFIED,VERIFIED,All containers on one physical host
+M36.29,Kubernetes StatefulSet,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M36.30,PVCs,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.31,Headless Service,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.32,Health probes,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M36.33,Helm,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M36.34,Prometheus,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M36.35,Grafana,I17,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M36.36,Terraform configuration,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M36.37,GitHub Actions,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+M36.38,Update STATUS.md,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.39,Save docs/handoff/DAY_1.md,I23,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.40,Save test evidence,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M36.41,Create meaningful local commits,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M36.42,Report exact completed and remaining features,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.43,Audit yesterday's implementation,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.44,Run clean Maven build,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+M36.45,Run all unit tests,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M36.46,Run concurrency tests,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M36.47,Identify actual correctness defects,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.48,Run persistence tests,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M36.49,Run crash recovery tests,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M36.50,Run replication tests,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M36.51,Run quorum-loss tests,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M36.52,Run heartbeat tests,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M36.53,Run partition tests,V04,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M36.54,Fix validated defects,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.55,Run Docker Compose integration tests,I12,VERIFIED,VERIFIED,All containers on one physical host
+M36.56,Run Kubernetes deployment,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M36.57,Run PVC persistence tests,V07,VERIFIED,VERIFIED,Single local worker failure domain
+M36.58,Run pod recreation tests,V07,VERIFIED,VERIFIED,Single local worker failure domain
+M36.59,Validate Helm,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M36.60,Validate Terraform,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M36.61,Verify monitoring,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.62,Run reproducible benchmarks,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M36.63,Record actual results,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.64,Review security,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M36.65,Perform independent technical audit,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.66,Fix remaining critical defects,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.67,Complete README,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M36.68,Complete architecture diagrams,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M36.69,Complete interview notes,I21,VERIFIED,VERIFIED,
+M36.70,Complete resume bullets,I21,VERIFIED,VERIFIED,Local failure and performance scope
+M36.71,Verify clean-clone reproducibility,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M36.72,Scan Git history for secrets,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M36.73,Prepare GitHub publication,I23,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M37,PRIORITY AND FALLBACK RULES,V14,PARTIAL,PARTIAL,Coverage varies by subrequirement
+M37.01,TCP protocol,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M37.02,Concurrent storage,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M37.03,TTL,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M37.04,Durable WAL,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M37.05,Crash recovery,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M37.06,Persistent deduplication,I08,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M37.07,Fixed-leader replication,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M37.08,Majority quorum,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M37.09,Follower catch-up,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M37.10,Quorum-loss handling,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M37.11,Core tests,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M37.12,LRU,I05,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M37.13,LFU,I06,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M37.14,Consistent hashing,I11,VERIFIED,VERIFIED,Standalone placement module
+M37.15,Heartbeats,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M37.16,Java NIO,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M37.17,Docker Compose,I12,VERIFIED,VERIFIED,All containers on one physical host
+M37.18,Kubernetes,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M37.19,PVC persistence,V07,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M37.20,Helm,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M37.21,Prometheus,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M37.22,Grafana,I17,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+M37.23,GitHub Actions,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+M37.24,Benchmarks,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M37.25,Terraform configuration,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M37.26,gRPC,A02,DEFERRED,DEFERRED,Extension deferred after baseline implementation | Original scope remains open; see V14
+M37.27,Real sharding,A01,DEFERRED,DEFERRED,Extension deferred after baseline implementation | Original scope remains open; see V14
+M37.28,Automatic leader election,A03,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M37.29,Full consensus,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M37.30,Snapshotting,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M37.31,Log compaction,A05,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M37.32,Dynamic membership,A05,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M37.33,Live rebalancing,A04,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+M37.34,Actual cloud provisioning,G01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated
+M38,DAILY EVIDENCE AND HANDOFF,I23,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M38.01,Completed features,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M38.02,Changed files,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M38.03,Source references,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M38.04,Exact test commands,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M38.05,Passed tests,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M38.06,Failed tests,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M38.07,Skipped tests,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M38.08,Actual benchmark results,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M38.09,Git commit IDs,I23,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M38.10,CI status,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M38.11,Correctness risks,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M38.12,Security risks,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M38.13,Infrastructure blockers,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M38.14,Remaining work,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M38.15,Cost incurred,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M38.16,Interview questions,I21,VERIFIED,VERIFIED,
+M38.17,VERIFIED,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M38.18,IMPLEMENTED_NOT_VERIFIED,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M38.19,PARTIAL,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M38.20,DEFERRED,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M39,FINAL RELEASE ACCEPTANCE,V14,PARTIAL,PARTIAL,Coverage varies by subrequirement
+M39.01,Clean Maven build,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+M39.02,Real TCP operations,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+M39.03,Thread-safe storage,I21,VERIFIED,VERIFIED,Local source review
+M39.04,TTL,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M39.05,LRU and LFU,I05,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+M39.06,WAL persistence,I21,VERIFIED,VERIFIED,Local source review
+M39.07,Crash recovery,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M39.08,Deduplication,I08,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+M39.09,Majority replication,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M39.10,Follower catch-up,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M39.11,Quorum-loss behavior,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M39.12,Heartbeat monitoring,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+M39.13,Consistent hashing,I11,VERIFIED,VERIFIED,Standalone placement module
+M39.14,Advanced features if implemented,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M39.15,Docker Compose,I12,VERIFIED,VERIFIED,All containers on one physical host
+M39.16,Kubernetes deployment,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M39.17,PVC persistence,V07,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M39.18,Helm,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M39.19,Monitoring,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M39.20,Terraform validation,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+M39.21,CI configuration and actual results where run,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M39.22,Benchmark reproducibility,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+M39.23,Security,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M39.24,Documentation,I21,VERIFIED,VERIFIED,Local source review
+M39.25,Resume claim accuracy,I21,VERIFIED,VERIFIED,Local failure and performance scope
+M39.26,Secret-free Git history,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+M39.27,Source code implemented,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M39.28,Locally tested,I21,VERIFIED,VERIFIED,Local source review
+M39.29,Integration tested,I21,VERIFIED,VERIFIED,Local source review
+M39.30,Kubernetes runtime verified,I13,VERIFIED,VERIFIED,Single local worker failure domain
+M39.31,CI verified,I21,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M39.32,Cloud deployed,G01,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated
+M40,START NOW,I23,PARTIAL,PARTIAL,Coverage varies by subrequirement | Original scope remains open; see V14
+M40.01,Repository status,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M40.02,Existing implementation,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M40.03,Tool availability,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M40.04,Git identity status,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M40.05,Local infrastructure readiness,I20,PARTIAL,PARTIAL,See implementation rows for runtime evidence | Original scope remains open; see V14
+M40.06,Architecture decisions,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M40.07,Implementation checklist,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M40.08,Initial risk register,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+M40.09,Zero-cost feasibility,I20,PARTIAL,PARTIAL,Section-level evidence supplied; individual criterion not separately demonstrated | Original scope remains open; see V14
+41.A,DATABASE INTERNALS,I20,PARTIAL,PARTIAL,Status varies by criterion | Original scope remains open; see V14
+41.A.1,Custom Java 21 key-value storage engine,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+41.A.2,TCP client-server communication,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+41.A.3,Java NIO networking where safely implementable,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+41.A.4,Thread-safe concurrent reads and writes,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+41.A.5,"GET, SET, DELETE and PING",I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+41.A.6,TTL-based key expiration,I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+41.A.7,Custom LRU eviction algorithm,I05,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+41.A.8,Custom LFU eviction algorithm,I06,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+41.A.9,Checksummed write-ahead logging,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+41.A.10,Durable disk persistence,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+41.A.11,Crash recovery,I09,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+41.A.12,Consistent hashing with virtual nodes,I11,VERIFIED,VERIFIED,Standalone placement module
+41.A.13,Fixed-leader replication,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.A.14,Majority-confirmed durable writes,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.A.15,Follower catch-up and recovery,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.A.16,Persistent request deduplication,I08,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+41.A.17,Quorum-loss handling,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.A.18,Heartbeat-based failure detection,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.A.19,Bounded resource consumption,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+41.A.20,Explicit consistency and durability semantics,V04,VERIFIED,VERIFIED,No formal linearizability or hardware durability claim
+41.A.b01,gRPC and Protocol Buffers,A02,DEFERRED,VERIFIED,"Optional gRPC adapter suite, including deadlines | See release audit, measured scope applies"
+41.A.b02,Static sharding,A01,DEFERRED,DEFERRED,Extension deferred after baseline implementation | Original scope remains open; see V14
+41.A.b03,Automatic leader election,A03,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+41.A.b04,Safe consensus,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+41.B,KUBERNETES INFRASTRUCTURE,I20,PARTIAL,PARTIAL,Status varies by criterion | Original scope remains open; see V14
+41.B.1,Kubernetes StatefulSet,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.B.2,Three stable database node identities,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.B.3,Headless Service for peer discovery,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.B.4,Leader-only client Service,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.B.5,PersistentVolumeClaims for every database node,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.B.6,Independent persistent WAL storage per replica,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.B.7,Configurable storage classes,I14,VERIFIED,VERIFIED,Only the default class exercised in kind
+41.B.8,CPU and memory resource requests,I14,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
+41.B.9,CPU and memory resource limits,I14,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
+41.B.10,Startup probes,I13,PARTIAL,PARTIAL,No deliberately prolonged WAL replay test in Kubernetes | Original scope remains open; see V14
+41.B.11,Liveness probes,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.B.12,Readiness probes,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.B.13,Graceful node shutdown,V07,VERIFIED,VERIFIED,Single local worker failure domain
+41.B.14,Peer authentication,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.B.15,NetworkPolicies,V16,VERIFIED,VERIFIED,Single-host Calico; enforcement depends on the deployed dataplane
+41.B.16,Kubernetes Secret references,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.B.17,Non-root container execution,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.B.18,Controlled pod restart and recovery tests,V07,VERIFIED,VERIFIED,Single local worker failure domain
+41.B.19,Helm chart,I14,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
+41.B.20,Safe deployment and rollback procedures,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.C,OBSERVABILITY,I20,PARTIAL,PARTIAL,Status varies by criterion | Original scope remains open; see V14
+41.C.1,Database cluster overview,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.2,Read and write performance,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.3,Replication health,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.4,WAL and persistent storage,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.5,Recovery and fault detection,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.6,JVM and system resources,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b01,Node health,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b02,Node readiness,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b03,Node role,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b04,Active client connections,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b05,Active requests,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b06,Replication lag,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b07,Read throughput,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b08,Write throughput,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b09,Request latency histograms,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b10,p50 latency,V09,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b11,p95 latency,V09,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b12,p99 latency,V09,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b13,Error rates,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b14,Quorum availability,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b15,Committed log index,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b16,Applied log index,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b17,WAL size,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b18,Storage utilization,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b19,Recovery duration,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b20,Follower catch-up duration,I10,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b21,Heartbeat status,I10,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b22,Deduplicated request count,I08,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b23,TTL expiration count,I04,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b24,LRU eviction count,I05,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b25,LFU eviction count,I06,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b26,JVM memory utilization,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.C.b27,Thread pool utilization,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.D,DISTRIBUTED SYSTEMS TESTING,I20,PARTIAL,PARTIAL,Status varies by criterion | Original scope remains open; see V14
+41.D.1,Concurrent client requests,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+41.D.2,Concurrent reads and writes,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+41.D.3,Same-key contention,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+41.D.4,Duplicate client requests,I09,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+41.D.5,Duplicate replication messages,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.6,Conflicting request IDs,I08,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+41.D.7,Leader restart,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.8,Follower failure,I12,VERIFIED,VERIFIED,All containers on one physical host
+41.D.9,Follower recovery,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.10,Follower catch-up,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.11,Network delay,V04,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.12,Network partition behavior,V04,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.13,Loss of quorum,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+41.D.14,Torn WAL recovery,V03,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+41.D.15,Corrupted log detection,V03,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+41.D.16,Disk-write failure,V03,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.17,Replication consistency,I09,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+41.D.18,Persistent deduplication after restart,I08,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+41.D.19,Lost client response,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.20,Unauthorized replication peers,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.21,Heartbeat failure detection,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.22,Kubernetes follower pod recreation,V07,VERIFIED,VERIFIED,One physical host
+41.D.23,Kubernetes leader pod recreation,V07,VERIFIED,VERIFIED,One physical host
+41.D.24,PVC-backed WAL persistence,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.D.25,Controlled shutdown and recovery,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.D.b01,No acknowledged-write loss in tested scenarios,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.b02,No uncommitted mutation exposure,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.b03,No successful writes without required quorum,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.b04,No duplicate logical mutations,I08,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.b05,No conflicting committed log entries,V04,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.b06,No unauthorized follower writes,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.b07,No unsafe automatic leader promotion,A03,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.b08,No silent WAL corruption,V03,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.b09,Process-level failure testing,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.D.b10,Container-level failure testing,I12,VERIFIED,VERIFIED,All containers on one physical host
+41.D.b11,Kubernetes pod-level failure testing,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.D.b12,Kubernetes worker-node failure testing,V14,DEFERRED,DEFERRED,"Only local process, container and available pod checks"
+41.D.b13,Independent physical-machine failure testing,V12,DEFERRED,DEFERRED,"Only local process, container and available pod checks"
+41.D.b14,Availability-zone failure testing,V12,DEFERRED,DEFERRED,"Only local process, container and available pod checks"
+41.E,CLOUD AND DEVOPS,I20,PARTIAL,PARTIAL,Status varies by criterion | Original scope remains open; see V14
+41.E.1,Multi-stage Docker image,I12,VERIFIED,VERIFIED,All containers on one physical host
+41.E.2,Non-root Java runtime,I12,VERIFIED,VERIFIED,All containers on one physical host
+41.E.3,Three-node Docker Compose configuration,I12,VERIFIED,VERIFIED,All containers on one physical host
+41.E.4,Independent persistent volumes,I12,VERIFIED,VERIFIED,All containers on one physical host
+41.E.5,Kubernetes deployment configuration,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.E.6,Helm packaging,I14,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
+41.E.7,GitHub Actions CI,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+41.E.8,Unit test automation,V01,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+41.E.9,Integration test automation,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+41.E.10,Kubernetes test automation,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+41.E.11,Terraform configuration for an approved cloud VM,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+41.E.12,Persistent storage documentation,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.E.13,Backup documentation,I18,VERIFIED,VERIFIED,Whole-cluster disaster restore remains an operator procedure
+41.E.14,Restore documentation,I18,VERIFIED,VERIFIED,Whole-cluster disaster restore remains an operator procedure
+41.E.15,Secure networking,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+41.E.16,Rollback procedures,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.E.17,Resource cleanup documentation,I20,VERIFIED,VERIFIED,
+41.E.b01,Approved cloud provider,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+41.E.b02,Configurable VM specification,I20,VERIFIED,VERIFIED,
+41.E.b03,Virtual network,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+41.E.b04,Firewall or security group,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+41.E.b05,Persistent block storage,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+41.E.b06,Restricted SSH access,I20,VERIFIED,VERIFIED,
+41.E.b07,Configurable region,V14,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+41.E.b08,Variables and outputs,I20,VERIFIED,VERIFIED,
+41.E.b09,Example configuration,I20,VERIFIED,VERIFIED,
+41.E.b10,Cost documentation,I20,VERIFIED,VERIFIED,
+41.F,FINAL DELIVERABLES,I20,PARTIAL,PARTIAL,Status varies by criterion | Original scope remains open; see V14
+41.F.1,Complete working source code,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+41.F.2,Reproducible Java build,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+41.F.3,TCP client and server,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+41.F.4,Custom storage engine,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+41.F.5,Verified algorithm implementations,I21,VERIFIED,VERIFIED,Local source review
+41.F.6,Persistent WAL,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+41.F.7,Three-node replicated database,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.F.8,Docker Compose deployment,I12,VERIFIED,VERIFIED,All containers on one physical host
+41.F.9,Kubernetes deployment,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.F.10,Helm chart,I14,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
+41.F.11,Prometheus configuration,I16,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.F.12,Grafana dashboards,I17,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.F.13,Terraform configuration or documented provider selection blocker,G01,VERIFIED,VERIFIED,Provider-specific Terraform remains deferred
+41.F.14,GitHub Actions workflows,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+41.F.15,Architecture documentation,I20,VERIFIED,VERIFIED,
+41.F.16,Database protocol documentation,I02,VERIFIED,VERIFIED,Plaintext trusted network
+41.F.17,Consistency contract,V04,VERIFIED,VERIFIED,No formal linearizability or hardware durability claim
+41.F.18,Durability contract,V04,VERIFIED,VERIFIED,No formal linearizability or hardware durability claim
+41.F.19,Actual benchmark results,V09,VERIFIED,VERIFIED,Short single-host experiments; no pooled quantile or link-level network measurements
+41.F.20,Raw benchmark evidence,V09,VERIFIED,VERIFIED,Short single-host experiments; no pooled quantile or link-level network measurements
+41.F.21,Failure-injection test evidence,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.F.22,Security audit,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+41.F.23,Technical algorithm audit,I21,VERIFIED,VERIFIED,Local source review
+41.F.24,At least 60 interview questions and answers,I21,VERIFIED,VERIFIED,
+41.F.25,Three verified ATS-friendly resume bullets,I21,VERIFIED,VERIFIED,Local failure and performance scope
+41.F.26,Meaningful Git commit history,I23,VERIFIED,VERIFIED,GitHub publication remains gated
+41.F.27,Day 1 and Day 2 handoff reports,I23,VERIFIED,VERIFIED,
+41.F.28,Final feature acceptance matrix,I20,VERIFIED,VERIFIED,
+41.F.29,Clean-clone setup instructions,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+41.F.30,Post-December-30 maintenance and learning guide,I23,VERIFIED,VERIFIED,
+41.G,TODAY'S IMPLEMENTATION REQUIREMENTS,I20,PARTIAL,PARTIAL,Status varies by criterion | Original scope remains open; see V14
+41.G.1,Git and Maven initialization,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+41.G.2,TCP/NIO protocol,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+41.G.3,Concurrent storage engine,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+41.G.4,"TTL, LRU and LFU",I04,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+41.G.5,WAL and durable commits,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+41.G.6,Crash recovery,I09,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+41.G.7,Request deduplication,I08,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+41.G.8,Fixed-leader replication,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.G.9,Majority quorum,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.G.10,Follower catch-up,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.G.11,Heartbeats,I10,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.G.12,Consistent hashing,I11,VERIFIED,VERIFIED,Standalone placement module
+41.G.13,Docker Compose,I12,VERIFIED,VERIFIED,All containers on one physical host
+41.G.14,Kubernetes,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.G.15,Helm,I14,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
+41.G.16,Prometheus and Grafana,I17,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.G.17,GitHub Actions,V15,IMPLEMENTED_NOT_VERIFIED,VERIFIED,Hosted baseline d30512a only; see named run and CI evidence in the release audit
+41.G.18,Terraform preparation,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+41.G.19,Advanced extensions if safe and time permits,A05,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+41.G.20,"Day 1 implementation handoff with tests, Git commits and verification checklist",I23,VERIFIED,VERIFIED,
+41.H,TOMORROW'S TESTING AND DEBUGGING REQUIREMENTS,I20,PARTIAL,PARTIAL,Status varies by criterion | Original scope remains open; see V14
+41.H.1,Independent source-code review,I21,PARTIAL,PARTIAL,No independent outside reviewer | Original scope remains open; see V14
+41.H.2,Clean Maven build,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+41.H.3,Complete unit test suite,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+41.H.4,Algorithm correctness tests,I21,VERIFIED,VERIFIED,Local source review
+41.H.5,Concurrency stress tests,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+41.H.6,TCP/NIO integration tests,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+41.H.7,WAL and crash recovery tests,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+41.H.8,Distributed replication tests,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.H.9,Network partition tests,V04,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.H.10,Quorum-loss tests,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.H.11,Docker Compose tests,I12,VERIFIED,VERIFIED,All containers on one physical host
+41.H.12,Kubernetes runtime tests,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.H.13,PVC persistence tests,V07,VERIFIED,VERIFIED,Single local worker failure domain
+41.H.14,Helm validation,I14,VERIFIED,VERIFIED,Local run uses one default StorageClass and one image configuration
+41.H.15,Prometheus and Grafana verification,I17,VERIFIED,VERIFIED,Per-series validation uses a mix of direct scrape and dashboard query inspection
+41.H.16,Terraform validation,G01,DEFERRED,DEFERRED,Cloud provider and region are unapproved; no Terraform plan or cloud resources
+41.H.17,Security audit,V09,VERIFIED,VERIFIED,Short single-host experiments; no pooled quantile or link-level network measurements
+41.H.18,Reproducible performance benchmarks,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+41.H.19,Root-cause debugging,I21,VERIFIED,VERIFIED,Local source review
+41.H.20,Regression testing,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+41.H.21,Documentation completion,I20,VERIFIED,VERIFIED,
+41.H.22,Technical interview preparation,I21,VERIFIED,VERIFIED,
+41.H.23,Resume bullet generation,I21,VERIFIED,VERIFIED,Local failure and performance scope
+41.H.24,Git history and secret review,I20,VERIFIED,VERIFIED,GitHub publication remains gated
+41.H.25,Final release preparation,I20,VERIFIED,VERIFIED,
+41.H.26,Day 2 verification handoff and final evidence,I23,VERIFIED,VERIFIED,
+41.I,FINAL ACCEPTANCE MATRIX,I20,PARTIAL,PARTIAL,Status varies by criterion | Original scope remains open; see V14
+41.I.b01,Requirement ID,I20,VERIFIED,VERIFIED,
+41.I.b02,Feature name,I20,VERIFIED,VERIFIED,
+41.I.b03,Source file,I20,VERIFIED,VERIFIED,
+41.I.b04,Method or implementation location,I20,VERIFIED,VERIFIED,
+41.I.b05,Test file,I20,VERIFIED,VERIFIED,
+41.I.b06,Test command,I20,VERIFIED,VERIFIED,
+41.I.b07,Actual result,I20,VERIFIED,VERIFIED,
+41.I.b08,Evidence path,I20,VERIFIED,VERIFIED,
+41.I.b09,Git commit,I23,VERIFIED,VERIFIED,GitHub publication remains gated
+41.I.b10,Remaining limitation,I20,VERIFIED,VERIFIED,
+41.I.b11,Final status,I20,VERIFIED,VERIFIED,
+41.J,NON-NEGOTIABLE ENGINEERING RULES,I20,PARTIAL,PARTIAL,Status varies by criterion | Original scope remains open; see V14
+41.J.1,Storage correctness,I01,VERIFIED,VERIFIED,Durable expired entries retain physical capacity until overwritten or deleted
+41.J.2,Durability,I07,VERIFIED,VERIFIED,Force failure is injected through the WAL seam; hardware power loss untested
+41.J.3,Replication safety,I09,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.J.4,Recovery,I09,VERIFIED,VERIFIED,Local process lifecycle and filesystem only
+41.J.5,Concurrency correctness,I02,VERIFIED,VERIFIED,TCP tests use loopback sockets
+41.J.6,Security,I22,PARTIAL,PARTIAL,"TLS, client credentials, external audit and independent failure domains are outside baseline | Original scope remains open; see V14"
+41.J.7,Reproducibility,I19,VERIFIED,VERIFIED,Windows also tested via release 21 bytecode on JDK 25
+41.J.8,Performance,V09,VERIFIED,VERIFIED,Local short trials; saturated or unsuccessful samples are retained
+41.J.9,Infrastructure completeness,I13,VERIFIED,VERIFIED,Single local worker failure domain
+41.J.10,Optional advanced features,A05,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+41.J.11,Keep project spending at ₹0,I20,VERIFIED,VERIFIED,
+41.J.12,Keep cloud resources unprovisioned,I20,VERIFIED,VERIFIED,
+41.J.13,Exclude Terraform apply and destroy,G01,VERIFIED,VERIFIED,
+41.J.14,Keep database ports private by default,I20,VERIFIED,VERIFIED,
+41.J.15,Keep GitHub publication approval-gated,I23,VERIFIED,VERIFIED,
+41.J.16,Preserve truthful benchmark evidence,V09,VERIFIED,VERIFIED,
+41.J.17,Keep failure domains distinct,I20,VERIFIED,VERIFIED,
+41.J.18,Keep autonomous follower promotion absent,A03,VERIFIED,VERIFIED,
+41.J.19,Report current security limits,I20,VERIFIED,VERIFIED,
+41.J.b01,Raft without verified consensus,A03,DEFERRED,DEFERRED,Extension deferred after baseline implementation
+41.J.b02,Linearizability without sufficient proof,I20,VERIFIED,VERIFIED,
+41.J.b03,Automatic failover without safe leader election,A03,VERIFIED,VERIFIED,"Fixed leader, no election or independent machine failure test"
+41.J.b04,Production readiness without sufficient evidence,I20,VERIFIED,VERIFIED,
+41.J.b05,Independent physical-machine failure tolerance based only on local process or pod tests,V12,DEFERRED,DEFERRED,"Only local process, container and available pod checks"
+41.J.b06,Cloud deployment that has not happened,G01,VERIFIED,VERIFIED,
+41.J.b07,Performance metrics that were not measured,I20,VERIFIED,VERIFIED,
+R01,Audit the published baseline,I23,VERIFIED,VERIFIED,
+R02,Rerun the core correctness suite,V01,VERIFIED,VERIFIED,Targeted hardware and multi-host failure modes remain outside the suite
+R03,Verify Kubernetes NetworkPolicy enforcement,V16,VERIFIED,VERIFIED,Single-host Calico; enforcement depends on the deployed dataplane
+R04,Verify Kubernetes recovery and state convergence,V07,VERIFIED,VERIFIED,One physical host
+R05,Validate live observability and Grafana dashboards,I17,VERIFIED,VERIFIED,
+R06,Analyze all historical samples and investigate overload,V09,VERIFIED,VERIFIED,Short single-host experiments; no pooled quantile or link-level network measurements
+R07,Verify deterministic static shard routing,A01,VERIFIED,VERIFIED,"Ownership is client-side; no dynamic migration, rebalancing or cross-shard transactions"
+R08,Verify optional gRPC adapter,A02,VERIFIED,VERIFIED,Loopback adapter; fixed TCP backend and core transport remain unchanged
+R09,Safe leader election and consensus,A03,DEFERRED,DEFERRED,"Durable election terms, votes and replicated consensus remain outside this release"
+R10,Cloud sizing and zero-cost provider feasibility,G01,VERIFIED,VERIFIED,
+R11,Provider-specific Terraform and provisioning,G01,DEFERRED,DEFERRED,Explicit provider and region approval required
+R12,"Release technical audit, interview material and resume",I21,VERIFIED,VERIFIED,
+R13,Publication and hosted CI,V15,VERIFIED,VERIFIED,

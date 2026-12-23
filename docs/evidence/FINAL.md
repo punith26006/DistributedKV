@@ -1,5 +1,7 @@
 # DistributedKV release evidence
 
+For the latest local completion pass, see the [final release audit](FINAL_RELEASE_AUDIT.md) and [consolidated acceptance](CONSOLIDATED_ACCEPTANCE.md).
+
 - **Verification date** December 23, 2026 IST
 - **Release scope** local Java, Docker Compose and single-host kind
 - **Additional project spend** ₹0

@@ -35,3 +35,7 @@ The performance dashboard distinguishes handler result errors from worker execut
 | `kv_replication_rpcs_total`, `kv_replication_rpc_seconds_total` | Follower request/response exchange counts and elapsed time before closing the connection |
 
 The Kubernetes recovery script reads committed, applied and last indexes with a digest from `/local/state`. Durable nodes answer this route only over loopback. The digest is deliberately omitted from Prometheus series. Treat Kubernetes exec and port-forward permissions as operator privileges.
+
+## Admission and saturation metrics
+
+Use `kv_client_worker_queue_limit`, `kv_worker_queued_requests` and `kv_worker_rejections_total{listener="client"}` together. Divide the change in worker queue-wait or busy time by `kv_client_worker_dequeues_total` over the same interval for mean queue or worker duration. Compare with lock and force duration, GC collections and `kv_client_partial_socket_writes_total`. The partial-write counter covers short or zero writes that leave reply bytes pending. [Measurement scope and benchmark](evidence/PERFORMANCE_OPTIMIZATION.md)

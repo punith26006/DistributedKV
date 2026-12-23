@@ -54,6 +54,8 @@ The policy test sends a real write through the leader Service, checks ingress fr
 
 Each pod has its own WAL PVC and non-root runtime. The PodDisruptionBudget sets `minAvailable: 2` for voluntary evictions. Two Ready pods can include both followers, so the PDB alone does not guarantee leader service. Direct pod deletion can bypass the PDB. Keep storage and memory sizing identical across the three members and preserve each ordinal’s PVC.
 
+The reviewed defaults request 100m CPU and 128 MiB, limit each pod to 1 CPU and 384 MiB, and set a 192 MiB JVM maximum heap. Watch memory headroom for buffers and WAL replay. Keep the peer-token Secret mounted read-only and do not publish metrics or database ports outside the cluster trust boundary. Use the fixed three-member configuration. The manual scale test is an isolated fault injection exercise and leaves logical quorum unchanged. [Final verification](evidence/FINAL_RELEASE_AUDIT.md)
+
 ## Upgrade and rollback
 
 Use `helm diff` if available or inspect the rendered manifests and image changes before rollout. Change one release at a time. Keep a prior image with compatible WAL format and verify backups. When upgrading, expect an interruption while the fixed leader restarts. Verify the committed index, the recovery endpoints and a read of a previously written key. If the on-disk format is compatible, use `helm rollback distributed-kv REVISION -n distributed-kv --kubeconfig PATH --wait` and recheck the key and indexes.

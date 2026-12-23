@@ -1,5 +1,7 @@
 # DistributedKV
 
+The final local verification covers 28 automated tests, a fresh Calico recovery drill, a strict WAL backup/restore check and a controlled worker-queue experiment. The core binary TCP and replica ports are intended for trusted private networks. The optional loopback gRPC adapter supports TLS. [Release audit](docs/evidence/FINAL_RELEASE_AUDIT.md) · [Handoff](docs/handoff/PROJECT_COMPLETION.md)
+
 DistributedKV is an original Java 21 key-value database with a binary TCP protocol, a custom storage engine and fixed-leader replication.
 
 | Mode | Write behavior | Serving nodes |

@@ -17,4 +17,6 @@
 | Cloud feasibility and provider-specific Terraform | PARTIAL | [Feasibility](docs/cloud-deployment.md) and [provider selection gate](infra/terraform/README.md) |
 | Consensus, leader election, dynamic shard migration and compaction | DEFERRED | [Fixed-leader rationale](docs/ADRs/0001-fixed-leader.md) |
 
-See the [acceptance matrix](docs/evidence/ACCEPTANCE.md), [final evidence](docs/evidence/FINAL.md) and [Day 2 verification handoff](docs/handoff/DAY_2.md).
+The final local candidate verified 28 tests, strict standalone backup/restore, optional loopback gRPC TLS, and a repeat of the Calico recovery drill. The 64-slot default client queue eliminated queue rejection in the controlled 64-client standalone WAL runs, with higher p99 latency. The native TCP and peer channels remain plaintext. The published `d30512a` checks are green. Publication and hosted verification of the local candidate require approval.
+
+See the [consolidated acceptance matrix](docs/evidence/CONSOLIDATED_ACCEPTANCE.md), [final release audit](docs/evidence/FINAL_RELEASE_AUDIT.md) and [completion handoff](docs/handoff/PROJECT_COMPLETION.md).

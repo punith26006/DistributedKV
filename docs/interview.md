@@ -324,3 +324,9 @@ The current protected network and bearer credential identify the fixed leader wi
 **How do you verify that a Kubernetes NetworkPolicy matters?** Run one allowed client and one unapproved client against the same healthy service and require different outcomes. Check the dataplane and repeat with in-cluster monitoring and peer traffic.
 
 **Does the gRPC gateway change the durability boundary?** The gateway forwards to the established TCP backend. The database still decides WAL, quorum, commit and apply, and caller-provided request IDs survive a retry through either transport.
+
+## Final verification discussion
+
+**Why did increasing the queue remove the 64-client errors without raising throughput?** At 12 active workers and 32 queued requests, admission rejected bursts before entering the database. A 64-slot queue absorbed the tested burst and increased waiting time. Durability still serialized mutations and forced WAL records, so throughput stayed in the same range.
+
+**Why use a strict validator for backup but allow a torn suffix during crash recovery?** A quiesced copy should consist of complete committed records. Runtime recovery has to distinguish an incomplete tail from corrupt committed data. The backup check rejects even an incomplete tail because the copy is supposed to represent a clean stop and the manifest must agree with the WAL.

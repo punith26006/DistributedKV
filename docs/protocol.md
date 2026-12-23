@@ -42,3 +42,7 @@ An out-of-range length closes the connection before payload allocation. The serv
 ## Peer listener
 
 `STATUS=16`, `APPEND=17` and `COMMIT=18` use UUID zero. The key field carries the leader principal and bearer credential. STATUS uses argument zero and an empty value. Its response index gives the committed prefix and its value contains the last index as an eight-byte integer followed by the follower ID. APPEND uses the target index and an encoded mutation. COMMIT uses the target index with an empty payload. An OK append acknowledges a forced WAL entry.
+
+## Transport settings
+
+The v1 frame and response codes stay the same with the configurable client worker queue. An overload response before execution is `UNAVAILABLE`; a lost response still requires a mutation retry using the original UUID and payload. Raw TCP is for trusted private links. The optional gRPC gateway can require TLS on its loopback listener and forwards requests using the existing TCP framing. [Gateway TLS](grpc.md)

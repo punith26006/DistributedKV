@@ -1,0 +1,51 @@
+DistributedKV final local runtime excerpts, 2026-12-23 IST
+Docker Java 21 image build
+#15 naming to docker.io/library/distributed-kv:final-audit done
+
+Windows core, Java 21 release target
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+
+Windows gRPC adapter
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+
+Linux pinned Temurin 21 core and adapter
+#11 24.21 [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+#11 40.60 [INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0
+#11 115.8 [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+
+Isolated standalone backup and restore
+Backup verified at committed index 1
+Restored WAL for committed index 1
+Restored WAL for committed index 1
+IOException: WAL corruption at byte 169 (checksum mismatch)
+BACKUP PASS: committed=1 applied=1 last=1 sha256=e50e5921460039ef5aa12838257c541a9206eb8cae839b7d9f1d71b3b53b258a, recovered key and request index, legacy manifest accepted, overwrite, bad index, bad identity and corruption rejected
+
+Docker Compose and monitoring
+COMPOSE PASS: independent WAL volumes, one-follower majority, quorum loss, recovery, leader recreation and retry.
+MONITORING PASS: three live targets, post-recreation leader write count 1 -> 2, six dashboards.
+
+kind Calico, Kubernetes, and Helm
+node/distributed-kv-final-audit-control-plane condition met
+namespace/distributed-kv unchanged (server dry run)
+configmap/distributed-kv created (server dry run)
+service/distributed-kv-client created (server dry run)
+service/distributed-kv-peers created (server dry run)
+statefulset.apps/distributed-kv created (server dry run)
+poddisruptionbudget.policy/distributed-kv created (server dry run)
+networkpolicy.networking.k8s.io/distributed-kv-egress created (server dry run)
+networkpolicy.networking.k8s.io/distributed-kv-ingress created (server dry run)
+Helm render agrees with raw database manifest
+1 chart(s) linted, 0 chart(s) failed
+10.244.252.138  distributed-kv-0.distributed-kv-peers.distributed-kv.svc.cluster.local
+NETWORK POLICY PASS: approved client wrote via the leader, unapproved client and peer traffic was blocked, unauthenticated STATUS was rejected.
+KUBERNETES SCRAPE PASS: approved Prometheus saw three targets and a successful database write.
+Before recreation committed/applied=2 sha256=f7e0105321ae0dd2d75cdb620b08517ccc6b89ba7bfdb8df1e89977d811b7980 on all replicas.
+distributed-kv-1 recreated with original WAL claim.
+distributed-kv-1 container completed SIGTERM shutdown and restarted within its existing pod.
+distributed-kv-0 recreated with original WAL claim.
+After recreation committed/applied=2 sha256=f7e0105321ae0dd2d75cdb620b08517ccc6b89ba7bfdb8df1e89977d811b7980 on all replicas.
+Helm upgrade and rollback preserved the committed key.
+No quorum committed/applied=2 last=3 sha256=f7e0105321ae0dd2d75cdb620b08517ccc6b89ba7bfdb8df1e89977d811b7980.
+Restored quorum committed/applied=3 sha256=fb7159b0789d291f79bc92740ba6c30b7ca5aee050ce7aa4dd7715774a779a8a on all replicas.
+KUBERNETES PASS: controlled follower and leader pod recreation, retained PVCs, converged hashes and duplicate retry at index 3.

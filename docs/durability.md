@@ -22,3 +22,7 @@ flowchart TD
 ```
 
 An I/O failure disables the node until recovery. A failed force can leave complete bytes on disk; replay determines the valid committed prefix. A short terminal record can be truncated. A complete CRC mismatch stops startup. Durability relies on the filesystem and underlying device honoring flushes, and on preserving directory and volume metadata. The test evidence covers particular process, container and pod lifecycles. Power loss, disk loss and independent failure domains require separate verification.
+
+## Backup validation
+
+The backup and restore scripts check the copied WAL with a read-only validator. Startup recovery may remove a torn final record, while a quiesced backup with a truncated record or pending mutation is rejected. A test recovered the same committed index and state digest and preserved the deduplication record. [Backup procedure](backup-recovery.md)
