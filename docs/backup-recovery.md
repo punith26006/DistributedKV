@@ -28,4 +28,12 @@ Verify recovery logs, committed and applied indexes, expected records, the loopb
 ./scripts/backup-test.ps1
 ```
 
-The test uses standalone storage and an ephemeral loopback server. It checks a matching state digest, recovered key and duplicate-request index, rejects overwriting a restored WAL, and tests invalid index and corruption rejection even with an updated outer checksum. A full-cluster disaster restore remains a separate verification case.
+The standalone test uses an ephemeral loopback server. It checks a matching state digest, recovered key and duplicate-request index, rejects overwriting a restored WAL, and tests invalid index and corruption rejection even with an updated outer checksum.
+
+## Fenced three-replica drill
+
+```powershell
+java --class-path target/distributed-kv-0.1.0.jar scripts/ClusterRestoreDrill.java pwsh
+```
+
+The drill stops the original group, creates and restores three separate WAL backups, then validates the exact three owners, committed indexes and complete entry history before starting the restored topology. It rejects a missing member, stale copy, wrong owner and a same-index divergent log. It checks the original digest, a recovered key, the retry's original request index and a successful new quorum write. The normal backup and restore scripts validate individual files. For an operational cluster restore, keep the set fenced until its operator has verified the membership and histories.

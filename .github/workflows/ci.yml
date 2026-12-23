@@ -20,6 +20,7 @@ jobs:
       - run: ./mvnw -B -f adapters/grpc/pom.xml clean verify
       - shell: pwsh
         run: ./scripts/backup-test.ps1
+      - run: java --class-path target/distributed-kv-0.1.0.jar scripts/ClusterRestoreDrill.java pwsh
       - name: Check tracked source for credentials
         shell: bash
         run: |
