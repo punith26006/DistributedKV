@@ -1,0 +1,11 @@
+/target/
+/data/
+/.env
+/.local/
+*.wal
+*.tfstate*
+.terraform/
+*.tfvars
+!.env.example
+.idea/
+*.iml
