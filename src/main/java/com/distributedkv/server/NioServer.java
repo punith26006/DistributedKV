@@ -29,6 +29,11 @@ public final class NioServer implements AutoCloseable {
     private final ConcurrentLinkedQueue<Runnable> completions = new ConcurrentLinkedQueue<>();
     private final AtomicInteger connections = new AtomicInteger();
     private final LongAdder workerRejections = new LongAdder();
+    private final LongAdder dequeued = new LongAdder();
+    private final LongAdder queueWaitNanos = new LongAdder();
+    private final LongAdder workerBusyNanos = new LongAdder();
+    private final LongAdder partialSocketWrites = new LongAdder();
+    private final int queueLimit;
     private final int maxConnections;
     private final long deadlineNanos;
     private volatile boolean draining;
@@ -48,6 +53,7 @@ public final class NioServer implements AutoCloseable {
                      Duration deadline, Function<Wire.Request, Wire.Response> handler) throws IOException {
         this.handler = handler;
         this.maxConnections = maxConnections;
+        queueLimit = queue;
         deadlineNanos = deadline.toNanos();
         selector = Selector.open();
         try {
@@ -74,7 +80,12 @@ public final class NioServer implements AutoCloseable {
     public int activeWorkers() { return workers.getActiveCount(); }
     public int workerLimit() { return workers.getMaximumPoolSize(); }
     public int queuedRequests() { return workers.getQueue().size(); }
+    public int queueLimit() { return queueLimit; }
     public long workerRejections() { return workerRejections.sum(); }
+    public long dequeued() { return dequeued.sum(); }
+    public long queueWaitNanos() { return queueWaitNanos.sum(); }
+    public long workerBusyNanos() { return workerBusyNanos.sum(); }
+    public long partialSocketWrites() { return partialSocketWrites.sum(); }
     public boolean healthy() {
         return healthy && !draining && System.nanoTime() - lastTick < TimeUnit.SECONDS.toNanos(5);
     }
@@ -178,15 +189,21 @@ public final class NioServer implements AutoCloseable {
             return;
         }
         long deadline = c.deadline;
+        long submitted = System.nanoTime();
         try {
             workers.execute(() -> {
+                long started = System.nanoTime();
+                queueWaitNanos.add(started - submitted);
+                dequeued.increment();
                 Wire.Response response;
                 try {
-                    response = System.nanoTime() - deadline >= 0
+                    response = started - deadline >= 0
                             ? Wire.Response.of(Wire.Code.UNAVAILABLE) : handler.apply(request);
                 } catch (RuntimeException e) {
                     LOG.log(System.Logger.Level.ERROR, "Request handler failed unexpectedly");
                     response = Wire.Response.of(Wire.Code.STORAGE_ERROR);
+                } finally {
+                    workerBusyNanos.add(System.nanoTime() - started);
                 }
                 Wire.Response result = response;
                 completions.add(() -> {
@@ -210,7 +227,10 @@ public final class NioServer implements AutoCloseable {
     private void write(SelectionKey key) throws IOException {
         Connection c = (Connection) key.attachment();
         ((SocketChannel) key.channel()).write(c.output);
-        if (c.output.hasRemaining()) return;
+        if (c.output.hasRemaining()) {
+            partialSocketWrites.increment();
+            return;
+        }
         if (draining) { disconnect(key); return; }
         c.output = null;
         c.length.clear();

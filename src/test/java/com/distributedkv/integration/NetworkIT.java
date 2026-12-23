@@ -133,6 +133,9 @@ class NetworkIT {
                 release.countDown();
                 assertEquals(Code.OK, receive(first).code());
                 assertEquals(Code.OK, receive(second).code());
+                assertEquals(2, server.dequeued());
+                assertTrue(server.queueWaitNanos() > 0);
+                assertTrue(server.workerBusyNanos() > 0);
             } finally {
                 release.countDown();
             }
@@ -161,6 +164,8 @@ class NetworkIT {
             assertTrue(metrics.contains("kv_mutation_lock_attempts_total 2\n"));
             assertTrue(metrics.contains("kv_deduplicated_requests_total 1\n"));
             assertTrue(metrics.contains("kv_worker_rejections_total{listener=\"client\"} 0\n"));
+            assertTrue(metrics.contains("kv_client_worker_queue_limit 64\n"));
+            assertTrue(metrics.contains("kv_client_worker_dequeues_total 2\n"));
             assertFalse(metrics.contains(node.database().stateHash()));
         }
     }

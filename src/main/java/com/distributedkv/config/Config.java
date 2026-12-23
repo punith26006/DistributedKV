@@ -15,7 +15,7 @@ import java.util.Map;
 public record Config(Role role, String owner, String bind, int clientPort, int peerPort, int httpPort,
                      Policy policy, int maxKeys, long maxStorageBytes, long maxWalBytes, int maxLogEntries,
                      Path wal, byte[] credential, List<PeerAddress> peers, Duration peerTimeout,
-                     Duration heartbeat, int maxConnections, int clientWorkers) {
+                     Duration heartbeat, int maxConnections, int clientWorkers, int clientQueue) {
     public static Config from(Map<String, String> env) throws IOException {
         String mode = env.getOrDefault("KV_MODE", "durable");
         String id = env.getOrDefault("KV_ID", "local");
@@ -62,7 +62,8 @@ public record Config(Role role, String owner, String bind, int clientPort, int p
                 Duration.ofMillis(integer(env, "KV_PEER_TIMEOUT_MS", 300, 50, 500)),
                 Duration.ofMillis(integer(env, "KV_HEARTBEAT_MS", 500, 100, 5000)),
                 integer(env, "KV_MAX_CONNECTIONS", 128, 1, 256),
-                integer(env, "KV_CLIENT_WORKERS", 12, 1, 32));
+                integer(env, "KV_CLIENT_WORKERS", 12, 1, 32),
+                integer(env, "KV_CLIENT_QUEUE", 64, 1, 256));
     }
 
     private static String readToken(Path file) throws IOException {

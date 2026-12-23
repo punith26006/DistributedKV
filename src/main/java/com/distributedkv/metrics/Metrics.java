@@ -56,6 +56,11 @@ public final class Metrics {
         gauge(out, "active_requests", tcp.activeWorkers());
         gauge(out, "client_worker_limit", tcp.workerLimit());
         gauge(out, "worker_queued_requests", tcp.queuedRequests());
+        gauge(out, "client_worker_queue_limit", tcp.queueLimit());
+        counter(out, "client_worker_dequeues", tcp.dequeued());
+        counter(out, "client_worker_queue_wait_seconds", tcp.queueWaitNanos() / 1e9);
+        counter(out, "client_worker_busy_seconds", tcp.workerBusyNanos() / 1e9);
+        counter(out, "client_partial_socket_writes", tcp.partialSocketWrites());
         gauge(out, "peer_active_requests", peerServer == null ? 0 : peerServer.activeWorkers());
         out.append("# TYPE kv_worker_rejections_total counter\n");
         gauge(out, "worker_rejections_total{listener=\"client\"}", tcp.workerRejections());
@@ -87,6 +92,14 @@ public final class Metrics {
         gauge(out, "jvm_heap_used_bytes", memory.getUsed());
         gauge(out, "jvm_heap_max_bytes", memory.getMax());
         gauge(out, "jvm_threads", ManagementFactory.getThreadMXBean().getThreadCount());
+        long collections = 0;
+        long collectionMillis = 0;
+        for (var collector : ManagementFactory.getGarbageCollectorMXBeans()) {
+            collections += Math.max(0, collector.getCollectionCount());
+            collectionMillis += Math.max(0, collector.getCollectionTime());
+        }
+        counter(out, "jvm_gc_collections", collections);
+        counter(out, "jvm_gc_collection_seconds", collectionMillis / 1e3);
         if (ManagementFactory.getOperatingSystemMXBean() instanceof com.sun.management.OperatingSystemMXBean os) {
             out.append("# TYPE kv_process_cpu_seconds_total counter\n");
             gauge(out, "process_cpu_seconds_total", os.getProcessCpuTime() / 1e9);

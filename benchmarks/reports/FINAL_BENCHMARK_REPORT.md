@@ -1,5 +1,7 @@
 # Final benchmark report
 
+The later [controlled queue experiment](../../docs/evidence/PERFORMANCE_OPTIMIZATION.md) keeps the original WAL durability settings and compares 32 and 64 queue entries at 1, 8, 32 and 64 clients. The expanded queue eliminated rejections in the measured 64-client workload at a higher p99.
+
 The primary analysis covers all 117 recorded samples. The Windows host had an Intel Core i5-12450H with 8 cores, 12 logical processors and 15.7 GiB RAM. Docker Desktop reported approximately 7.6 GiB for Linux workloads. The standalone servers used the Windows filesystem and JDK 25 running Java 21 bytecode. Compose and kind used the Java 21 runtime image. Kubernetes included a local port-forward.
 
 The primary runs used 256 binary keys and 256-byte values, fixed random seed 20261223, 600 ms nominal warm-up and 1,200 ms nominal observation. Samples used closed-loop GET/SET mixes with 95%, 80% or 20% reads. Rates are successful operations per actual second. Latency columns are medians of per-sample success percentiles. The raw rows do not contain the combining histograms needed for a pooled p99.

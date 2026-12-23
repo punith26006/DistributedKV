@@ -48,7 +48,7 @@ public final class Node implements AutoCloseable {
                         metrics.instrument(database::peer));
             }
             client = new NioServer(address(config.clientPort()), config.maxConnections(),
-                    config.clientWorkers(), 32, deadline, metrics.instrument(database::client));
+                    config.clientWorkers(), config.clientQueue(), deadline, metrics.instrument(database::client));
             http = HttpServer.create(address(config.httpPort()), 16);
             httpWorkers = new ThreadPoolExecutor(2, 2, 0, TimeUnit.MILLISECONDS, new ArrayBlockingQueue<>(16),
                     Thread.ofPlatform().name("kv-http-", 0).factory());
