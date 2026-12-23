@@ -9,6 +9,7 @@ import com.distributedkv.grpc.proto.PingRequest;
 import com.distributedkv.grpc.proto.Reply;
 import com.distributedkv.grpc.proto.SetRequest;
 import com.distributedkv.protocol.Wire;
+import com.distributedkv.transport.TlsConfig;
 import com.google.protobuf.ByteString;
 import io.grpc.Context;
 import io.grpc.Server;
@@ -32,6 +33,7 @@ public final class GrpcGateway implements AutoCloseable {
     private static final long BACKEND_TIMEOUT_NANOS = Duration.ofSeconds(5).toNanos();
     private static final byte[] EMPTY = new byte[0];
     private final InetSocketAddress backend;
+    private final TlsConfig backendTls;
     private final ThreadPoolExecutor workers = new ThreadPoolExecutor(8, 8, 0, TimeUnit.MILLISECONDS,
             new ArrayBlockingQueue<>(32), Thread.ofPlatform().name("grpc-backend-", 0).factory());
     private final Server server;
@@ -41,11 +43,17 @@ public final class GrpcGateway implements AutoCloseable {
     }
 
     public GrpcGateway(int port, InetSocketAddress backend, Path certificate, Path privateKey) throws IOException {
+        this(port, backend, certificate, privateKey, null);
+    }
+
+    private GrpcGateway(int port, InetSocketAddress backend, Path certificate, Path privateKey, TlsConfig backendTls)
+            throws IOException {
         if (backend.isUnresolved()) throw new IOException("Cannot resolve configured TCP backend");
         if ((certificate == null) != (privateKey == null)) {
             throw new IllegalArgumentException("Supply both TLS certificate and private key");
         }
         this.backend = backend;
+        this.backendTls = backendTls;
         try {
             var transport = NettyServerBuilder.forAddress(new InetSocketAddress("127.0.0.1", port));
             if (certificate != null) transport.useTransportSecurity(certificate.toFile(), privateKey.toFile());
@@ -107,7 +115,8 @@ public final class GrpcGateway implements AutoCloseable {
             return;
         }
         Wire.Response response;
-        try (Client tcp = new Client(backend, Duration.ofNanos(Math.min(remaining, BACKEND_TIMEOUT_NANOS)))) {
+        try (Client tcp = new Client(backend, Duration.ofNanos(Math.min(remaining, BACKEND_TIMEOUT_NANOS)),
+                backendTls, null)) {
             if (context.isCancelled()) return;
             response = tcp.send(request);
         } catch (IOException e) {
@@ -161,7 +170,8 @@ public final class GrpcGateway implements AutoCloseable {
         }
         var gateway = new GrpcGateway(Integer.parseInt(args[0]),
                 new InetSocketAddress(args[1], Integer.parseInt(args[2])),
-                args.length == 5 ? Path.of(args[3]) : null, args.length == 5 ? Path.of(args[4]) : null);
+                args.length == 5 ? Path.of(args[3]) : null, args.length == 5 ? Path.of(args[4]) : null,
+                TlsConfig.clientTrust(System.getenv()));
         Runtime.getRuntime().addShutdownHook(new Thread(gateway::close));
         System.out.printf("grpc=127.0.0.1:%d%n", gateway.port());
         gateway.server.awaitTermination();

@@ -3,6 +3,7 @@ package com.distributedkv.config;
 import com.distributedkv.replication.Database.PeerAddress;
 import com.distributedkv.replication.Database.Role;
 import com.distributedkv.storage.Store.Policy;
+import com.distributedkv.transport.TlsConfig;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -15,7 +16,8 @@ import java.util.Map;
 public record Config(Role role, String owner, String bind, int clientPort, int peerPort, int httpPort,
                      Policy policy, int maxKeys, long maxStorageBytes, long maxWalBytes, int maxLogEntries,
                      Path wal, byte[] credential, List<PeerAddress> peers, Duration peerTimeout,
-                     Duration heartbeat, int maxConnections, int clientWorkers, int clientQueue) {
+                     Duration heartbeat, int maxConnections, int clientWorkers, int clientQueue,
+                     TlsConfig clientTls, TlsConfig peerTls) {
     public static Config from(Map<String, String> env) throws IOException {
         String mode = env.getOrDefault("KV_MODE", "durable");
         String id = env.getOrDefault("KV_ID", "local");
@@ -63,7 +65,8 @@ public record Config(Role role, String owner, String bind, int clientPort, int p
                 Duration.ofMillis(integer(env, "KV_HEARTBEAT_MS", 500, 100, 5000)),
                 integer(env, "KV_MAX_CONNECTIONS", 128, 1, 256),
                 integer(env, "KV_CLIENT_WORKERS", 12, 1, 32),
-                integer(env, "KV_CLIENT_QUEUE", 64, 1, 256));
+                integer(env, "KV_CLIENT_QUEUE", 64, 1, 256),
+                TlsConfig.clientListener(env), TlsConfig.peers(env));
     }
 
     private static String readToken(Path file) throws IOException {

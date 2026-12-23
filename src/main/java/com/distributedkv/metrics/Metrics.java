@@ -61,6 +61,14 @@ public final class Metrics {
         counter(out, "client_worker_queue_wait_seconds", tcp.queueWaitNanos() / 1e9);
         counter(out, "client_worker_busy_seconds", tcp.workerBusyNanos() / 1e9);
         counter(out, "client_partial_socket_writes", tcp.partialSocketWrites());
+        out.append("# TYPE kv_tls_admission_rejections_total counter\n");
+        gauge(out, "tls_admission_rejections_total{listener=\"client\"}", tcp.tlsHandshakeRejections());
+        if (peerServer != null) gauge(out, "tls_admission_rejections_total{listener=\"peer\"}",
+                peerServer.tlsHandshakeRejections());
+        out.append("# TYPE kv_tls_handshake_failures_total counter\n");
+        gauge(out, "tls_handshake_failures_total{listener=\"client\"}", tcp.tlsHandshakeFailures());
+        if (peerServer != null) gauge(out, "tls_handshake_failures_total{listener=\"peer\"}",
+                peerServer.tlsHandshakeFailures());
         gauge(out, "peer_active_requests", peerServer == null ? 0 : peerServer.activeWorkers());
         out.append("# TYPE kv_worker_rejections_total counter\n");
         gauge(out, "worker_rejections_total{listener=\"client\"}", tcp.workerRejections());

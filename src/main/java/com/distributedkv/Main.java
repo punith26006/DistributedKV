@@ -5,6 +5,7 @@ import com.distributedkv.client.StaticShardMap;
 import com.distributedkv.config.Config;
 import com.distributedkv.protocol.Wire;
 import com.distributedkv.server.Node;
+import com.distributedkv.transport.TlsConfig;
 import com.distributedkv.wal.Wal;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
@@ -96,7 +97,7 @@ public final class Main {
 
     private static int exchange(InetSocketAddress target, Wire.Request request) throws java.io.IOException {
         if (request.op().mutation()) System.out.println("request_id=" + request.id());
-        try (Client client = new Client(target, Duration.ofSeconds(10))) {
+        try (Client client = new Client(target, Duration.ofSeconds(10), TlsConfig.clientTrust(System.getenv()), null)) {
             Wire.Response response = client.send(request);
             System.out.printf("status=%s index=%d%n", response.code(), response.index());
             if (request.op() == Wire.Op.GET && response.code() == Wire.Code.OK) {

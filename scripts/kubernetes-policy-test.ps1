@@ -1,7 +1,9 @@
 [CmdletBinding()]
 param(
     [string]$Kubeconfig = '.local/distributed-kv.kubeconfig',
-    [switch]$VerifyMonitoring
+    [switch]$VerifyMonitoring,
+    [string]$TlsTrustSecret,
+    [string]$ProbeImage = 'distributed-kv:local'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -38,7 +40,7 @@ function New-Probe([string]$Name, [bool]$Allowed, [string[]]$Command) {
             }
             containers = @(@{
                 name = 'client'
-                image = 'distributed-kv:local'
+                image = $ProbeImage
                 imagePullPolicy = 'IfNotPresent'
                 args = $Command
                 securityContext = @{
@@ -47,6 +49,14 @@ function New-Probe([string]$Name, [bool]$Allowed, [string[]]$Command) {
                 }
             })
         }
+    }
+    if ($TlsTrustSecret) {
+        $pod.spec.volumes = @(@{ name = 'trust'; secret = @{ secretName = $TlsTrustSecret } })
+        $pod.spec.containers[0].volumeMounts = @(@{ name = 'trust'; mountPath = '/var/run/kv-trust'; readOnly = $true })
+        $pod.spec.containers[0].env = @(
+            @{ name = 'KV_CLIENT_TLS'; value = 'required' }
+            @{ name = 'KV_CLIENT_TLS_CA_FILE'; value = '/var/run/kv-trust/ca.pem' }
+        )
     }
     $pod | ConvertTo-Json -Depth 10 -Compress | kubectl --kubeconfig $Kubeconfig -n $ns create -f -
     if ($LASTEXITCODE -ne 0) { throw "Could not create probe $Name" }
@@ -99,11 +109,19 @@ try {
     }
     Assert-Blocked $restricted
     Assert-Blocked $restrictedPeer
-    # A read-only STATUS frame without credentials, from the follower's own loopback.
-    $check = 'exec 3<>/dev/tcp/127.0.0.1/7412; printf "\x00\x00\x00\x22\x01\x10" >&3; head -c 32 /dev/zero >&3; od -An -t u1 -j 5 -N 1 <&3'
-    $code = (Invoke-Kube exec distributed-kv-1 '--' timeout 5 bash -ec $check).Trim()
-    if ($code -ne '8') { throw 'Follower did not reject the unauthenticated peer STATUS' }
-    'NETWORK POLICY PASS: approved client wrote via the leader, unapproved client and peer traffic was blocked, unauthenticated STATUS was rejected.'
+    if ($TlsTrustSecret) {
+        $probe = kubectl --kubeconfig $Kubeconfig -n $ns exec distributed-kv-1 '--' env KV_CLIENT_TLS=off java -jar /app/distributed-kv.jar client 127.0.0.1 7412 PING 2>&1
+        if ($LASTEXITCODE -eq 0 -or ($probe -join ' ') -notmatch 'EOFException|SocketException') {
+            throw 'Follower did not reject plaintext on its TLS peer port'
+        }
+        'NETWORK POLICY PASS: TLS client wrote via the leader, unapproved traffic was blocked, and the follower rejected plaintext.'
+    } else {
+        # A read-only STATUS frame without credentials, from the follower's own loopback.
+        $check = 'exec 3<>/dev/tcp/127.0.0.1/7412; printf "\x00\x00\x00\x22\x01\x10" >&3; head -c 32 /dev/zero >&3; od -An -t u1 -j 5 -N 1 <&3'
+        $code = (Invoke-Kube exec distributed-kv-1 '--' timeout 5 bash -ec $check).Trim()
+        if ($code -ne '8') { throw 'Follower did not reject the unauthenticated peer STATUS' }
+        'NETWORK POLICY PASS: approved client wrote via the leader, unapproved client and peer traffic was blocked, unauthenticated STATUS was rejected.'
+    }
     if ($VerifyMonitoring) {
         $monitorApplied = $true
         Invoke-Kube apply -f $monitor

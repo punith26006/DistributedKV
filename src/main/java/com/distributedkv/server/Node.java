@@ -41,14 +41,16 @@ public final class Node implements AutoCloseable {
             Store store = new Store(config.policy(), config.maxKeys(), config.maxStorageBytes(), clock);
             String owner = config.owner();
             database = new Database(config.role(), owner.substring(owner.lastIndexOf('/') + 1), store, wal,
-                    clock, config.credential(), config.peers(), config.peerTimeout(), config.heartbeat(), started);
+                    clock, config.credential(), config.peers(), config.peerTimeout(), config.heartbeat(), started,
+                    config.peerTls());
             Duration deadline = Duration.ofSeconds(15);
             if (config.role() == Role.FOLLOWER) {
                 peer = new NioServer(address(config.peerPort()), 16, 2, 16, deadline,
-                        metrics.instrument(database::peer));
+                        metrics.instrument(database::peer), config.peerTls(), "distributed-kv-0");
             }
             client = new NioServer(address(config.clientPort()), config.maxConnections(),
-                    config.clientWorkers(), config.clientQueue(), deadline, metrics.instrument(database::client));
+                    config.clientWorkers(), config.clientQueue(), deadline, metrics.instrument(database::client),
+                    config.clientTls(), null);
             http = HttpServer.create(address(config.httpPort()), 16);
             httpWorkers = new ThreadPoolExecutor(2, 2, 0, TimeUnit.MILLISECONDS, new ArrayBlockingQueue<>(16),
                     Thread.ofPlatform().name("kv-http-", 0).factory());

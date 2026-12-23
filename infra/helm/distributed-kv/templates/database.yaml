@@ -1,6 +1,11 @@
 {{- if ne (int .Values.replicas) 3 }}
 {{- fail "DistributedKV requires exactly three replicas" }}
 {{- end }}
+{{- if .Values.tls.enabled }}
+{{- if or (ne (len .Values.tls.nodeSecrets) 3) (ne (len (uniq .Values.tls.nodeSecrets)) 3) (has "" .Values.tls.nodeSecrets) }}
+{{- fail "TLS requires three distinct nonempty node Secret names in ordinal order" }}
+{{- end }}
+{{- end }}
 apiVersion: v1
 kind: Service
 metadata:
@@ -48,6 +53,16 @@ data:
   KV_WAL_ENTRIES: {{ .Values.database.walEntries | quote }}
   KV_HEARTBEAT_MS: {{ .Values.database.heartbeatMs | quote }}
   KV_PEER_TIMEOUT_MS: {{ .Values.database.peerTimeoutMs | quote }}
+  {{- if .Values.tls.enabled }}
+  KV_CLIENT_TLS: required
+  KV_CLIENT_TLS_KEYSTORE: /var/run/kv-tls/identity.p12
+  KV_CLIENT_TLS_PASSWORD_FILE: /var/run/kv-tls/password
+  KV_CLIENT_TLS_CA_FILE: /var/run/kv-tls/ca.pem
+  KV_PEER_TLS: required
+  KV_PEER_TLS_KEYSTORE: /var/run/kv-tls/identity.p12
+  KV_PEER_TLS_PASSWORD_FILE: /var/run/kv-tls/password
+  KV_PEER_TLS_CA_FILE: /var/run/kv-tls/ca.pem
+  {{- end }}
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -70,6 +85,9 @@ spec:
       annotations:
         # Environment values from a ConfigMap only take effect on a new pod.
         distributedkv.io/config-checksum: {{ toJson (list .Values.ports .Values.database .Values.javaOptions) | sha256sum }}
+        {{- if .Values.tls.enabled }}
+        distributedkv.io/tls-config-checksum: {{ toJson .Values.tls | sha256sum }}
+        {{- end }}
         {{- if .Values.monitoring.enabled }}
         prometheus.io/scrape: "true"
         prometheus.io/port: {{ .Values.ports.http | quote }}
@@ -125,6 +143,12 @@ spec:
             - {name: wal, mountPath: /data}
             - {name: tmp, mountPath: /tmp}
             - {name: peer-token, mountPath: /var/run/kv-peer, readOnly: true}
+            {{- if .Values.tls.enabled }}
+            - name: node-tls
+              mountPath: /var/run/kv-tls
+              subPathExpr: $(KV_ID)
+              readOnly: true
+            {{- end }}
       volumes:
         - name: tmp
           emptyDir: {sizeLimit: 16Mi}
@@ -135,6 +159,20 @@ spec:
             items:
               - key: {{ .Values.secret.key | quote }}
                 path: token
+        {{- if .Values.tls.enabled }}
+        - name: node-tls
+          projected:
+            defaultMode: 0440
+            sources:
+              {{- range $slot, $secret := .Values.tls.nodeSecrets }}
+              - secret:
+                  name: {{ $secret | quote }}
+                  items:
+                    - {key: identity.p12, path: {{ printf "distributed-kv-%d/identity.p12" $slot | quote }}}
+                    - {key: password, path: {{ printf "distributed-kv-%d/password" $slot | quote }}}
+                    - {key: ca.pem, path: {{ printf "distributed-kv-%d/ca.pem" $slot | quote }}}
+              {{- end }}
+        {{- end }}
   volumeClaimTemplates:
     - metadata:
         name: wal

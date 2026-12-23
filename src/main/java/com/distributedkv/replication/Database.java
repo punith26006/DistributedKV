@@ -1,6 +1,7 @@
 package com.distributedkv.replication;
 
 import com.distributedkv.client.Client;
+import com.distributedkv.transport.TlsConfig;
 import com.distributedkv.protocol.Wire;
 import com.distributedkv.protocol.Wire.Code;
 import com.distributedkv.protocol.Wire.Op;
@@ -40,6 +41,7 @@ public final class Database {
     private final byte[] credential;
     private final List<Peer> peers;
     private final Duration peerTimeout;
+    private final TlsConfig peerTls;
     private final long heartbeatExpiry;
     private final long recoveryNanos;
     private final LongAdder mutationLockAttempts = new LongAdder();
@@ -64,7 +66,7 @@ public final class Database {
 
     public Database(Role role, String nodeId, Store store, Wal wal, Clock clock, byte[] credential,
                     List<PeerAddress> addresses, Duration timeout, Duration heartbeatInterval,
-                    long startupNanos) throws IOException {
+                    long startupNanos, TlsConfig peerTls) throws IOException {
         this.role = role;
         this.nodeId = nodeId.getBytes(StandardCharsets.US_ASCII);
         this.store = store;
@@ -73,6 +75,7 @@ public final class Database {
         this.credential = credential.clone();
         peers = addresses.stream().map(Peer::new).toList();
         peerTimeout = timeout;
+        this.peerTls = peerTls;
         heartbeatExpiry = Math.max(3 * heartbeatInterval.toNanos(), 4 * timeout.toNanos());
         if (wal != null) {
             for (long index = 1; index <= wal.committed(); index++) apply(index, wal.entry(index));
@@ -310,7 +313,7 @@ public final class Database {
 
     private Client connect(PeerAddress address) throws PeerUnavailable {
         try {
-            return new Client(new InetSocketAddress(address.host(), address.port()), peerTimeout);
+            return new Client(new InetSocketAddress(address.host(), address.port()), peerTimeout, peerTls, address.id());
         } catch (IOException | java.nio.channels.UnresolvedAddressException e) {
             throw new PeerUnavailable(e);
         }

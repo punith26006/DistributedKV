@@ -3,6 +3,11 @@ target/
 /.env
 /.local/
 *.wal
+*.p12
+*.pfx
+*.jks
+*.key
+*.pem
 *.tfstate*
 .terraform/
 *.tfvars

@@ -1,0 +1,45 @@
+x-tls-environment: &tls
+  KV_CLIENT_TLS: required
+  KV_CLIENT_TLS_KEYSTORE: /run/secrets/kv-identity.p12
+  KV_CLIENT_TLS_PASSWORD_FILE: /run/secrets/kv-password
+  KV_CLIENT_TLS_CA_FILE: /run/secrets/kv-ca.pem
+  KV_PEER_TLS: required
+  KV_PEER_TLS_KEYSTORE: /run/secrets/kv-identity.p12
+  KV_PEER_TLS_PASSWORD_FILE: /run/secrets/kv-password
+  KV_PEER_TLS_CA_FILE: /run/secrets/kv-ca.pem
+
+services:
+  distributed-kv-0:
+    environment: *tls
+    secrets:
+      - {source: tls-identity-0, target: kv-identity.p12}
+      - {source: tls-password-0, target: kv-password}
+      - {source: tls-ca, target: kv-ca.pem}
+  distributed-kv-1:
+    environment: *tls
+    secrets:
+      - {source: tls-identity-1, target: kv-identity.p12}
+      - {source: tls-password-1, target: kv-password}
+      - {source: tls-ca, target: kv-ca.pem}
+  distributed-kv-2:
+    environment: *tls
+    secrets:
+      - {source: tls-identity-2, target: kv-identity.p12}
+      - {source: tls-password-2, target: kv-password}
+      - {source: tls-ca, target: kv-ca.pem}
+
+secrets:
+  tls-identity-0:
+    file: ${KV_TLS_DIR:?Set KV_TLS_DIR}/distributed-kv-0/identity.p12
+  tls-identity-1:
+    file: ${KV_TLS_DIR:?Set KV_TLS_DIR}/distributed-kv-1/identity.p12
+  tls-identity-2:
+    file: ${KV_TLS_DIR:?Set KV_TLS_DIR}/distributed-kv-2/identity.p12
+  tls-password-0:
+    file: ${KV_TLS_DIR:?Set KV_TLS_DIR}/distributed-kv-0/password
+  tls-password-1:
+    file: ${KV_TLS_DIR:?Set KV_TLS_DIR}/distributed-kv-1/password
+  tls-password-2:
+    file: ${KV_TLS_DIR:?Set KV_TLS_DIR}/distributed-kv-2/password
+  tls-ca:
+    file: ${KV_TLS_DIR:?Set KV_TLS_DIR}/ca.pem

@@ -1,6 +1,8 @@
 package com.distributedkv.client;
 
 import com.distributedkv.protocol.Wire;
+import com.distributedkv.transport.TlsChannel;
+import com.distributedkv.transport.TlsConfig;
 import java.io.EOFException;
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -17,8 +19,13 @@ public final class Client implements AutoCloseable {
     private final Selector selector;
     private final SelectionKey key;
     private final long timeoutNanos;
+    private final TlsChannel tls;
 
     public Client(InetSocketAddress address, Duration timeout) throws IOException {
+        this(address, timeout, null, null);
+    }
+
+    public Client(InetSocketAddress address, Duration timeout, TlsConfig security, String expectedPeer) throws IOException {
         timeoutNanos = timeout.toNanos();
         if (timeoutNanos <= 0) throw new IllegalArgumentException("Timeout must be positive");
         selector = Selector.open();
@@ -36,6 +43,16 @@ public final class Client implements AutoCloseable {
             if (!channel.connect(address)) {
                 while (!channel.finishConnect()) await(SelectionKey.OP_CONNECT, deadline);
             }
+            tls = security == null ? null : new TlsChannel(channel,
+                    security.clientEngine(address.getHostString(), address.getPort()), expectedPeer, Runnable::run);
+            if (tls != null) {
+                while (!tls.verified()) {
+                    checkDeadline(deadline);
+                    int interest = tls.advance(null, false);
+                    checkDeadline(deadline);
+                    if (interest != 0) await(interest, deadline);
+                }
+            }
         } catch (IOException | RuntimeException e) {
             close();
             throw e;
@@ -46,9 +63,14 @@ public final class Client implements AutoCloseable {
         long deadline = System.nanoTime() + timeoutNanos;
         ByteBuffer output = Wire.encode(request);
         try {
-            while (output.hasRemaining()) {
+            while (output.hasRemaining() || (tls != null && !tls.flushed())) {
                 checkDeadline(deadline);
-                if (channel.write(output) == 0) await(SelectionKey.OP_WRITE, deadline);
+                if (tls == null) {
+                    if (channel.write(output) == 0) await(SelectionKey.OP_WRITE, deadline);
+                } else {
+                    int interest = tls.advance(output, false);
+                    if (interest != 0) await(interest, deadline);
+                }
             }
             ByteBuffer length = ByteBuffer.allocate(4);
             read(length, deadline);
@@ -66,6 +88,12 @@ public final class Client implements AutoCloseable {
     private void read(ByteBuffer buffer, long deadline) throws IOException {
         while (buffer.hasRemaining()) {
             checkDeadline(deadline);
+            if (tls != null) {
+                int interest = tls.advance(null, true);
+                tls.read(buffer);
+                if (buffer.hasRemaining() && interest != 0) await(interest, deadline);
+                continue;
+            }
             int count = channel.read(buffer);
             if (count < 0) throw new EOFException("Connection closed");
             if (count == 0) await(SelectionKey.OP_READ, deadline);
@@ -86,6 +114,7 @@ public final class Client implements AutoCloseable {
 
     @Override
     public void close() throws IOException {
+        if (tls != null) tls.close();
         try { channel.close(); } finally { selector.close(); }
     }
 }

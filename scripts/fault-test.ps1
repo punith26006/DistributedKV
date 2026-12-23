@@ -6,7 +6,8 @@ param(
     [int]$PrometheusPort = 19090,
     [int]$GrafanaPort = 13000,
     [switch]$Monitoring,
-    [switch]$Keep
+    [switch]$Keep,
+    [string]$TlsDirectory
 )
 
 $ErrorActionPreference = 'Stop'
@@ -20,6 +21,9 @@ if (-not $env:KV_PEER_TOKEN) { $env:KV_PEER_TOKEN = [Guid]::NewGuid().ToString('
 $compose = @('compose', '--project-name', $Project, '-f', (Join-Path $repo 'infra/docker/compose.yaml'))
 if ($Monitoring) { $compose += @('--profile', 'monitoring') }
 $jar = Join-Path $repo 'target/distributed-kv-0.1.0.jar'
+$previousTlsDirectory = $env:KV_TLS_DIR
+$previousClientTls = $env:KV_CLIENT_TLS
+$previousClientCa = $env:KV_CLIENT_TLS_CA_FILE
 
 function Invoke-Compose {
     docker @compose @args
@@ -60,6 +64,12 @@ function Read-WriteMetric([string]$Expression) {
 }
 
 try {
+    if ($TlsDirectory) {
+        $env:KV_TLS_DIR = (Resolve-Path -LiteralPath $TlsDirectory).Path
+        $env:KV_CLIENT_TLS = 'required'
+        $env:KV_CLIENT_TLS_CA_FILE = Join-Path $env:KV_TLS_DIR 'ca.pem'
+        $compose += @('-f', (Join-Path $repo 'infra/docker/compose.tls.yaml'))
+    }
     Invoke-Compose config --quiet
     Invoke-Compose up -d --no-build --wait --wait-timeout 100
     Wait-Until 'leader readiness' { Test-Endpoint ready 200 }
@@ -110,5 +120,10 @@ try {
         "MONITORING PASS: three live targets, post-recreation leader write count $baseline -> $(Read-WriteMetric $freshWriteMetric), six dashboards."
     }
 } finally {
-    if (-not $Keep) { Invoke-Compose down }
+    try { if (-not $Keep) { Invoke-Compose down } }
+    finally {
+        $env:KV_TLS_DIR = $previousTlsDirectory
+        $env:KV_CLIENT_TLS = $previousClientTls
+        $env:KV_CLIENT_TLS_CA_FILE = $previousClientCa
+    }
 }
