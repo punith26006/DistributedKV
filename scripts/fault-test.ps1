@@ -7,7 +7,8 @@ param(
     [int]$GrafanaPort = 13000,
     [switch]$Monitoring,
     [switch]$Keep,
-    [string]$TlsDirectory
+    [string]$TlsDirectory,
+    [string]$Jar = (Join-Path (Split-Path $PSScriptRoot) 'target/distributed-kv-0.1.0.jar')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -20,7 +21,7 @@ $env:GRAFANA_PORT = "$GrafanaPort"
 if (-not $env:KV_PEER_TOKEN) { $env:KV_PEER_TOKEN = [Guid]::NewGuid().ToString('N') }
 $compose = @('compose', '--project-name', $Project, '-f', (Join-Path $repo 'infra/docker/compose.yaml'))
 if ($Monitoring) { $compose += @('--profile', 'monitoring') }
-$jar = Join-Path $repo 'target/distributed-kv-0.1.0.jar'
+$jar = (Resolve-Path -LiteralPath $Jar).Path
 $previousTlsDirectory = $env:KV_TLS_DIR
 $previousClientTls = $env:KV_CLIENT_TLS
 $previousClientCa = $env:KV_CLIENT_TLS_CA_FILE
