@@ -1,0 +1,46 @@
+ Container distributed-kv-evidence-prometheus-1 Running
+ Container distributed-kv-evidence-grafana-1 Running
+ Container distributed-kv-evidence-distributed-kv-0-1 Recreate
+ Container distributed-kv-evidence-distributed-kv-1-1 Recreate
+ Container distributed-kv-evidence-distributed-kv-2-1 Recreate
+ Container distributed-kv-evidence-distributed-kv-2-1 Recreated
+ Container distributed-kv-evidence-distributed-kv-1-1 Recreated
+ Container distributed-kv-evidence-distributed-kv-0-1 Recreated
+ Container distributed-kv-evidence-distributed-kv-2-1 Starting
+ Container distributed-kv-evidence-distributed-kv-1-1 Starting
+ Container distributed-kv-evidence-distributed-kv-0-1 Starting
+ Container distributed-kv-evidence-distributed-kv-2-1 Started
+ Container distributed-kv-evidence-distributed-kv-1-1 Started
+ Container distributed-kv-evidence-distributed-kv-0-1 Started
+ Container distributed-kv-evidence-distributed-kv-0-1 Waiting
+ Container distributed-kv-evidence-distributed-kv-1-1 Waiting
+ Container distributed-kv-evidence-distributed-kv-2-1 Waiting
+ Container distributed-kv-evidence-prometheus-1 Waiting
+ Container distributed-kv-evidence-grafana-1 Waiting
+ Container distributed-kv-evidence-grafana-1 Healthy
+ Container distributed-kv-evidence-prometheus-1 Healthy
+ Container distributed-kv-evidence-distributed-kv-2-1 Healthy
+ Container distributed-kv-evidence-distributed-kv-1-1 Healthy
+ Container distributed-kv-evidence-distributed-kv-0-1 Healthy
+ Container distributed-kv-evidence-distributed-kv-1-1 Stopping
+ Container distributed-kv-evidence-distributed-kv-1-1 Stopped
+status=OK index=3363
+ Container distributed-kv-evidence-distributed-kv-2-1 Stopping
+ Container distributed-kv-evidence-distributed-kv-2-1 Stopped
+status=UNKNOWN index=0
+status=MISSING index=0
+status=OK index=0
+ Container distributed-kv-evidence-distributed-kv-1-1 Starting
+ Container distributed-kv-evidence-distributed-kv-1-1 Started
+ Container distributed-kv-evidence-distributed-kv-2-1 Starting
+ Container distributed-kv-evidence-distributed-kv-2-1 Started
+ Container distributed-kv-evidence-distributed-kv-0-1 Recreate
+ Container distributed-kv-evidence-distributed-kv-0-1 Recreated
+ Container distributed-kv-evidence-distributed-kv-0-1 Starting
+ Container distributed-kv-evidence-distributed-kv-0-1 Started
+status=OK index=0
+status=OK index=0
+status=OK index=0
+COMPOSE PASS: independent WAL volumes, one-follower majority, quorum loss, recovery, leader recreation and retry.
+status=OK index=3365
+MONITORING PASS: three live targets, write count 1 -> 2, six dashboards.

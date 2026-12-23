@@ -1,0 +1,31 @@
+namespace/distributed-kv unchanged
+==> Linting <workspace>\infra\helm\distributed-kv
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+Release "distributed-kv" has been upgraded. Happy Helming!
+NAME: distributed-kv
+LAST DEPLOYED: Wed Dec 23 11:04:21 2026
+NAMESPACE: distributed-kv
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+partitioned roll out complete: 3 new pods have been updated...
+NAME                   READY   STATUS    RESTARTS   AGE
+pod/distributed-kv-0   1/1     Running   0          112s
+pod/distributed-kv-1   1/1     Running   0          112s
+pod/distributed-kv-2   1/1     Running   0          112s
+
+NAME                                         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/wal-distributed-kv-0   Bound    pvc-a83c50b5-8ae1-4887-903c-6a47fe72ae2c   1Gi        RWO            standard       <unset>                 112s
+persistentvolumeclaim/wal-distributed-kv-1   Bound    pvc-9dbbc6d2-c5cc-439d-b81e-b3e63478ee28   1Gi        RWO            standard       <unset>                 112s
+persistentvolumeclaim/wal-distributed-kv-2   Bound    pvc-55bd04b1-d1f4-4ea1-ac6c-d44d8c264a92   1Gi        RWO            standard       <unset>                 112s
+
+NAME                            TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+service/distributed-kv-client   ClusterIP   10.96.5.173   <none>        7411/TCP   112s
+service/distributed-kv-peers    ClusterIP   None          <none>        7412/TCP   112s
+
+NAME                                                     POD-SELECTOR                            AGE
+networkpolicy.networking.k8s.io/distributed-kv-egress    app.kubernetes.io/name=distributed-kv   112s
+networkpolicy.networking.k8s.io/distributed-kv-ingress   app.kubernetes.io/name=distributed-kv   112s
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError

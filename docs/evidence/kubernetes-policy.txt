@@ -1,0 +1,5 @@
+pod/kv-policy-allowed-0ff778b8 created
+pod/kv-policy-restricted-0ff778b8 created
+NETWORK POLICY NOT ENFORCED: Unlabeled pod could reach the leader Service on this CNI.
+pod "kv-policy-allowed-0ff778b8" deleted from distributed-kv namespace
+pod "kv-policy-restricted-0ff778b8" deleted from distributed-kv namespace

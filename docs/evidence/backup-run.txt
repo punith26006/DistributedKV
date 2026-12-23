@@ -1,0 +1,3 @@
+Backup verified at committed index 1
+Restored WAL for committed index 1
+BACKUP PASS: checksum, new-file restore, committed key and original request index.

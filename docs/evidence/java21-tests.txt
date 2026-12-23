@@ -1,0 +1,14 @@
+#11 13.12 [INFO] Running com.distributedkv.hashing.HashRingTest
+#11 13.34 hash_ring_keys=20000 distribution={a=6485, b=6631, c=6884} moved_to_added_node=4833
+#11 13.39 [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.240 s -- in com.distributedkv.hashing.HashRingTest
+#11 13.39 [INFO] Running com.distributedkv.storage.StoreTest
+#11 14.01 [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.634 s -- in com.distributedkv.storage.StoreTest
+#11 14.01 [INFO] Running com.distributedkv.wal.WalTest
+#11 14.84 [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.819 s -- in com.distributedkv.wal.WalTest
+#11 14.86 [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+#11 16.66 [INFO] Running com.distributedkv.integration.ClusterIT
+#11 23.12 [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.431 s -- in com.distributedkv.integration.ClusterIT
+#11 23.12 [INFO] Running com.distributedkv.integration.NetworkIT
+#11 25.87 [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.774 s -- in com.distributedkv.integration.NetworkIT
+#11 25.89 [INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+#11 26.00 [INFO] BUILD SUCCESS

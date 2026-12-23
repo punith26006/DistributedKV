@@ -1,0 +1,24 @@
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+pod "distributed-kv-1" deleted from distributed-kv namespace
+pod/distributed-kv-1 condition met
+distributed-kv-1 recreated with original WAL claim.
+pod "distributed-kv-0" deleted from distributed-kv namespace
+pod/distributed-kv-0 condition met
+distributed-kv-0 recreated with original WAL claim.
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+status=OK index=0
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+Release "distributed-kv" has been upgraded. Happy Helming!
+NAME: distributed-kv
+LAST DEPLOYED: Wed Dec 23 11:07:22 2026
+NAMESPACE: distributed-kv
+STATUS: deployed
+REVISION: 3
+TEST SUITE: None
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+status=OK index=0
+Rollback was a success! Happy Helming!
+Picked up JAVA_TOOL_OPTIONS: -Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError
+status=OK index=0
+Helm upgrade and rollback preserved the committed key.
+KUBERNETES PASS: follower and leader pod recreation, retained PVCs, committed index 2 and duplicate retry.

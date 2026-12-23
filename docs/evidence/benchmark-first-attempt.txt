@@ -1,0 +1,6 @@
+Mode: three-node majority-durable Compose
+Command: ./scripts/benchmark.ps1 -Mode majority -Output benchmarks/raw/majority.csv
+First 10 mixes completed; raw rows preserved as benchmarks/raw/majority-first-attempt.csv.
+At 64 clients and 80 percent reads, dataset load returned UNKNOWN; benchmark setup originally stopped immediately.
+Remediation: setup retries identical request IDs within a bounded budget and reuses the preloaded dataset in later mixes.
+UNAVAILABLE, UNKNOWN and timeouts during measured samples count as errors or timeouts without retries.

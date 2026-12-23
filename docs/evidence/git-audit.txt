@@ -1,0 +1,4 @@
+Local Git history reviewed before releasing documentation.
+No private-key, AWS access key, or GitHub token patterns matched.
+Every existing commit used a GitHub no-reply author address.
+Remote refs checked read-only. No changes published.
