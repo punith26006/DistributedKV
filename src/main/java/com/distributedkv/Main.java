@@ -5,6 +5,7 @@ import com.distributedkv.client.StaticShardMap;
 import com.distributedkv.config.Config;
 import com.distributedkv.protocol.Wire;
 import com.distributedkv.server.Node;
+import com.distributedkv.wal.Wal;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
@@ -24,6 +25,11 @@ public final class Main {
         try {
             if (args.length == 1 && args[0].equals("server")) {
                 runServer();
+            } else if (args.length == 2 && args[0].equals("inspect-wal")) {
+                var result = Wal.inspect(Path.of(args[1]));
+                System.out.printf(Locale.ROOT, "{\"walVersion\":%d,\"ownerBase64\":\"%s\",\"committedIndex\":%d,"
+                        + "\"lastIndex\":%d,\"bytes\":%d}%n", result.version(), result.ownerBase64(),
+                        result.committed(), result.last(), result.bytes());
             } else if (args.length >= 4 && args[0].equals("client")) {
                 Wire.Request request = parseRequest(args, 3);
                 System.exit(exchange(new InetSocketAddress(args[1], Integer.parseInt(args[2])), request));
@@ -35,7 +41,8 @@ public final class Main {
                 System.out.println("shard=" + owner);
                 System.exit(exchange(shards.endpoint(owner), request));
             } else {
-                System.err.println("Usage: server | client HOST PORT COMMAND [ARGS] | sharded OWNERS COMMAND [ARGS]");
+                System.err.println("Usage: server | client HOST PORT COMMAND [ARGS] | sharded OWNERS COMMAND [ARGS]"
+                        + " | inspect-wal PATH");
                 System.exit(2);
             }
         } catch (Exception e) {

@@ -18,6 +18,8 @@ jobs:
           cache: maven
       - run: ./mvnw -B clean install
       - run: ./mvnw -B -f adapters/grpc/pom.xml clean verify
+      - shell: pwsh
+        run: ./scripts/backup-test.ps1
       - name: Check tracked source for credentials
         shell: bash
         run: |

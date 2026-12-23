@@ -20,6 +20,7 @@ import java.util.zip.CRC32C;
 
 /** Access is serialized by the owning database's mutation lock. */
 public final class Wal implements AutoCloseable {
+    public record Inspection(int version, String ownerBase64, long committed, long last, long bytes) {}
     private static final int FILE_MAGIC = 0x444b5657;
     private static final int RECORD_MAGIC = 0x444b5652;
     private static final int VERSION = 1;
@@ -48,6 +49,36 @@ public final class Wal implements AutoCloseable {
 
     public Wal(Path path, String owner, long maxBytes, int maxEntries) throws IOException {
         this(path, owner, maxBytes, maxEntries, file -> file.force(true));
+    }
+
+    private Wal(FileChannel readOnly) throws IOException {
+        channel = readOnly;
+        maxEntries = 1_000_000;
+        maxBytes = 4096L * 1024 * 1024;
+        force = file -> file.force(true);
+        size = channel.size();
+        if (size < FILE_HEADER || size > maxBytes) throw new IOException("Invalid backup WAL size");
+    }
+
+    /** Validate a quiesced copy without repairing or altering it. */
+    public static Inspection inspect(Path path) throws IOException {
+        try (FileChannel input = FileChannel.open(path, StandardOpenOption.READ)) {
+            Wal verifier = new Wal(input);
+            ByteBuffer header = verifier.read(0, FILE_HEADER);
+            if (header.getInt() != FILE_MAGIC || header.getInt() != VERSION) {
+                throw new IOException("Unsupported backup WAL format");
+            }
+            int count = header.getInt();
+            if (count < 1 || count > OWNER_BYTES) throw new IOException("Invalid backup WAL owner");
+            byte[] owner = new byte[count];
+            header.get(owner);
+            while (header.hasRemaining()) {
+                if (header.get() != 0) throw new IOException("Invalid backup WAL header padding");
+            }
+            verifier.readRecords(false);
+            return new Inspection(VERSION, java.util.Base64.getEncoder().encodeToString(owner),
+                    verifier.committed, verifier.last, verifier.size);
+        }
     }
 
     Wal(Path path, String owner, long maxBytes, int maxEntries, Force force) throws IOException {
@@ -89,23 +120,29 @@ public final class Wal implements AutoCloseable {
         if (size < FILE_HEADER || !Arrays.equals(expected.array(), read(0, FILE_HEADER).array())) {
             throw new IOException("WAL file format or node identity mismatch");
         }
+        readRecords(true);
+        if (last > committed && maxBytes - size < RECORD_HEADER + RECORD_FIXED) {
+            throw new IOException("WAL byte limit leaves no space to commit the recovered entry");
+        }
+    }
+
+    private void readRecords(boolean repair) throws IOException {
         long offset = FILE_HEADER;
         while (offset < size) {
             if (size - offset < RECORD_HEADER) {
+                if (!repair) throw corruption(offset, "truncated record header");
                 repairTail(offset);
                 break;
             }
             int length = length(offset);
             long next = offset + RECORD_HEADER + length;
             if (next > size) {
+                if (!repair) throw corruption(offset, "truncated record body");
                 repairTail(offset);
                 break;
             }
             replay(offset, record(offset, length));
             offset = next;
-        }
-        if (last > committed && maxBytes - size < RECORD_HEADER + RECORD_FIXED) {
-            throw new IOException("WAL byte limit leaves no space to commit the recovered entry");
         }
     }
 
