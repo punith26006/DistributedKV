@@ -1,0 +1,32 @@
+name: Infrastructure checks
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["infra/**", ".github/workflows/infrastructure.yml"]
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate Compose model and monitoring JSON
+        env:
+          KV_PEER_TOKEN: compose-validation-only-0000000000
+        run: |
+          docker compose -f infra/docker/compose.yaml --profile monitoring config --quiet
+          for path in infra/monitoring/grafana/dashboards/*.json; do
+            python3 -m json.tool "$path" >/dev/null
+          done
+      - name: Provider gate and local Terraform validation
+        run: |
+          if ! find infra/terraform -name '*.tf' -print -quit | grep -q .; then
+            test -s infra/terraform/README.md
+            printf '%s\n' 'Terraform validation skipped because a cloud provider has not been selected.'
+          else
+            command -v terraform
+            terraform -chdir=infra/terraform fmt -check -recursive
+            terraform -chdir=infra/terraform init -backend=false
+            terraform -chdir=infra/terraform validate
+          fi

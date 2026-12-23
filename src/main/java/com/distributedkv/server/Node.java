@@ -101,6 +101,8 @@ public final class Node implements AutoCloseable {
     public synchronized void close() throws IOException {
         if (closing) return;
         closing = true;
+        if (client != null) client.beginDrain();
+        if (peer != null) peer.beginDrain();
         if (maintenance != null) awaitMaintenance();
         if (client != null) client.close();
         if (peer != null) peer.close();

@@ -1,0 +1,38 @@
+replicas: 3
+image:
+  repository: distributed-kv
+  tag: local
+  pullPolicy: IfNotPresent
+ports:
+  client: 7411
+  peer: 7412
+  http: 7413
+storage:
+  # null uses the cluster default. "" opts out of dynamic StorageClass selection.
+  className: null
+  capacity: 1Gi
+secret:
+  name: distributed-kv-peer
+  key: token
+javaOptions: "-Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError"
+database:
+  maxKeys: 50000
+  storageMiB: 32
+  walMiB: 128
+  walEntries: 200000
+  heartbeatMs: 500
+  peerTimeoutMs: 300
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: "1"
+    memory: 384Mi
+monitoring:
+  enabled: true
+  prometheusPodLabel: prometheus
+networkPolicy:
+  enabled: true
+pdb:
+  enabled: true

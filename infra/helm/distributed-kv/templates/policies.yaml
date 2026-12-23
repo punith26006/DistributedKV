@@ -1,0 +1,72 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: distributed-kv-ingress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: distributed-kv
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: distributed-kv
+              statefulset.kubernetes.io/pod-name: distributed-kv-0
+      ports:
+        - {protocol: TCP, port: peer}
+    - from:
+        - podSelector:
+            matchLabels:
+              distributedkv.io/client: "true"
+      ports:
+        - {protocol: TCP, port: client}
+    {{- if .Values.monitoring.enabled }}
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ .Values.monitoring.prometheusPodLabel | quote }}
+      ports:
+        - {protocol: TCP, port: http}
+    {{- end }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: distributed-kv-egress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: distributed-kv
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: distributed-kv
+      ports:
+        - {protocol: TCP, port: peer}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+{{- end }}
+{{- if .Values.pdb.enabled }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: distributed-kv
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: distributed-kv
+{{- end }}

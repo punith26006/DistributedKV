@@ -31,6 +31,8 @@ public final class NioServer implements AutoCloseable {
     private final long deadlineNanos;
     private volatile boolean draining;
     private volatile boolean stopped;
+    private volatile long flushDeadline;
+    private volatile long lastTick = System.nanoTime();
     private volatile boolean healthy = true;
 
     private static final class Connection {
@@ -68,12 +70,16 @@ public final class NioServer implements AutoCloseable {
     public int port() throws IOException { return ((InetSocketAddress) listener.getLocalAddress()).getPort(); }
     public int connections() { return connections.get(); }
     public int activeWorkers() { return workers.getActiveCount(); }
+    public int workerLimit() { return workers.getMaximumPoolSize(); }
     public int queuedRequests() { return workers.getQueue().size(); }
-    public boolean healthy() { return healthy && !draining; }
+    public boolean healthy() {
+        return healthy && !draining && System.nanoTime() - lastTick < TimeUnit.SECONDS.toNanos(5);
+    }
 
     private void run() {
         try {
             while (!stopped) {
+                lastTick = System.nanoTime();
                 selector.select(100);
                 Runnable completion;
                 while ((completion = completions.poll()) != null) completion.run();
@@ -88,6 +94,11 @@ public final class NioServer implements AutoCloseable {
                     if (key.isValid() && key.attachment() instanceof Connection connection
                             && now - connection.deadline >= 0) disconnect(key);
                 }
+                if (draining) {
+                    SelectionKey acceptKey = listener.keyFor(selector);
+                    if (acceptKey != null && acceptKey.isValid()) acceptKey.interestOps(0);
+                }
+                if (flushDeadline != 0 && (now - flushDeadline >= 0 || drained())) stopped = true;
             }
         } catch (IOException | RuntimeException e) {
             healthy = false;
@@ -96,6 +107,11 @@ public final class NioServer implements AutoCloseable {
             for (SelectionKey key : selector.keys()) disconnect(key);
             try { selector.close(); } catch (IOException ignored) { /* All channels already closed. */ }
         }
+    }
+
+    private boolean drained() {
+        return completions.isEmpty() && selector.keys().stream().noneMatch(key ->
+                key.attachment() instanceof Connection connection && connection.output != null);
     }
 
     private void handle(SelectionKey key) throws IOException {
@@ -207,11 +223,15 @@ public final class NioServer implements AutoCloseable {
         try { key.channel().close(); } catch (IOException ignored) { /* Socket discarded. */ }
     }
 
+    public void beginDrain() {
+        draining = true;
+        selector.wakeup();
+    }
+
     @Override
     public void close() {
-        draining = true;
+        beginDrain();
         workers.shutdown();
-        selector.wakeup();
         boolean interrupted = false;
         try {
             if (!workers.awaitTermination(12, TimeUnit.SECONDS)) workers.shutdownNow();
@@ -225,7 +245,7 @@ public final class NioServer implements AutoCloseable {
                 catch (InterruptedException again) { interrupted = true; }
             }
         } finally {
-            stopped = true;
+            flushDeadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(1);
             selector.wakeup();
             while (eventLoop.isAlive()) {
                 try { eventLoop.join(); }

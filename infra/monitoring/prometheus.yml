@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 5s
+  scrape_timeout: 3s
+scrape_configs:
+  - job_name: distributed-kv
+    static_configs:
+      - targets: ["distributed-kv-0:7413", "distributed-kv-1:7413", "distributed-kv-2:7413"]

@@ -1,0 +1,22 @@
+name: Compose and monitoring integration
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["infra/docker/**", "infra/monitoring/**", "scripts/fault-test.ps1"]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-java@v4.7.1
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - run: ./mvnw -B -DskipTests package
+      - run: docker build -f infra/docker/Dockerfile -t distributed-kv:local .
+      - shell: pwsh
+        run: ./scripts/fault-test.ps1 -Project distributed-kv-ci -Monitoring

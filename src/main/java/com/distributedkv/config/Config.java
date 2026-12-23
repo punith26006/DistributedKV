@@ -67,7 +67,9 @@ public record Config(Role role, String owner, String bind, int clientPort, int p
 
     private static String readToken(Path file) throws IOException {
         try (var stream = Files.newInputStream(file)) {
-            return new String(stream.readNBytes(131), StandardCharsets.US_ASCII).strip();
+            byte[] data = stream.readNBytes(131);
+            if (data.length > 130) throw new IllegalArgumentException("Peer token file is too large");
+            return new String(data, StandardCharsets.US_ASCII).strip();
         }
     }
 

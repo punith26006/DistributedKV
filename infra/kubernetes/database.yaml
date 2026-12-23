@@ -1,0 +1,220 @@
+---
+# Source: distributed-kv/templates/policies.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: distributed-kv-ingress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: distributed-kv
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: distributed-kv
+              statefulset.kubernetes.io/pod-name: distributed-kv-0
+      ports:
+        - {protocol: TCP, port: peer}
+    - from:
+        - podSelector:
+            matchLabels:
+              distributedkv.io/client: "true"
+      ports:
+        - {protocol: TCP, port: client}
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: "prometheus"
+      ports:
+        - {protocol: TCP, port: http}
+---
+# Source: distributed-kv/templates/policies.yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: distributed-kv-egress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: distributed-kv
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: distributed-kv
+      ports:
+        - {protocol: TCP, port: peer}
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+---
+# Source: distributed-kv/templates/policies.yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: distributed-kv
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: distributed-kv
+---
+# Source: distributed-kv/templates/database.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: distributed-kv
+data:
+  KV_MODE: cluster
+  KV_BIND: 0.0.0.0
+  KV_WAL: /data/node.wal
+  KV_CLIENT_PORT: "7411"
+  KV_PEER_PORT: "7412"
+  KV_HTTP_PORT: "7413"
+  KV_PEER_HOST_1: distributed-kv-1.distributed-kv-peers
+  KV_PEER_HOST_2: distributed-kv-2.distributed-kv-peers
+  JAVA_TOOL_OPTIONS: "-Xms32m -Xmx192m -XX:+ExitOnOutOfMemoryError"
+  KV_MAX_KEYS: "50000"
+  KV_STORAGE_MIB: "32"
+  KV_WAL_MIB: "128"
+  KV_WAL_ENTRIES: "200000"
+  KV_HEARTBEAT_MS: "500"
+  KV_PEER_TIMEOUT_MS: "300"
+---
+# Source: distributed-kv/templates/database.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: distributed-kv-peers
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector:
+    app.kubernetes.io/name: distributed-kv
+  ports:
+    - name: peer
+      port: 7412
+      targetPort: peer
+---
+# Source: distributed-kv/templates/database.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: distributed-kv-client
+spec:
+  selector:
+    app.kubernetes.io/name: distributed-kv
+    statefulset.kubernetes.io/pod-name: distributed-kv-0
+  ports:
+    - name: client
+      port: 7411
+      targetPort: client
+---
+# Source: distributed-kv/templates/database.yaml
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: distributed-kv
+spec:
+  serviceName: distributed-kv-peers
+  replicas: 3
+  podManagementPolicy: Parallel
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: distributed-kv
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: distributed-kv
+      annotations:
+        # Environment values from a ConfigMap only take effect on a new pod.
+        distributedkv.io/config-checksum: 0119361320fd3aba8cf042fc8c81718894f76b5ab209ba67952311a39d3e3754
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "7413"
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 45
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: database
+          image: "distributed-kv:local"
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          envFrom:
+            - configMapRef:
+                name: distributed-kv
+          env:
+            - name: KV_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: KV_PEER_TOKEN_FILE
+              value: /var/run/kv-peer/token
+          ports:
+            - {name: client, containerPort: 7411}
+            - {name: peer, containerPort: 7412}
+            - {name: http, containerPort: 7413}
+          startupProbe:
+            httpGet: {path: /live, port: http}
+            periodSeconds: 2
+            failureThreshold: 90
+          livenessProbe:
+            httpGet: {path: /live, port: http}
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 2
+            failureThreshold: 2
+          resources:
+            limits:
+              cpu: "1"
+              memory: 384Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - {name: wal, mountPath: /data}
+            - {name: tmp, mountPath: /tmp}
+            - {name: peer-token, mountPath: /var/run/kv-peer, readOnly: true}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 16Mi}
+        - name: peer-token
+          secret:
+            secretName: "distributed-kv-peer"
+            defaultMode: 0440
+            items:
+              - key: "token"
+                path: token
+  volumeClaimTemplates:
+    - metadata:
+        name: wal
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi

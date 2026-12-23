@@ -90,16 +90,19 @@ public final class Wal implements AutoCloseable {
         while (offset < size) {
             if (size - offset < RECORD_HEADER) {
                 repairTail(offset);
-                return;
+                break;
             }
             int length = length(offset);
             long next = offset + RECORD_HEADER + length;
             if (next > size) {
                 repairTail(offset);
-                return;
+                break;
             }
             replay(offset, record(offset, length));
             offset = next;
+        }
+        if (last > committed && maxBytes - size < RECORD_HEADER + RECORD_FIXED) {
+            throw new IOException("WAL byte limit leaves no space to commit the recovered entry");
         }
     }
 

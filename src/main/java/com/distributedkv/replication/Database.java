@@ -229,7 +229,9 @@ public final class Database {
      */
     private boolean replicate(Peer peer, Mutation pending) throws IOException {
         PeerAddress address = peer.address;
-        try (Client client = connect(address)) {
+        Client client = null;
+        try {
+            client = connect(address);
             Response status = rpc(client, Op.STATUS, 0, EMPTY);
             byte[] expectedId = address.id().getBytes(StandardCharsets.US_ASCII);
             if (status.code() != Code.OK || status.value().length != 8 + expectedId.length
@@ -280,6 +282,10 @@ public final class Database {
         } catch (PeerUnavailable e) {
             peer.reachable = false;
             return false;
+        } finally {
+            if (client != null) {
+                try { client.close(); } catch (IOException ignored) { /* Result already determined. */ }
+            }
         }
     }
 

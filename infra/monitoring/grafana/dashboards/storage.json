@@ -1,0 +1,114 @@
+{
+  "uid": "kv-storage",
+  "title": "WAL and persistent storage",
+  "schemaVersion": 39,
+  "editable": false,
+  "timezone": "browser",
+  "refresh": "10s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "WAL bytes",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kv_wal_bytes",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Storage utilization",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kv_storage_bytes / kv_storage_limit_bytes",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "TTL expirations",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(kv_ttl_expirations_total[1m])",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Cache evictions",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(kv_lru_evictions_total[1m]) + rate(kv_lfu_evictions_total[1m])",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    }
+  ]
+}

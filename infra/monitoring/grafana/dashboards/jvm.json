@@ -1,0 +1,164 @@
+{
+  "uid": "kv-jvm",
+  "title": "JVM and system resources",
+  "schemaVersion": 39,
+  "editable": false,
+  "timezone": "browser",
+  "refresh": "10s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "JVM heap utilization",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kv_jvm_heap_used_bytes / kv_jvm_heap_max_bytes",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "JVM threads",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kv_jvm_threads",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Active client connections",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kv_active_connections",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Client worker utilization",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kv_active_requests / kv_client_worker_limit",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Queued worker requests",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kv_worker_queued_requests",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "JVM CPU seconds per second",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(kv_process_cpu_seconds_total[1m])",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    }
+  ]
+}

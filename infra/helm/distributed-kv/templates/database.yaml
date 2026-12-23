@@ -1,0 +1,148 @@
+{{- if ne (int .Values.replicas) 3 }}
+{{- fail "DistributedKV requires exactly three replicas" }}
+{{- end }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: distributed-kv-peers
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector:
+    app.kubernetes.io/name: distributed-kv
+  ports:
+    - name: peer
+      port: {{ .Values.ports.peer }}
+      targetPort: peer
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: distributed-kv-client
+spec:
+  selector:
+    app.kubernetes.io/name: distributed-kv
+    statefulset.kubernetes.io/pod-name: distributed-kv-0
+  ports:
+    - name: client
+      port: {{ .Values.ports.client }}
+      targetPort: client
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: distributed-kv
+data:
+  KV_MODE: cluster
+  KV_BIND: 0.0.0.0
+  KV_WAL: /data/node.wal
+  KV_CLIENT_PORT: {{ .Values.ports.client | quote }}
+  KV_PEER_PORT: {{ .Values.ports.peer | quote }}
+  KV_HTTP_PORT: {{ .Values.ports.http | quote }}
+  KV_PEER_HOST_1: distributed-kv-1.distributed-kv-peers
+  KV_PEER_HOST_2: distributed-kv-2.distributed-kv-peers
+  JAVA_TOOL_OPTIONS: {{ .Values.javaOptions | quote }}
+  KV_MAX_KEYS: {{ .Values.database.maxKeys | quote }}
+  KV_STORAGE_MIB: {{ .Values.database.storageMiB | quote }}
+  KV_WAL_MIB: {{ .Values.database.walMiB | quote }}
+  KV_WAL_ENTRIES: {{ .Values.database.walEntries | quote }}
+  KV_HEARTBEAT_MS: {{ .Values.database.heartbeatMs | quote }}
+  KV_PEER_TIMEOUT_MS: {{ .Values.database.peerTimeoutMs | quote }}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: distributed-kv
+spec:
+  serviceName: distributed-kv-peers
+  replicas: 3
+  podManagementPolicy: Parallel
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: distributed-kv
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: distributed-kv
+      annotations:
+        # Environment values from a ConfigMap only take effect on a new pod.
+        distributedkv.io/config-checksum: {{ toJson (list .Values.ports .Values.database .Values.javaOptions) | sha256sum }}
+        {{- if .Values.monitoring.enabled }}
+        prometheus.io/scrape: "true"
+        prometheus.io/port: {{ .Values.ports.http | quote }}
+        {{- end }}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 45
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: database
+          image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          envFrom:
+            - configMapRef:
+                name: distributed-kv
+          env:
+            - name: KV_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: KV_PEER_TOKEN_FILE
+              value: /var/run/kv-peer/token
+          ports:
+            - {name: client, containerPort: {{ .Values.ports.client }}}
+            - {name: peer, containerPort: {{ .Values.ports.peer }}}
+            - {name: http, containerPort: {{ .Values.ports.http }}}
+          startupProbe:
+            httpGet: {path: /live, port: http}
+            periodSeconds: 2
+            failureThreshold: 90
+          livenessProbe:
+            httpGet: {path: /live, port: http}
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 2
+            failureThreshold: 2
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - {name: wal, mountPath: /data}
+            - {name: tmp, mountPath: /tmp}
+            - {name: peer-token, mountPath: /var/run/kv-peer, readOnly: true}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 16Mi}
+        - name: peer-token
+          secret:
+            secretName: {{ .Values.secret.name | quote }}
+            defaultMode: 0440
+            items:
+              - key: {{ .Values.secret.key | quote }}
+                path: token
+  volumeClaimTemplates:
+    - metadata:
+        name: wal
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        {{- if ne .Values.storage.className nil }}
+        storageClassName: {{ .Values.storage.className | quote }}
+        {{- end }}
+        resources:
+          requests:
+            storage: {{ .Values.storage.capacity }}

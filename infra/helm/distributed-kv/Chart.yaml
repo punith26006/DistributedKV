@@ -1,0 +1,7 @@
+apiVersion: v2
+name: distributed-kv
+description: Three-node, fixed-leader Java key-value database
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">=1.32.0-0"

@@ -54,6 +54,7 @@ public final class Metrics {
         gauge(out, "quorum_available", db.quorum() ? 1 : 0);
         gauge(out, "active_connections", tcp.connections());
         gauge(out, "active_requests", tcp.activeWorkers());
+        gauge(out, "client_worker_limit", tcp.workerLimit());
         gauge(out, "worker_queued_requests", tcp.queuedRequests());
         gauge(out, "peer_active_requests", peerServer == null ? 0 : peerServer.activeWorkers());
         var progress = db.progress();
@@ -76,6 +77,10 @@ public final class Metrics {
         gauge(out, "jvm_heap_used_bytes", memory.getUsed());
         gauge(out, "jvm_heap_max_bytes", memory.getMax());
         gauge(out, "jvm_threads", ManagementFactory.getThreadMXBean().getThreadCount());
+        if (ManagementFactory.getOperatingSystemMXBean() instanceof com.sun.management.OperatingSystemMXBean os) {
+            out.append("# TYPE kv_process_cpu_seconds_total counter\n");
+            gauge(out, "process_cpu_seconds_total", os.getProcessCpuTime() / 1e9);
+        }
         for (var peer : db.peers()) {
             String label = "{peer=\"" + peer.id() + "\"}";
             gauge(out, "peer_heartbeat_up" + label, peer.up() ? 1 : 0);

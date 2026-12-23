@@ -109,6 +109,30 @@ class ClusterIT {
         }
     }
 
+    @Test void followerCatchesUpAcrossSeveralBatches() throws Exception {
+        try (ServerSocket firstSlot = reserved(); ServerSocket secondSlot = reserved()) {
+            int firstPort = firstSlot.getLocalPort();
+            int secondPort = secondSlot.getLocalPort();
+            release(firstSlot);
+            try (Node first = launch(1, firstPort);
+                 Node leader = new Node(config(0, firstPort, secondPort, 7412), Clock.systemUTC())) {
+                for (int i = 1; i <= 25; i++) {
+                    Response write = send(leader.port(), set("multi-" + i, "value-" + i));
+                    assertEquals(Code.OK, write.code());
+                    assertEquals(i, write.index());
+                }
+                await(() -> first.database().progress().applied() == 25);
+                release(secondSlot);
+                try (Node second = launch(2, secondPort)) {
+                    await(() -> second.database().progress().applied() == 25);
+                    assertEquals(leader.database().progress(), second.database().progress());
+                    assertEquals(leader.database().stateHash(), second.database().stateHash());
+                    await(() -> leader.database().peers().get(1).catchupNanos() > 0);
+                }
+            }
+        }
+    }
+
     @Test void delayedLiveFollowerTimesOutThenHealsWithoutDuplicateCommit() throws Exception {
         try (ServerSocket actual = reserved(); ServerSocket unavailable = reserved()) {
             int actualPort = actual.getLocalPort();

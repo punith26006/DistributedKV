@@ -1,0 +1,81 @@
+x-kv: &kv
+  image: distributed-kv:local
+  build:
+    context: ../..
+    dockerfile: infra/docker/Dockerfile
+  restart: "no"
+  stop_grace_period: 45s
+  read_only: true
+  tmpfs:
+    - /tmp:size=16m
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  mem_limit: 384m
+  cpus: 1.0
+  networks: [database]
+
+x-kv-env: &kv-env
+  KV_MODE: cluster
+  KV_PEER_TOKEN: ${KV_PEER_TOKEN:?Set a randomly generated peer token of at least 32 characters}
+
+services:
+  distributed-kv-0:
+    <<: *kv
+    networks: [database, frontend]
+    environment:
+      <<: *kv-env
+      KV_ID: distributed-kv-0
+    volumes: [leader-wal:/data]
+    ports:
+      - "127.0.0.1:${KV_PUBLISH_PORT:-7411}:7411"
+      - "127.0.0.1:${KV_METRICS_PUBLISH_PORT:-7413}:7413"
+  distributed-kv-1:
+    <<: *kv
+    environment:
+      <<: *kv-env
+      KV_ID: distributed-kv-1
+    volumes: [follower-1-wal:/data]
+  distributed-kv-2:
+    <<: *kv
+    environment:
+      <<: *kv-env
+      KV_ID: distributed-kv-2
+    volumes: [follower-2-wal:/data]
+  prometheus:
+    image: prom/prometheus:v3.11.1
+    profiles: [monitoring]
+    volumes:
+      - ../monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports: ["127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"]
+    networks: [database, frontend]
+  grafana:
+    image: grafana/grafana:13.0.1
+    profiles: [monitoring]
+    environment:
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - ../monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["127.0.0.1:${GRAFANA_PORT:-3000}:3000"]
+    networks: [frontend]
+
+networks:
+  database:
+    internal: true
+    driver: bridge
+  frontend:
+    driver: bridge
+
+volumes:
+  leader-wal:
+  follower-1-wal:
+  follower-2-wal:
+  prometheus-data:
+  grafana-data:

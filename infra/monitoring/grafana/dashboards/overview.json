@@ -1,0 +1,114 @@
+{
+  "uid": "kv-overview",
+  "title": "Cluster overview",
+  "schemaVersion": 39,
+  "editable": false,
+  "timezone": "browser",
+  "refresh": "10s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Node health",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kv_node_health",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Node readiness",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kv_node_ready",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Roles",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kv_node_role",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Quorum estimate",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kv_quorum_available",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    }
+  ]
+}

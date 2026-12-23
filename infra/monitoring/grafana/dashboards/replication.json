@@ -1,0 +1,114 @@
+{
+  "uid": "kv-replication",
+  "title": "Replication health",
+  "schemaVersion": 39,
+  "editable": false,
+  "timezone": "browser",
+  "refresh": "10s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Follower lag in entries",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kv_replication_lag_entries",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Committed index",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kv_committed_index",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Applied index",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "kv_applied_index",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Duplicate requests",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kv-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(kv_deduplicated_requests_total[1m])",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kv-prometheus"
+          }
+        }
+      ]
+    }
+  ]
+}

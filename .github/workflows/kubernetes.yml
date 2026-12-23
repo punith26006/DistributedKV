@@ -1,0 +1,40 @@
+name: Kubernetes recovery
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["infra/kubernetes/**", "infra/helm/**", "scripts/kubernetes*.ps1"]
+permissions:
+  contents: read
+jobs:
+  kind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Set up kind and Helm
+        run: |
+          mkdir -p .local/bin
+          curl -fsSL https://kind.sigs.k8s.io/dl/v0.31.0/kind-linux-amd64 -o .local/bin/kind
+          chmod +x .local/bin/kind
+          archive=helm-v3.20.2-linux-amd64.tar.gz
+          curl -fsSL "https://get.helm.sh/$archive" -o ".local/$archive"
+          curl -fsSL "https://get.helm.sh/$archive.sha256" -o ".local/$archive.sha256"
+          (cd .local && printf '%s  %s\n' "$(cat "$archive.sha256")" "$archive" | sha256sum -c -)
+          tar -xzf ".local/$archive" -C .local
+          mv .local/linux-amd64/helm .local/bin/
+          printf '%s\n' "$PWD/.local/bin" >> "$GITHUB_PATH"
+      - run: docker build -f infra/docker/Dockerfile -t distributed-kv:local .
+      - run: |
+          kind create cluster --name distributed-kv-ci --kubeconfig .local/ci.kubeconfig --wait 120s
+          kind load docker-image distributed-kv:local --name distributed-kv-ci
+          helm lint infra/helm/distributed-kv
+          helm template distributed-kv infra/helm/distributed-kv --namespace distributed-kv > .local/rendered.yaml
+          diff -wB infra/kubernetes/database.yaml .local/rendered.yaml
+          kubectl --kubeconfig .local/ci.kubeconfig apply -f infra/kubernetes/namespace.yaml
+          kubectl --kubeconfig .local/ci.kubeconfig apply --dry-run=server -k infra/kubernetes
+      - shell: pwsh
+        run: |
+          ./scripts/kubernetes-demo.ps1 -Kubeconfig .local/ci.kubeconfig
+          ./scripts/kubernetes-fault-test.ps1 -Kubeconfig .local/ci.kubeconfig -UpgradeRollback
+      - if: always()
+        run: kind delete cluster --name distributed-kv-ci
