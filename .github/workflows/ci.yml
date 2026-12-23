@@ -16,12 +16,13 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      - run: ./mvnw -B clean verify
+      - run: ./mvnw -B clean install
+      - run: ./mvnw -B -f adapters/grpc/pom.xml clean verify
       - name: Check tracked source for credentials
         shell: bash
         run: |
           pattern='BEGIN (OPENSSH|RSA|EC|DSA) PRIVATE KEY|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{24,}|github_pat_[A-Za-z0-9_]{40,}'
-          if git grep -IlE "$pattern" -- src infra scripts; then
+          if git grep -IlE "$pattern" -- src infra scripts adapters; then
             exit 1
           fi
           git diff --check HEAD

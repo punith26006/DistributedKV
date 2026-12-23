@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package distributedkv.v1;
+option java_package = "com.distributedkv.grpc.proto";
+option java_multiple_files = true;
+
+service KeyValue {
+  rpc Ping(PingRequest) returns (Reply);
+  rpc Get(GetRequest) returns (Reply);
+  rpc Set(SetRequest) returns (Reply);
+  rpc Delete(DeleteRequest) returns (Reply);
+}
+
+message PingRequest {}
+message GetRequest { bytes key = 1; }
+
+message SetRequest {
+  bytes key = 1;
+  bytes value = 2;
+  int64 ttl_ms = 3;
+  string request_id = 4;
+}
+
+message DeleteRequest {
+  bytes key = 1;
+  string request_id = 2;
+}
+
+enum Outcome {
+  OK = 0;
+  MISSING = 1;
+  BAD_REQUEST = 2;
+  NOT_LEADER = 3;
+  CAPACITY = 4;
+  UNAVAILABLE = 5;
+  UNKNOWN = 6;
+  CONFLICT = 7;
+  UNAUTHORIZED = 8;
+  STORAGE_ERROR = 9;
+}
+
+message Reply {
+  Outcome outcome = 1;
+  int64 committed_index = 2;
+  bytes value = 3;
+}
